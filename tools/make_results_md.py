@@ -183,16 +183,12 @@ ROWS.append(
 
 ROWS.append(
     (
-        "Gợi ý: mở rộng lưới history và ALS (ADR-0006)",
-        "10_recsys_grid_extension",
+        "Gợi ý: mở rộng lưới history và ALS, validation (ADR-0006; kernel dừng ở mốc 12 h, test ở notebook 11)",
+        "10_validation_grid_from_log",
         [
-            ("Cổng tái tạo qua", "gate.passed"),
-            ("Mô hình được chọn (luật đặt trước, theo validation)", "selected"),
-            ("Cấu hình ALS tốt nhất", "best_config.als"),
-            ("Half-life history tốt nhất (ngày)", "best_config.history.half_life_days"),
-            ("Vẫn ở biên lưới", "at_grid_edge"),
-            ("User chung (history và ALS)", "n_common_users"),
-            ("Verdict: history_als / history / ALS", "verdicts.key_pairs"),
+            ("Cutoff / validation cutoff", "cutoff"),
+            ("Validation từ", "val_cutoff"),
+            ("Số cấu hình", None),
         ],
     )
 )
@@ -253,22 +249,10 @@ TABLES = [
         ["selected", "other", "seed", "diff", "ci95", "verdict"],
     ),
     (
-        "10_recsys_grid_extension",
-        "gate.rows",
-        "Cổng tái tạo: cấu hình thắng cũ trên cùng validation",
-        ["family", "params", "now", "run06", "diff", "ok"],
-    ),
-    (
-        "10_recsys_grid_extension",
+        "10_validation_grid_from_log",
         "validation_grid",
-        "Validation: lưới mở rộng",
+        "Validation: lưới mở rộng (popularity, history 7 và ALS 64-10 là cổng tái tạo, khớp run 06)",
         ["family", "params", "val_ndcg@10", "val_recall@10", "fit_s"],
-    ),
-    (
-        "10_recsys_grid_extension",
-        "significance_key_pairs",
-        "Câu hỏi chính: bản trộn còn thắng ALS và history đã chỉnh kỹ hơn không",
-        ["a", "b", "seed", "diff", "ci95", "verdict"],
     ),
     (
         "11_recsys_test",
@@ -404,7 +388,7 @@ def composite(name: str, label: str, d: dict) -> tuple[str, str]:
         "item-kNN - popularity: diff [CI95]": (
             lambda: ci("item_knn_vs_popularity"),
             "significance_ndcg@10_paired_bootstrap",
-        ),
+        ),        "Số cấu hình": (lambda: str(len(d.get("validation_grid", []))), "validation_grid"),
     }
     fn, src = table[label]
     try:
@@ -435,7 +419,8 @@ def main() -> int:
             ]
         lines += [
             "",
-            f"FRACTION = **{fmt(d.get('fraction', d.get('base_fraction')))}**, chạy lúc `{d.get('created_utc', '?')}`",
+            f"FRACTION = **{fmt(d.get('fraction', d.get('base_fraction')))}**, chạy lúc `{d.get('created_utc', '?')}`"
+            + (" (trích từ log kernel, nguồn ghi ở khóa `source`)" if "created_utc" not in d and "source" in d else ""),
             "",
             "| Chỉ số | Giá trị | Nguồn |",
             "|---|---|---|",

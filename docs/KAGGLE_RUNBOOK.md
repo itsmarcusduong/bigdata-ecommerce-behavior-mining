@@ -1,6 +1,6 @@
 # Hướng dẫn chạy từng notebook trên Kaggle (làm tay, không cần API)
 
-Làm lần lượt **01 → 08**. Mỗi notebook là một Kaggle Notebook riêng. Thời gian ghi dưới đây chỉ là ước lượng thô,
+Làm lần lượt **01 → 09** (10, 11 là thí nghiệm kiểm độ vững, xem ADR-0006/0007; nên chạy qua workflow `kaggle-run`). Mỗi notebook là một Kaggle Notebook riêng. Thời gian ghi dưới đây chỉ là ước lượng thô,
 hãy ghi lại thời gian thật (cell cuối của mỗi notebook in ra).
 
 ## 0. Cách tự động: GitHub Actions chạy Kaggle giúp bạn (khuyên dùng)
@@ -37,7 +37,7 @@ Phần dưới đây là cách làm tay nếu không dùng Actions.
    thư mục trong repo. **Đọc từng file JSON** (không có 0 dòng, giá trị không bất thường) rồi mới commit.
 7. Đặt tên notebook theo bảng (để đồng nhất và dễ thêm làm input).
 
-Mẹo: chạy thử `0.05` trước cho cả 8 notebook (nhanh, bắt lỗi sớm), rồi mới chạy `1.0`.
+Mẹo: chạy thử `0.05` trước cho các notebook (nhanh, bắt lỗi sớm), rồi mới chạy `1.0`.
 
 ## C. Chi tiết từng notebook
 
@@ -53,7 +53,7 @@ Mẹo: chạy thử `0.05` trước cho cả 8 notebook (nhanh, bắt lỗi sớ
 | 08 | `bdm-08-scalability-benchmark` | Output của 01 | giữ mặc định | `08_scalability_benchmark.json`, `08_*_scaling.png` | thời gian tăng theo kích thước; speedup theo số core |
 
 Ghi chú:
-* Notebook 02–08 đọc `events_parquet` từ Output của 01. Nếu không thêm, chúng quay về đọc CSV thô (chạy được nhưng
+* Notebook 02–08, 10, 11 đọc `events_parquet` từ Output của 01. Nếu không thêm, chúng quay về đọc CSV thô (chạy được nhưng
   chậm hơn nhiều): hãy chạy 01 xong trước.
 * Thêm *Notebook Output* ở bước *Add Input → Your Work / Notebook Output Files*, chọn `bdm-01-ingest-eda`.
 * Nếu hết bộ nhớ (`OutOfMemoryError`, kernel chết): giảm `BDM_FRACTION` (0.5, 0.25), hoặc giảm `BDM_SPARK_MEM`
@@ -66,7 +66,7 @@ Ghi chú:
 ```bash
 git checkout -b feat/kaggle-results
 git add results/*.json results/figures
-git commit -m "feat: real Kaggle results for notebooks 01-08"
+git commit -m "results: real Kaggle results for notebook <nn>"
 git push -u origin feat/kaggle-results
 ```
 Mở PR, ghi vào PR link các notebook Kaggle và `FRACTION` đã dùng. Chỉ số liệu từ các lần chạy thật này mới được

@@ -40,13 +40,14 @@ Commit theo [Conventional Commits](https://www.conventionalcommits.org): `feat(s
 | M8 Segmentation + Hadoop | 11 | RFM/K-Means, funnel, Hadoop Streaming (07) | v0.8.0 |
 | M9 Experiments & benchmark | 12-13 | chạy đầy đủ trên Kaggle, ablation, benchmark (08) | v0.9.0 |
 | M10 Report & demo | 14-15 | báo cáo, slide, demo | v1.0.0 |
+| M11 Kiểm độ vững hệ gợi ý | sau v1.0.0 | mở rộng lưới (10) và test theo seed (11), ADR-0006/0007 | v1.1.0 |
 
 > Quy ước tag: `v0.N.0` đánh dấu *code-complete + kiểm thử* của milestone; kết quả Kaggle thật được ghi nhận qua các issue
 > "Run on Kaggle" và PR `results/...`. `v1.0.0` chỉ gắn sau khi M9 hoàn tất và báo cáo xong.
 
 ## Tạo tag và release
 Cách nhanh nhất: tab **Actions → release-tags → Run workflow** (dùng `GITHUB_TOKEN` của repo, chạy `tools/create_tags.sh`).
-Tag `v0.N.0` trỏ vào commit squash-merge của PR milestone tương ứng. `tools/create_tags.sh` tạo toàn bộ tag đã có (v0.1.0 … v0.9.0) và pre-release
+Tag `v0.N.0` trỏ vào commit squash-merge của PR milestone tương ứng. `tools/create_tags.sh` tạo toàn bộ tag đã có (v0.1.0 … v0.9.0 là pre-release; v1.x là release chính thức, `--latest`)
 (nội dung trong `docs/release_notes/`) bằng thông tin đăng nhập của bạn; chạy lại an toàn (bỏ qua tag đã tồn tại). Khi hoàn tất milestone mới, thêm
 một dòng `[vX.Y.Z]=<sha>` và file ghi chú rồi chạy lại.
 

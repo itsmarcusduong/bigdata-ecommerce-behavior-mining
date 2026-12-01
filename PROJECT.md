@@ -32,6 +32,10 @@ trọn vẹn trên dữ liệu thật, đánh giá từng kỹ thuật bằng ba
 | RQ6 | Pipeline mở rộng ra sao theo kích thước dữ liệu và số lõi? | Scalability | 08 (+ Hadoop streaming) | mũ thực nghiệm, speed-up vs số lõi |
 | (phụ) | Phân khúc khách hàng và phễu chuyển đổi | Clustering (K-Means), RFM | 07 | k theo silhouette, hồ sơ phân khúc, phễu theo ngành hàng |
 
+> **Ghi chú 02/12/2026** (đặc tả gốc giữ nguyên ở trên): RQ5 được làm chặt hơn thành "mô hình gợi ý nào tốt nhất", so 6 họ
+> theo luật chọn đặt trước (ADR-0002) và kiểm độ vững ở notebook 10–11 (ADR-0006/0007); phần phụ so 3 thuật toán phân cụm
+> (K-Means, Bisecting K-Means, GMM). Kết quả: `docs/RESULTS.md`, báo cáo.
+
 ## 4. Dữ liệu (không cần crawl)
 
 | Dữ liệu | Nguồn | Quy mô | Vai trò |
@@ -73,7 +77,7 @@ Kaggle input (CSV, 14 GB) ──► Spark (local[*], 4 lõi, ~29 GB RAM) ──�
 ## 7. Sản phẩm bàn giao (deliverables)
 
 * Repo GitHub: mã nguồn, test, notebook Kaggle, `results/` (JSON + hình), tài liệu.
-* 8 notebook Kaggle chạy được từ đầu đến cuối (01-08) + benchmark.
+* 8 notebook Kaggle chạy được từ đầu đến cuối (01-08) + benchmark. *Đã thực hiện: 11 notebook (01–11), thêm Hadoop trên dữ liệu thật (09) và kiểm độ vững hệ gợi ý (10–11).*
 * Báo cáo (outline ở [docs/REPORT_OUTLINE.md](docs/REPORT_OUTLINE.md)) và slide demo.
 * Lịch sử GitHub chuẩn: milestone, issue, PR, review comment, tag/release.
 
