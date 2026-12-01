@@ -305,6 +305,14 @@ FRACTION = **1**, chạy lúc `2026-11-28T10:49:39.810602+00:00`
 | history | als | 7 | 0.01435 | [0.01242, 0.01621] | better |
 | history | als | 2024 | 0.0145 | [0.01263, 0.01636] | better |
 
+## Gợi ý: chọn thành phần ALS của bản trộn, validation (ADR-0008) - `results/12_blend_component_validation.json`
+
+_chưa chạy_
+
+## Gợi ý: test bản trộn được chọn vs đối chứng, 3 seed (ADR-0008) - `results/13_blend_test.json`
+
+_chưa chạy_
+
 ## Hadoop 3.3.6 thật trên dữ liệu synthetic - `results/hadoop/hadoop_vs_pipe.json`
 
 Dữ liệu: **synthetic** (3000 user) - kiểm chứng cách chạy, không phải số liệu dữ liệu thật.

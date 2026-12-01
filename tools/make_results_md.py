@@ -210,6 +210,34 @@ ROWS.append(
     )
 )
 
+ROWS.append(
+    (
+        "Gợi ý: chọn thành phần ALS của bản trộn, validation (ADR-0008)",
+        "12_blend_component_validation",
+        [
+            ("Cổng tái tạo qua", "gate.passed"),
+            ("NDCG@10 validation của history 7 ngày", "history_val_ndcg@10"),
+            ("ALS được chọn cho bản trộn", "selected"),
+            ("Đối chứng trên test", "comparison"),
+        ],
+    )
+)
+ROWS.append(
+    (
+        "Gợi ý: test bản trộn được chọn vs đối chứng, 3 seed (ADR-0008)",
+        "13_blend_test",
+        [
+            ("Seed", "seeds"),
+            ("Cấu hình", "config"),
+            ("User chung", "n_common_users"),
+            ("NDCG@10 bản trộn được chọn (TB)", "test_summary.history_als.ndcg@10_mean"),
+            ("NDCG@10 bản trộn đối chứng (TB)", "test_summary.history_als_cmp.ndcg@10_mean"),
+            ("NDCG@10 history", "test_summary.history.ndcg@10_mean"),
+            ("Verdict (mọi seed)", "verdicts"),
+        ],
+    )
+)
+
 # extra tables rendered from lists of records: (file, json path, title, columns)
 TABLES = [
     (
@@ -256,6 +284,18 @@ TABLES = [
     ),
     (
         "11_recsys_test",
+        "significance",
+        "Bootstrap ghép cặp theo seed",
+        ["a", "b", "seed", "diff", "ci95", "verdict"],
+    ),
+    (
+        "12_blend_component_validation",
+        "ranking",
+        "Xếp hạng ứng viên theo NDCG@10 validation của bản trộn",
+        ["rank", "alpha", "blend_val_ndcg@10", "als_val_ndcg@10", "source"],
+    ),
+    (
+        "13_blend_test",
         "significance",
         "Bootstrap ghép cặp theo seed",
         ["a", "b", "seed", "diff", "ci95", "verdict"],

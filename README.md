@@ -21,6 +21,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Báo cáo, slide, release [v1.0.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.0.0); [v1.1.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.1.0) thêm kiểm độ vững của hệ gợi ý (notebook 10–11) | ✅ |
 | Notebook 10: mở rộng lưới gợi ý để kiểm kết luận của 06 ([ADR-0006](docs/decisions/ADR-0006-recsys-grid-extension.md)) | ✅ validation (cổng tái tạo qua, vẫn chọn history + ALS); test chạy ở notebook 11 |
 | Notebook 11: test của cấu hình mở rộng, 3 kernel song song, mỗi kernel một seed ([ADR-0007](docs/decisions/ADR-0007-recsys-test-per-seed.md)) | ✅ 3 seed, kết luận của 06 giữ nguyên |
+| Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | ⏳ đang chạy trên Kaggle |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
@@ -37,6 +38,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | [09](notebooks/09_hadoop_real.ipynb) | MapReduce có cho cùng kết quả với Spark trên dữ liệu thật? | Hadoop 3.3.6 Streaming, so từng khóa |
 | [10](notebooks/10_recsys_grid_extension.ipynb) | Kết luận của 06 có còn đúng khi ALS và history được chỉnh rộng hơn? | cổng tái tạo + lưới mở rộng (ADR-0006) |
 | [11](notebooks/11_recsys_test_seed.ipynb) | Trên test, bản trộn còn thắng ALS rank 128 và history ở cả 3 seed? | test một seed mỗi kernel, gộp bằng `combine_seed_runs.py` (ADR-0007) |
+| [12](notebooks/12_blend_component_validation.ipynb) | ALS nào cho bản trộn tốt nhất (chọn theo validation của chính bản trộn)? | cổng tái tạo + ALS rank 16–64 × α 10/40; test bằng notebook 11 với tiền tố `13_blend_test` (ADR-0008) |
 
 ## Kết quả chính (v1.1.0, toàn bộ dữ liệu)
 
@@ -92,7 +94,7 @@ PROJECT.md              đặc tả đề tài, RQ, dữ liệu, rubric, rủi r
 PLAN.md                 mốc M1-M11 và tiêu chí xong (đặt trước khi xem kết quả)
 CLAUDE.md               hướng dẫn cho trợ lý AI/cộng tác viên (lệnh, quy ước, bất biến)
 docs/                   INSTRUCTIONS, DATASETS, GITHUB_WORKFLOW, HADOOP, RUBRIC_MAPPING, REPORT_OUTLINE, RESULTS
-docs/decisions/         ADR: dữ liệu và split, luật chọn mô hình, Hadoop, Kaggle qua Actions, phương án dự phòng, mở rộng lưới, test theo seed
+docs/decisions/         ADR: dữ liệu và split, luật chọn mô hình, Hadoop, Kaggle qua Actions, phương án dự phòng, mở rộng lưới, test theo seed, thành phần của bản trộn
 src/bdm/                thư viện: io, sessions, sketches, lsh, fpm, graph, recsys, segmentation, eda, results
 notebooks/src/*.py      nguồn notebook (jupytext "# %%"); notebooks/*.ipynb sinh bằng tools/build_notebooks.py
 hadoop/                 mapper/reducer Hadoop Streaming + script chạy

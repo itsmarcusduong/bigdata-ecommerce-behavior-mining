@@ -36,3 +36,9 @@ def test_runs_must_be_comparable():
         c.combine({42: run(42, .09, "better"), 7: run(7, .09, "better", n=99)}, [42, 7])
     with pytest.raises(ValueError, match="deterministic"):
         c.combine({42: run(42, .09, "better"), 7: run(7, .09, "better", hist=0.2)}, [42, 7])
+
+
+def test_prefix_names_the_output():
+    out = c.combine({42: run(42, .09, "better"), 7: run(7, .09, "better")}, [42, 7], "13_blend_test")
+    assert out["experiment"] == "13_blend_test"
+    assert out["source_files"] == ["results/13_blend_test_seed42.json", "results/13_blend_test_seed7.json"]
