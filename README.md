@@ -21,7 +21,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Báo cáo, slide, release [v1.0.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.0.0); [v1.1.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.1.0) thêm kiểm độ vững của hệ gợi ý (notebook 10–11) | ✅ |
 | Notebook 10: mở rộng lưới gợi ý để kiểm kết luận của 06 ([ADR-0006](docs/decisions/ADR-0006-recsys-grid-extension.md)) | ✅ validation (cổng tái tạo qua, vẫn chọn history + ALS); test chạy ở notebook 11 |
 | Notebook 11: test của cấu hình mở rộng, 3 kernel song song, mỗi kernel một seed ([ADR-0007](docs/decisions/ADR-0007-recsys-test-per-seed.md)) | ✅ 3 seed, kết luận của 06 giữ nguyên |
-| Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | ⏳ đang chạy trên Kaggle |
+| Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | 🟡 validation xong (cổng tái tạo qua; chọn ALS rank 32, α 40); test 3 seed đang chạy |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 

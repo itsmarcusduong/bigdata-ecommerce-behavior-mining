@@ -1,0 +1,161 @@
+{
+  "experiment": "12_blend_component_validation",
+  "created_utc": "2026-12-01T23:21:33.416390+00:00",
+  "fraction": 1.0,
+  "cutoff": "2019-11-15",
+  "val_cutoff": "2019-11-08",
+  "n_val_users": 68399,
+  "seed": 42,
+  "history_half_life_days": 7.0,
+  "history_val_ndcg@10": 0.12371,
+  "candidates": [
+    {
+      "rank": 16,
+      "alpha": 10.0,
+      "fit_s": 776.5,
+      "als_val_ndcg@10": 0.09112,
+      "blend_val_ndcg@10": 0.13461,
+      "blend_val_recall@10": 0.19094
+    },
+    {
+      "rank": 16,
+      "alpha": 40.0,
+      "fit_s": 800.7,
+      "als_val_ndcg@10": 0.08629,
+      "blend_val_ndcg@10": 0.1346,
+      "blend_val_recall@10": 0.19095
+    },
+    {
+      "rank": 32,
+      "alpha": 10.0,
+      "fit_s": 1166.9,
+      "als_val_ndcg@10": 0.09548,
+      "blend_val_ndcg@10": 0.13448,
+      "blend_val_recall@10": 0.19105
+    },
+    {
+      "rank": 32,
+      "alpha": 40.0,
+      "fit_s": 1183.0,
+      "als_val_ndcg@10": 0.09091,
+      "blend_val_ndcg@10": 0.13466,
+      "blend_val_recall@10": 0.19143
+    },
+    {
+      "rank": 64,
+      "alpha": 10.0,
+      "fit_s": 2273.5,
+      "als_val_ndcg@10": 0.09902,
+      "blend_val_ndcg@10": 0.13365,
+      "blend_val_recall@10": 0.18907
+    },
+    {
+      "rank": 64,
+      "alpha": 40.0,
+      "fit_s": 2284.6,
+      "als_val_ndcg@10": 0.09442,
+      "blend_val_ndcg@10": 0.13399,
+      "blend_val_recall@10": 0.18969
+    }
+  ],
+  "gate": {
+    "applicable": true,
+    "passed": true,
+    "rows": [
+      {
+        "check": "history",
+        "now": 0.12371,
+        "run06": 0.12371,
+        "tol": 0.0001,
+        "ok": true
+      },
+      {
+        "check": "als_64x10",
+        "now": 0.09902,
+        "run06": 0.09902,
+        "tol": 0.002,
+        "ok": true
+      },
+      {
+        "check": "blend_64x10",
+        "now": 0.13365,
+        "run06": 0.13365,
+        "tol": 0.002,
+        "ok": true
+      }
+    ]
+  },
+  "adr": "docs/decisions/ADR-0008-blend-als-component.md",
+  "ranking": [
+    {
+      "rank": 32,
+      "alpha": 40.0,
+      "fit_s": 1183.0,
+      "als_val_ndcg@10": 0.09091,
+      "blend_val_ndcg@10": 0.13466,
+      "blend_val_recall@10": 0.19143,
+      "source": "this run"
+    },
+    {
+      "rank": 16,
+      "alpha": 10.0,
+      "fit_s": 776.5,
+      "als_val_ndcg@10": 0.09112,
+      "blend_val_ndcg@10": 0.13461,
+      "blend_val_recall@10": 0.19094,
+      "source": "this run"
+    },
+    {
+      "rank": 16,
+      "alpha": 40.0,
+      "fit_s": 800.7,
+      "als_val_ndcg@10": 0.08629,
+      "blend_val_ndcg@10": 0.1346,
+      "blend_val_recall@10": 0.19095,
+      "source": "this run"
+    },
+    {
+      "rank": 32,
+      "alpha": 10.0,
+      "fit_s": 1166.9,
+      "als_val_ndcg@10": 0.09548,
+      "blend_val_ndcg@10": 0.13448,
+      "blend_val_recall@10": 0.19105,
+      "source": "this run"
+    },
+    {
+      "rank": 64,
+      "alpha": 40.0,
+      "fit_s": 2284.6,
+      "als_val_ndcg@10": 0.09442,
+      "blend_val_ndcg@10": 0.13399,
+      "blend_val_recall@10": 0.18969,
+      "source": "this run"
+    },
+    {
+      "rank": 64,
+      "alpha": 10.0,
+      "fit_s": 2273.5,
+      "als_val_ndcg@10": 0.09902,
+      "blend_val_ndcg@10": 0.13365,
+      "blend_val_recall@10": 0.18907,
+      "source": "this run"
+    },
+    {
+      "rank": 128,
+      "alpha": 10.0,
+      "blend_val_ndcg@10": 0.13183,
+      "source": "results/10_validation_grid_from_log.json"
+    }
+  ],
+  "selected": {
+    "rank": 32,
+    "alpha": 40.0,
+    "blend_val_ndcg@10": 0.13466
+  },
+  "comparison": {
+    "rank": 64,
+    "alpha": 10.0,
+    "why": "v1.0.0 blend"
+  }
+}

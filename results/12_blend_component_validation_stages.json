@@ -1,0 +1,121 @@
+[
+  {
+    "stage": "split",
+    "status": "OK",
+    "utc": "2026-12-01T20:55:00.285798+00:00",
+    "n_val_users": 68399
+  },
+  {
+    "stage": "als_16x10",
+    "status": "OK",
+    "utc": "2026-12-01T21:11:04.513784+00:00",
+    "rank": 16,
+    "alpha": 10.0,
+    "fit_s": 776.5,
+    "als_val_ndcg@10": 0.09112,
+    "blend_val_ndcg@10": 0.13461,
+    "blend_val_recall@10": 0.19094
+  },
+  {
+    "stage": "als_16x40",
+    "status": "OK",
+    "utc": "2026-12-01T21:24:49.237916+00:00",
+    "rank": 16,
+    "alpha": 40.0,
+    "fit_s": 800.7,
+    "als_val_ndcg@10": 0.08629,
+    "blend_val_ndcg@10": 0.1346,
+    "blend_val_recall@10": 0.19095
+  },
+  {
+    "stage": "als_32x10",
+    "status": "OK",
+    "utc": "2026-12-01T21:44:38.507350+00:00",
+    "rank": 32,
+    "alpha": 10.0,
+    "fit_s": 1166.9,
+    "als_val_ndcg@10": 0.09548,
+    "blend_val_ndcg@10": 0.13448,
+    "blend_val_recall@10": 0.19105
+  },
+  {
+    "stage": "als_32x40",
+    "status": "OK",
+    "utc": "2026-12-01T22:04:48.382603+00:00",
+    "rank": 32,
+    "alpha": 40.0,
+    "fit_s": 1183.0,
+    "als_val_ndcg@10": 0.09091,
+    "blend_val_ndcg@10": 0.13466,
+    "blend_val_recall@10": 0.19143
+  },
+  {
+    "stage": "als_64x10",
+    "status": "OK",
+    "utc": "2026-12-01T22:43:06.682357+00:00",
+    "rank": 64,
+    "alpha": 10.0,
+    "fit_s": 2273.5,
+    "als_val_ndcg@10": 0.09902,
+    "blend_val_ndcg@10": 0.13365,
+    "blend_val_recall@10": 0.18907
+  },
+  {
+    "stage": "als_64x40",
+    "status": "OK",
+    "utc": "2026-12-01T23:21:33.270554+00:00",
+    "rank": 64,
+    "alpha": 40.0,
+    "fit_s": 2284.6,
+    "als_val_ndcg@10": 0.09442,
+    "blend_val_ndcg@10": 0.13399,
+    "blend_val_recall@10": 0.18969
+  },
+  {
+    "stage": "gate",
+    "status": "OK",
+    "utc": "2026-12-01T23:21:33.413636+00:00",
+    "gate": {
+      "applicable": true,
+      "passed": true,
+      "rows": [
+        {
+          "check": "history",
+          "now": 0.12371,
+          "run06": 0.12371,
+          "tol": 0.0001,
+          "ok": true
+        },
+        {
+          "check": "als_64x10",
+          "now": 0.09902,
+          "run06": 0.09902,
+          "tol": 0.002,
+          "ok": true
+        },
+        {
+          "check": "blend_64x10",
+          "now": 0.13365,
+          "run06": 0.13365,
+          "tol": 0.002,
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "stage": "selection",
+    "status": "OK",
+    "utc": "2026-12-01T23:21:33.416025+00:00",
+    "selected": {
+      "rank": 32,
+      "alpha": 40.0,
+      "blend_val_ndcg@10": 0.13466
+    },
+    "comparison": {
+      "rank": 64,
+      "alpha": 10.0,
+      "why": "v1.0.0 blend"
+    }
+  }
+]
