@@ -249,9 +249,29 @@ FRACTION = **1**, chạy lúc `2026-11-21T10:35:19.376490+00:00`
 | Thời gian Hadoop: đếm / giỏ+cặp (s) | 327.1 / 102.3 | `jobs.*.seconds` |
 | Thời gian Spark: đếm / cặp (s) | 100.7 / 168.6 | `spark` |
 
-## Gợi ý: mở rộng lưới history và ALS (ADR-0006) - `results/10_recsys_grid_extension.json`
+## Gợi ý: mở rộng lưới history và ALS, validation (ADR-0006; kernel dừng ở mốc 12 h, test ở notebook 11) - `results/10_validation_grid_from_log.json`
 
-_chưa chạy_
+FRACTION = **1**, chạy lúc `?` (trích từ log kernel, nguồn ghi ở khóa `source`)
+
+| Chỉ số | Giá trị | Nguồn |
+|---|---|---|
+| Cutoff / validation cutoff | 2019-11-15 | `cutoff` |
+| Validation từ | 2019-11-08 | `val_cutoff` |
+| Số cấu hình | 9 | `validation_grid` |
+
+**Validation: lưới mở rộng (popularity, history 7 và ALS 64-10 là cổng tái tạo, khớp run 06)** (`validation_grid`)
+
+| family | params | val_ndcg@10 | val_recall@10 | fit_s |
+|---|---|---|---|---|
+| popularity |  | 0.06933 | 0.1187 | 0 |
+| history | half_life_days=7 | 0.1237 | 0.1639 | 0.6 |
+| history | half_life_days=14 | 0.1234 | 0.164 | 0.3 |
+| history | half_life_days=30 | 0.1216 | 0.1627 | 0.3 |
+| als | rank=64, alpha=10 | 0.09902 | 0.1603 | 1,654 |
+| als | rank=64, alpha=3 | 0.09667 | 0.1533 | 1,693 |
+| als | rank=128, alpha=10 | 0.1009 | 0.162 | 10,411 |
+| als | rank=128, alpha=3 | 0.09838 | 0.1563 | 10,633 |
+| history_als | half_life_days=7, rank=128, alpha=10 | 0.1318 | 0.1845 | 0.6 |
 
 ## Gợi ý: test của cấu hình mở rộng, 3 seed (ADR-0007) - `results/11_recsys_test.json`
 
