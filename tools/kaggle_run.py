@@ -44,6 +44,8 @@ NOTEBOOKS = {
     "11s42": ("11_recsys_test_seed", "BDM 11 Recsys Test Seed 42", [], {"BDM_SEED": "42"}),
     "11s7": ("11_recsys_test_seed", "BDM 11 Recsys Test Seed 7", [], {"BDM_SEED": "7"}),
     "11s2024": ("11_recsys_test_seed", "BDM 11 Recsys Test Seed 2024", [], {"BDM_SEED": "2024"}),
+    "12": ("12_blend_component_validation", "BDM 12 Blend Component Validation", []),
+    # ADR-0008 test ("13_blend_test", notebook 11 with a comparison blend): keys added after notebook 12 has chosen
 }
 
 
