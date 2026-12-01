@@ -307,7 +307,26 @@ FRACTION = **1**, chạy lúc `2026-11-28T10:49:39.810602+00:00`
 
 ## Gợi ý: chọn thành phần ALS của bản trộn, validation (ADR-0008) - `results/12_blend_component_validation.json`
 
-_chưa chạy_
+FRACTION = **1**, chạy lúc `2026-12-01T23:21:33.416390+00:00`
+
+| Chỉ số | Giá trị | Nguồn |
+|---|---|---|
+| Cổng tái tạo qua | có | `gate.passed` |
+| NDCG@10 validation của history 7 ngày | 0.1237 | `history_val_ndcg@10` |
+| ALS được chọn cho bản trộn | {'rank': 32, 'alpha': 40.0, 'blend_val_ndcg@10': 0.13466} | `selected` |
+| Đối chứng trên test | {'rank': 64, 'alpha': 10.0, 'why': 'v1.0.0 blend'} | `comparison` |
+
+**Xếp hạng ứng viên theo NDCG@10 validation của bản trộn** (`ranking`)
+
+| rank | alpha | blend_val_ndcg@10 | als_val_ndcg@10 | source |
+|---|---|---|---|---|
+| 32 | 40 | 0.1347 | 0.09091 | this run |
+| 16 | 10 | 0.1346 | 0.09112 | this run |
+| 16 | 40 | 0.1346 | 0.08629 | this run |
+| 32 | 10 | 0.1345 | 0.09548 | this run |
+| 64 | 40 | 0.134 | 0.09442 | this run |
+| 64 | 10 | 0.1336 | 0.09902 | this run |
+| 128 | 10 | 0.1318 | chưa chạy | results/10_validation_grid_from_log.json |
 
 ## Gợi ý: test bản trộn được chọn vs đối chứng, 3 seed (ADR-0008) - `results/13_blend_test.json`
 
