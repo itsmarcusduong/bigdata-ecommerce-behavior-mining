@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-11-28T12:47:18.628914+00:00",
-  "source_commit": "582d6d994a27d3376d34c17dde583cad7b8af747",
+  "generated_utc": "2026-12-02T03:05:54.869383+00:00",
+  "source_commit": "23ff3c619dbe0ff059fae4ae2152279311b8e3cd",
   "files": [
     {
       "path": "results/.gitkeep",
@@ -123,6 +123,61 @@
       "path": "results/11_recsys_test_seed7_stages.json",
       "bytes": 617,
       "sha256": "a9d5ee66df0063a2c3fa4b7e207a58a7fc97614669352131a5fcbb838e3de53e"
+    },
+    {
+      "path": "results/12_blend_component_validation.json",
+      "bytes": 3546,
+      "sha256": "a72d3a5145d4af6a12284eb6b40f0eccb1b019705e5fec9273e432f683ea894c",
+      "created_utc": "2026-12-01T23:21:33.416390+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/12_blend_component_validation_stages.json",
+      "bytes": 2615,
+      "sha256": "43f1c00a339f5856577caf461e2d21522c445f6d78ee3dbcdeefb04593d71d56"
+    },
+    {
+      "path": "results/13_blend_test.json",
+      "bytes": 6266,
+      "sha256": "5b33a38c20c63efb406ce41828608de8706211f1a1d87e4b9e3675389ed99ef4",
+      "created_utc": "2026-12-02T01:39:49.954613+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/13_blend_test_seed2024.json",
+      "bytes": 6340,
+      "sha256": "78f1d321d7e521a8e2ce77bb2c128efb61117fdb780b77aed9c77e8b541d91f1",
+      "created_utc": "2026-12-02T01:39:49.954613+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/13_blend_test_seed2024_stages.json",
+      "bytes": 794,
+      "sha256": "89ae27102a79fb54f6c34e5357571965a858a8f915386607c84c1b3cf1f2c14a"
+    },
+    {
+      "path": "results/13_blend_test_seed42.json",
+      "bytes": 6293,
+      "sha256": "cdbcc818b0699d58332b8074b20add68042920009de55009b07f4d9591ebce8f",
+      "created_utc": "2026-12-02T01:36:10.317849+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/13_blend_test_seed42_stages.json",
+      "bytes": 794,
+      "sha256": "99e579570f058b985d9eabed7a20821963734fb18f021b4fde4ae3a8e1b4498f"
+    },
+    {
+      "path": "results/13_blend_test_seed7.json",
+      "bytes": 6331,
+      "sha256": "180db7c6781f3d0a1422ec735826703e4d03165d18d77694e5d6ba1cbeb763ff",
+      "created_utc": "2026-12-02T01:29:31.900039+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/13_blend_test_seed7_stages.json",
+      "bytes": 793,
+      "sha256": "251acce5b2e9c7b490c25798cd49e3092a0d420aa8f28d28ddd62d04267700a6"
     },
     {
       "path": "results/figures/01_daily_events.png",
