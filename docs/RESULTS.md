@@ -330,7 +330,37 @@ FRACTION = **1**, chạy lúc `2026-12-01T23:21:33.416390+00:00`
 
 ## Gợi ý: test bản trộn được chọn vs đối chứng, 3 seed (ADR-0008) - `results/13_blend_test.json`
 
-_chưa chạy_
+FRACTION = **1**, chạy lúc `2026-12-02T01:39:49.954613+00:00`
+
+| Chỉ số | Giá trị | Nguồn |
+|---|---|---|
+| Seed | [42, 7, 2024] | `seeds` |
+| Cấu hình | {'history': {'half_life_days': 7.0}, 'als': {'rank': 32, 'alpha': 40.0, 'reg': 0.05, 'max_iter': 8}, 'als_comparison': {'rank': 64, 'alpha': 10.0, 'reg': 0.05, 'max_iter': 8}} | `config` |
+| User chung | 172,676 | `n_common_users` |
+| NDCG@10 bản trộn được chọn (TB) | 0.1129 | `test_summary.history_als.ndcg@10_mean` |
+| NDCG@10 bản trộn đối chứng (TB) | 0.1122 | `test_summary.history_als_cmp.ndcg@10_mean` |
+| NDCG@10 history | 0.1038 | `test_summary.history.ndcg@10_mean` |
+| Verdict (mọi seed) | {'history_als vs history': 'better', 'history_als vs als': 'better', 'history_als vs popularity': 'better', 'history vs als': 'better', 'history_als vs history_als_cmp': 'better'} | `verdicts` |
+
+**Bootstrap ghép cặp theo seed** (`significance`)
+
+| a | b | seed | diff | ci95 | verdict |
+|---|---|---|---|---|---|
+| history_als | history | 42 | 0.009155 | [0.008671, 0.009634] | better |
+| history_als | history | 7 | 0.009132 | [0.008663, 0.00961] | better |
+| history_als | history | 2024 | 0.009029 | [0.008576, 0.009477] | better |
+| history_als | als | 42 | 0.03499 | [0.03274, 0.03706] | better |
+| history_als | als | 7 | 0.03506 | [0.03294, 0.03704] | better |
+| history_als | als | 2024 | 0.03473 | [0.03274, 0.03676] | better |
+| history_als | popularity | 42 | 0.05377 | [0.05135, 0.05636] | better |
+| history_als | popularity | 7 | 0.05375 | [0.05129, 0.05616] | better |
+| history_als | popularity | 2024 | 0.05365 | [0.05115, 0.0561] | better |
+| history | als | 42 | 0.02584 | [0.02351, 0.02805] | better |
+| history | als | 7 | 0.02593 | [0.02367, 0.02808] | better |
+| history | als | 2024 | 0.0257 | [0.02354, 0.02793] | better |
+| history_als | history_als_cmp | 42 | 0.0007561 | [0.0004219, 0.001103] | better |
+| history_als | history_als_cmp | 7 | 0.0007133 | [0.0003979, 0.001057] | better |
+| history_als | history_als_cmp | 2024 | 0.0005779 | [0.000243, 0.0009034] | better |
 
 ## Hadoop 3.3.6 thật trên dữ liệu synthetic - `results/hadoop/hadoop_vs_pipe.json`
 

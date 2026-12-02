@@ -21,7 +21,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Báo cáo, slide, release [v1.0.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.0.0); [v1.1.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.1.0) thêm kiểm độ vững của hệ gợi ý (notebook 10–11) | ✅ |
 | Notebook 10: mở rộng lưới gợi ý để kiểm kết luận của 06 ([ADR-0006](docs/decisions/ADR-0006-recsys-grid-extension.md)) | ✅ validation (cổng tái tạo qua, vẫn chọn history + ALS); test chạy ở notebook 11 |
 | Notebook 11: test của cấu hình mở rộng, 3 kernel song song, mỗi kernel một seed ([ADR-0007](docs/decisions/ADR-0007-recsys-test-per-seed.md)) | ✅ 3 seed, kết luận của 06 giữ nguyên |
-| Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | 🟡 validation xong (cổng tái tạo qua; chọn ALS rank 32, α 40); test 3 seed đang chạy |
+| Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | ✅ chọn ALS rank 32, α 40; trên test tốt hơn bản trộn 64/10 của v1.0.0 ở cả 3 seed → mô hình chính mới |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
@@ -48,8 +48,9 @@ Số lấy từ `results/*.json`; bảng đầy đủ kèm khóa nguồn ở [do
 - **Tập phổ biến:** PCY giảm 99,6% cặp ứng viên so với A-Priori, cùng kết quả, nhưng chậm hơn trong bản RDD Python.
 - **LSH:** 1.578 cặp tương tự trong 202 s (so mọi cặp ~81 giờ); ở Jaccard 0,2 recall 0,975 so với 0,870 của MinHashLSH mặc định.
 - **PageRank:** Spearman 0,79 với lượt xem, 0,60 với lượt mua.
-- **Gợi ý:** history + ALS được chọn trên validation, tốt hơn mọi họ ở cả 3 seed (NDCG@10 test 0,1122; history 0,1038; ALS 0,0883;
-  popularity 0,0591).
+- **Gợi ý:** history + ALS được chọn trên validation, tốt hơn mọi họ ở cả 3 seed. Mô hình chính hiện tại (notebook 12 + test,
+  ADR-0008) dùng ALS rank 32, α 40 trong bản trộn: NDCG@10 test 0,1129, tốt hơn bản trộn ALS 64/10 của v1.0.0 (0,1122,
+  +0,0006 đến +0,0008, cả 3 seed), history 0,1038 và popularity 0,0591. ALS 64/10 đứng riêng: 0,0883.
 - **Kiểm độ vững (notebook 10–11):** lưới mở rộng vẫn chọn history + ALS; history half-life 7 ngày là tối ưu bên trong lưới,
   ALS rank 128 chỉ nhỉnh hơn rank 64 (test NDCG@10 0,0894 so với 0,0883). Trên test với ALS rank 128, ở cả 3 seed: history + ALS
   tốt hơn history (+0,0067), ALS (+0,021) và popularity; history tốt hơn ALS (+0,014).

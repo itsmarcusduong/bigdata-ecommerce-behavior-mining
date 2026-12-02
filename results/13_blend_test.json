@@ -1,0 +1,286 @@
+{
+  "experiment": "13_blend_test",
+  "seeds": [
+    42,
+    7,
+    2024
+  ],
+  "config": {
+    "history": {
+      "half_life_days": 7.0
+    },
+    "als": {
+      "rank": 32,
+      "alpha": 40.0,
+      "reg": 0.05,
+      "max_iter": 8
+    },
+    "als_comparison": {
+      "rank": 64,
+      "alpha": 10.0,
+      "reg": 0.05,
+      "max_iter": 8
+    }
+  },
+  "cutoff": "2019-11-15",
+  "fraction": 1.0,
+  "n_common_users": 172676,
+  "created_utc": "2026-12-02T01:39:49.954613+00:00",
+  "source_files": [
+    "results/13_blend_test_seed42.json",
+    "results/13_blend_test_seed7.json",
+    "results/13_blend_test_seed2024.json"
+  ],
+  "test_summary": {
+    "als": {
+      "ndcg@10_mean": 0.07792906684432886,
+      "ndcg@10_sd": 0.0001171832559052671,
+      "ndcg@10_by_seed": {
+        "42": 0.07791450309818722,
+        "7": 0.07781984619194078,
+        "2024": 0.07805285124285857
+      }
+    },
+    "history": {
+      "ndcg@10_mean": 0.10375078530869758,
+      "ndcg@10_sd": 0.0,
+      "ndcg@10_by_seed": {
+        "42": 0.10375078530869758,
+        "7": 0.10375078530869758,
+        "2024": 0.10375078530869758
+      }
+    },
+    "history_als": {
+      "ndcg@10_mean": 0.11285608313379779,
+      "ndcg@10_sd": 6.731648364385843e-05,
+      "ndcg@10_by_seed": {
+        "42": 0.11290618320646635,
+        "7": 0.1128825014956232,
+        "2024": 0.11277956469930378
+      }
+    },
+    "history_als_cmp": {
+      "ndcg@10_mean": 0.11217364157618037,
+      "ndcg@10_sd": 2.6111695324807976e-05,
+      "ndcg@10_by_seed": {
+        "42": 0.11215005300831891,
+        "7": 0.11216917224328028,
+        "2024": 0.11220169947694192
+      }
+    },
+    "popularity": {
+      "ndcg@10_mean": 0.05913256803134489,
+      "ndcg@10_sd": 0.0,
+      "ndcg@10_by_seed": {
+        "42": 0.05913256803134489,
+        "7": 0.05913256803134489,
+        "2024": 0.05913256803134489
+      }
+    }
+  },
+  "significance": [
+    {
+      "a": "history_als",
+      "b": "history",
+      "seed": 42,
+      "n_users": 50000,
+      "diff": 0.00915539789776876,
+      "ci95": [
+        0.008671246067984875,
+        0.00963361504323543
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "history",
+      "seed": 7,
+      "n_users": 50000,
+      "diff": 0.00913171618692562,
+      "ci95": [
+        0.008662990669261137,
+        0.009609796440127863
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "history",
+      "seed": 2024,
+      "n_users": 50000,
+      "diff": 0.009028779390606178,
+      "ci95": [
+        0.00857566045661777,
+        0.009476614358560898
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "als",
+      "seed": 42,
+      "n_users": 50000,
+      "diff": 0.03499168010827912,
+      "ci95": [
+        0.03274291480260726,
+        0.03706128678476244
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "als",
+      "seed": 7,
+      "n_users": 50000,
+      "diff": 0.03506265530368242,
+      "ci95": [
+        0.03293644589169756,
+        0.037037375245525375
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "als",
+      "seed": 2024,
+      "n_users": 50000,
+      "diff": 0.034726713456445193,
+      "ci95": [
+        0.03274196583269808,
+        0.036759924041026154
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "popularity",
+      "seed": 42,
+      "n_users": 50000,
+      "diff": 0.05377361517512145,
+      "ci95": [
+        0.05134677434655094,
+        0.05636114947294156
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "popularity",
+      "seed": 7,
+      "n_users": 50000,
+      "diff": 0.05374993346427832,
+      "ci95": [
+        0.05128879130759532,
+        0.05615756643018854
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "popularity",
+      "seed": 2024,
+      "n_users": 50000,
+      "diff": 0.05364699666795887,
+      "ci95": [
+        0.0511472276843953,
+        0.05609801646852134
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history",
+      "b": "als",
+      "seed": 42,
+      "n_users": 50000,
+      "diff": 0.025836282210510358,
+      "ci95": [
+        0.023508880270374993,
+        0.02804502963756321
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history",
+      "b": "als",
+      "seed": 7,
+      "n_users": 50000,
+      "diff": 0.0259309391167568,
+      "ci95": [
+        0.023674211278825658,
+        0.028081862277167063
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history",
+      "b": "als",
+      "seed": 2024,
+      "n_users": 50000,
+      "diff": 0.025697934065839013,
+      "ci95": [
+        0.023535148256354863,
+        0.02792632994698973
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "history_als_cmp",
+      "seed": 42,
+      "n_users": 50000,
+      "diff": 0.0007561301981474217,
+      "ci95": [
+        0.0004218923397126341,
+        0.0011026510684682192
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "history_als_cmp",
+      "seed": 7,
+      "n_users": 50000,
+      "diff": 0.0007133292523429274,
+      "ci95": [
+        0.000397919274536969,
+        0.0010565085994779858
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    },
+    {
+      "a": "history_als",
+      "b": "history_als_cmp",
+      "seed": 2024,
+      "n_users": 50000,
+      "diff": 0.0005778652223618448,
+      "ci95": [
+        0.0002430001874127656,
+        0.0009034240047586354
+      ],
+      "p_le_0": 0.0,
+      "verdict": "better"
+    }
+  ],
+  "verdicts": {
+    "history_als vs history": "better",
+    "history_als vs als": "better",
+    "history_als vs popularity": "better",
+    "history vs als": "better",
+    "history_als vs history_als_cmp": "better"
+  },
+  "rule": "better only if the paired-bootstrap 95% CI excludes 0 (positive) for every seed (ADR-0002/0007)"
+}
