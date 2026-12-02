@@ -29,6 +29,9 @@ USER = "minhquangdng"
 REES46 = "mkechinov/ecommerce-behavior-data-from-multi-category-store"
 INSTACART = "psparks/instacart-market-basket-analysis"
 # notebook id -> (file stem, title, extra dataset sources)
+BLEND_TEST = {"BDM_RESULT_PREFIX": "13_blend_test", "BDM_ADR": "docs/decisions/ADR-0008-blend-als-component.md",
+              "BDM_ALS_RANK": "32", "BDM_ALS_ALPHA": "40", "BDM_ALS2_RANK": "64", "BDM_ALS2_ALPHA": "10"}
+
 NOTEBOOKS = {
     "01": ("01_ingest_eda", "BDM 01 Ingest EDA", [REES46]),
     "02": ("02_streaming_sketches", "BDM 02 Streaming Sketches", []),
@@ -45,7 +48,11 @@ NOTEBOOKS = {
     "11s7": ("11_recsys_test_seed", "BDM 11 Recsys Test Seed 7", [], {"BDM_SEED": "7"}),
     "11s2024": ("11_recsys_test_seed", "BDM 11 Recsys Test Seed 2024", [], {"BDM_SEED": "2024"}),
     "12": ("12_blend_component_validation", "BDM 12 Blend Component Validation", []),
-    # ADR-0008 test ("13_blend_test", notebook 11 with a comparison blend): keys added after notebook 12 has chosen
+    # ADR-0008 test: notebook 11 with prefix 13_blend_test. Selected ALS 32/40 and comparison 64/10 come from
+    # results/12_blend_component_validation.json ("selected", "comparison"), chosen by the pre-registered rule (#89).
+    "13s42": ("11_recsys_test_seed", "BDM 13 Blend Test Seed 42", [], {**BLEND_TEST, "BDM_SEED": "42"}),
+    "13s7": ("11_recsys_test_seed", "BDM 13 Blend Test Seed 7", [], {**BLEND_TEST, "BDM_SEED": "7"}),
+    "13s2024": ("11_recsys_test_seed", "BDM 13 Blend Test Seed 2024", [], {**BLEND_TEST, "BDM_SEED": "2024"}),
 }
 
 
