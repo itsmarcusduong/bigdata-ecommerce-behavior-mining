@@ -31,6 +31,10 @@ INSTACART = "psparks/instacart-market-basket-analysis"
 # notebook id -> (file stem, title, extra dataset sources)
 BLEND_TEST = {"BDM_RESULT_PREFIX": "13_blend_test", "BDM_ADR": "docs/decisions/ADR-0008-blend-als-component.md",
               "BDM_ALS_RANK": "32", "BDM_ALS_ALPHA": "40", "BDM_ALS2_RANK": "64", "BDM_ALS2_ALPHA": "10"}
+# ADR-0009: the selected blend (ALS 32/40) against the two rank-16 near-ties of notebook 12 on test
+RANK16_TEST = {"BDM_RESULT_PREFIX": "14_blend16_test", "BDM_ADR": "docs/decisions/ADR-0009-blend-rank16-test.md",
+               "BDM_ALS_RANK": "32", "BDM_ALS_ALPHA": "40", "BDM_ALS2_RANK": "16", "BDM_ALS2_ALPHA": "10",
+               "BDM_ALS3_RANK": "16", "BDM_ALS3_ALPHA": "40"}
 
 NOTEBOOKS = {
     "01": ("01_ingest_eda", "BDM 01 Ingest EDA", [REES46]),
@@ -53,6 +57,9 @@ NOTEBOOKS = {
     "13s42": ("11_recsys_test_seed", "BDM 13 Blend Test Seed 42", [], {**BLEND_TEST, "BDM_SEED": "42"}),
     "13s7": ("11_recsys_test_seed", "BDM 13 Blend Test Seed 7", [], {**BLEND_TEST, "BDM_SEED": "7"}),
     "13s2024": ("11_recsys_test_seed", "BDM 13 Blend Test Seed 2024", [], {**BLEND_TEST, "BDM_SEED": "2024"}),
+    "14s42": ("11_recsys_test_seed", "BDM 14 Blend16 Test Seed 42", [], {**RANK16_TEST, "BDM_SEED": "42"}),
+    "14s7": ("11_recsys_test_seed", "BDM 14 Blend16 Test Seed 7", [], {**RANK16_TEST, "BDM_SEED": "7"}),
+    "14s2024": ("11_recsys_test_seed", "BDM 14 Blend16 Test Seed 2024", [], {**RANK16_TEST, "BDM_SEED": "2024"}),
 }
 
 

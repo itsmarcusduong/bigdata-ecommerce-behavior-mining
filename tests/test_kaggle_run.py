@@ -106,3 +106,29 @@ def test_blend_test_kernels_follow_notebook_12(monkeypatch):
         assert f'"BDM_ALS_ALPHA", "{sel["selected"]["alpha"]:g}"' in cells
         assert f'"BDM_ALS2_RANK", "{sel["comparison"]["rank"]}"' in cells
         assert f'"BDM_ALS2_ALPHA", "{sel["comparison"]["alpha"]:g}"' in cells
+
+
+def test_rank16_test_kernels_follow_notebook_12(monkeypatch):
+    """ADR-0009: the 14s* kernels bake the selected ALS and the two rank-16 runners-up of notebook 12."""
+    res = Path(__file__).resolve().parents[1] / "results"
+    val = json.loads((res / "12_blend_component_validation.json").read_text())
+    rank16 = [c for c in val["ranking"] if c["rank"] == 16]
+    assert {(c["rank"], c["alpha"]) for c in rank16} == {(16, 10.0), (16, 40.0)}
+    texts = {}
+
+    def fake(*args, **kw):
+        d = Path(args[3])
+        meta = json.loads((d / "kernel-metadata.json").read_text())
+        cells = json.loads(next(d.glob("*.ipynb")).read_text())["cells"]
+        texts[meta["id"]] = "".join("".join(c["source"]) for c in cells)
+        return 0
+
+    monkeypatch.setattr(kaggle_run, "kaggle", fake)
+    for nb, seed in (("14s42", "42"), ("14s7", "7"), ("14s2024", "2024")):
+        assert kaggle_run.push(nb, 1.0, "20g") == 0
+        cells = texts[f"minhquangdng/{kaggle_run.slug(nb)}"]
+        assert f'"BDM_SEED", "{seed}"' in cells and '"BDM_RESULT_PREFIX", "14_blend16_test"' in cells
+        assert f'"BDM_ALS_RANK", "{val["selected"]["rank"]}"' in cells
+        assert f'"BDM_ALS_ALPHA", "{val["selected"]["alpha"]:g}"' in cells
+        assert '"BDM_ALS2_RANK", "16"' in cells and '"BDM_ALS2_ALPHA", "10"' in cells
+        assert '"BDM_ALS3_RANK", "16"' in cells and '"BDM_ALS3_ALPHA", "40"' in cells
