@@ -8,6 +8,8 @@
 #
 # Reused by ADR-0008 (prefix `13_blend_test`): an optional second ALS (`BDM_ALS2_RANK` > 0) gives a comparison blend,
 # and the pair "history_als vs history_als_cmp" is added.
+# Reused by ADR-0009 (prefix `14_blend16_test`): an optional third ALS (`BDM_ALS3_RANK` > 0) gives a second
+# comparison blend `history_als_cmp2` and the pair "history_als vs history_als_cmp2".
 
 # %%
 import gc
@@ -25,6 +27,8 @@ NB = f"{PREFIX}_seed{SEED}"
 ADR = os.environ.get("BDM_ADR", "docs/decisions/ADR-0007-recsys-test-per-seed.md")
 RANK2 = int(os.environ.get("BDM_ALS2_RANK", "0"))      # 0 = no comparison blend
 ALPHA2 = float(os.environ.get("BDM_ALS2_ALPHA", "10"))
+RANK3 = int(os.environ.get("BDM_ALS3_RANK", "0"))      # 0 = no second comparison blend
+ALPHA3 = float(os.environ.get("BDM_ALS3_ALPHA", "10"))
 HALF_LIFE = float(os.environ.get("BDM_HALF_LIFE", "7"))
 RANK = int(os.environ.get("BDM_ALS_RANK", "128"))
 ALPHA = float(os.environ.get("BDM_ALS_ALPHA", "10"))
@@ -44,6 +48,8 @@ out = {"fraction": FRACTION, "cutoff": CUTOFF, "seed": SEED, "adr": ADR,
        "config": {"history": {"half_life_days": HALF_LIFE}, "als": {"rank": RANK, "alpha": ALPHA, "reg": 0.05, "max_iter": 8}}}
 if RANK2:
     out["config"]["als_comparison"] = {"rank": RANK2, "alpha": ALPHA2, "reg": 0.05, "max_iter": 8}
+if RANK3:
+    out["config"]["als_comparison2"] = {"rank": RANK3, "alpha": ALPHA3, "reg": 0.05, "max_iter": 8}
 
 # %% [markdown]
 # ## Refit on all training data and score once on test
@@ -66,6 +72,13 @@ if RANK2:
     del mdl2; gc.collect()
     blend_cmp = recsys.blend_recs(hist_r, als2).cache(); blend_cmp.count()
     mark_stage(NB, "refit_comparison", seconds=round(time.perf_counter() - t1, 1))
+if RANK3:
+    t2 = time.perf_counter()
+    mdl3 = recsys.train_als(ui, rank=RANK3, reg=0.05, alpha=ALPHA3, max_iter=8, seed=SEED)
+    als3 = recsys.als_recs(mdl3, users, 100).cache(); als3.count()
+    del mdl3; gc.collect()
+    blend_cmp2 = recsys.blend_recs(hist_r, als3).cache(); blend_cmp2.count()
+    mark_stage(NB, "refit_comparison2", seconds=round(time.perf_counter() - t2, 1))
 common = als_r.select("user_id").join(hist_r.select("user_id"), "user_id").join(users, "user_id").cache()
 n_common = common.count()
 print(f"users history and ALS can both serve: {n_common:,} of {n_eval:,}; refit {als_seconds:.0f}s")
@@ -73,6 +86,8 @@ print(f"users history and ALS can both serve: {n_common:,} of {n_eval:,}; refit 
 models = {"popularity": pop, "history": hist_r, "als": als_r, "history_als": blend}
 if RANK2:
     models["history_als_cmp"] = blend_cmp
+if RANK3:
+    models["history_als_cmp2"] = blend_cmp2
 test_rows, per_user, coverage = [], {}, {}
 for name, r in models.items():
     m = recsys.evaluate(r, truth, seen, users=common, per_user="ndcg@10")
@@ -88,6 +103,8 @@ pd.DataFrame(test_rows)
 pairs = [("history_als", "history"), ("history_als", "als"), ("history_als", "popularity"), ("history", "als")]
 if RANK2:
     pairs.append(("history_als", "history_als_cmp"))
+if RANK3:
+    pairs.append(("history_als", "history_als_cmp2"))
 sig = []
 for a, b in pairs:
     boot = recsys.paired_bootstrap(per_user[a], per_user[b], seed=SEED)
