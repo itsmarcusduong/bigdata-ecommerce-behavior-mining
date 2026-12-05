@@ -22,7 +22,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Notebook 10: mở rộng lưới gợi ý để kiểm kết luận của 06 ([ADR-0006](docs/decisions/ADR-0006-recsys-grid-extension.md)) | ✅ validation (cổng tái tạo qua, vẫn chọn history + ALS); test chạy ở notebook 11 |
 | Notebook 11: test của cấu hình mở rộng, 3 kernel song song, mỗi kernel một seed ([ADR-0007](docs/decisions/ADR-0007-recsys-test-per-seed.md)) | ✅ 3 seed, kết luận của 06 giữ nguyên |
 | Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | ✅ chọn ALS rank 32, α 40; trên test tốt hơn bản trộn 64/10 của v1.0.0 ở cả 3 seed → mô hình chính mới |
-| Test bổ sung: bản trộn ALS 32/40 so với hai ứng viên rank 16 (16/10, 16/40) trên test ([ADR-0009](docs/decisions/ADR-0009-blend-rank16-test.md)); kiểm độ vững, không đổi mô hình chính | 🟡 đang chạy |
+| Test bổ sung: bản trộn ALS 32/40 so với hai ứng viên rank 16 (16/10, 16/40) trên test ([ADR-0009](docs/decisions/ADR-0009-blend-rank16-test.md)); kiểm độ vững, không đổi mô hình chính | ✅ 3 seed: 32/40 kém bản trộn ALS 16/10 (−0,0003 đến −0,0005), hòa với 16/40 → lựa chọn validation không được xác nhận trên test; mô hình chính giữ 32/40 theo ADR-0009 |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
@@ -52,6 +52,8 @@ Số lấy từ `results/*.json`; bảng đầy đủ kèm khóa nguồn ở [do
 - **Gợi ý:** history + ALS được chọn trên validation, tốt hơn mọi họ ở cả 3 seed. Mô hình chính hiện tại (notebook 12 + test,
   ADR-0008) dùng ALS rank 32, α 40 trong bản trộn: NDCG@10 test 0,1129, tốt hơn bản trộn ALS 64/10 của v1.0.0 (0,1122,
   +0,0006 đến +0,0008, cả 3 seed), history 0,1038 và popularity 0,0591. ALS 64/10 đứng riêng: 0,0883.
+  Giới hạn (ADR-0009): trên test, bản trộn ALS 16/10 nhỉnh hơn 32/40 ở cả 3 seed (0,1133 so với 0,1129) và 16/40 hòa,
+  nên lựa chọn trên validation (ba ứng viên cách nhau < 0,0001) không được xác nhận; mô hình chính vẫn giữ 32/40 vì không chọn trên test.
 - **Kiểm độ vững (notebook 10–11):** lưới mở rộng vẫn chọn history + ALS; history half-life 7 ngày là tối ưu bên trong lưới,
   ALS rank 128 chỉ nhỉnh hơn rank 64 (test NDCG@10 0,0894 so với 0,0883). Trên test với ALS rank 128, ở cả 3 seed: history + ALS
   tốt hơn history (+0,0067), ALS (+0,021) và popularity; history tốt hơn ALS (+0,014).

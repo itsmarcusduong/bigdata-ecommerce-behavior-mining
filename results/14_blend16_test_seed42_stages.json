@@ -1,0 +1,44 @@
+[
+  {
+    "stage": "split",
+    "status": "OK",
+    "utc": "2026-12-03T15:21:57.197040+00:00",
+    "n_eval_users": 206186
+  },
+  {
+    "stage": "refit",
+    "status": "OK",
+    "utc": "2026-12-03T15:55:30.313481+00:00",
+    "seconds": 2012.7
+  },
+  {
+    "stage": "refit_comparison",
+    "status": "OK",
+    "utc": "2026-12-03T16:19:29.115453+00:00",
+    "seconds": 1395.3
+  },
+  {
+    "stage": "refit_comparison2",
+    "status": "OK",
+    "utc": "2026-12-03T16:42:56.627749+00:00",
+    "seconds": 1407.5
+  },
+  {
+    "stage": "test",
+    "status": "OK",
+    "utc": "2026-12-03T16:44:50.383862+00:00",
+    "ndcg10": {
+      "popularity": 0.05913256803134489,
+      "history": 0.10375078530869758,
+      "als": 0.07791450309818722,
+      "history_als": 0.11290618320646635,
+      "history_als_cmp": 0.1132322174715692,
+      "history_als_cmp2": 0.11301903675629608
+    }
+  },
+  {
+    "stage": "saved",
+    "status": "OK",
+    "utc": "2026-12-03T16:44:57.820070+00:00"
+  }
+]
