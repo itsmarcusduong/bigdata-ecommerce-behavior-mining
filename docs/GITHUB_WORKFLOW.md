@@ -42,6 +42,7 @@ Commit theo [Conventional Commits](https://www.conventionalcommits.org): `feat(s
 | M10 Report & demo | 14-15 | báo cáo, slide, demo | v1.0.0 |
 | M11 Kiểm độ vững hệ gợi ý | sau v1.0.0 | mở rộng lưới (10) và test theo seed (11), ADR-0006/0007 | v1.1.0 |
 | M12 Thành phần ALS của bản trộn | sau v1.1.0 | notebook 12 + test theo seed, ADR-0008 | v1.2.0 |
+| M13 Bản trộn 32/40 vs ứng viên rank 16 | sau v1.2.0 | test 3 seed, ADR-0009 (kiểm độ vững) | v1.2.1 |
 
 > Quy ước tag: `v0.N.0` đánh dấu *code-complete + kiểm thử* của milestone; kết quả Kaggle thật được ghi nhận qua các issue
 > "Run on Kaggle" và PR `results/...`. `v1.0.0` chỉ gắn sau khi M9 hoàn tất và báo cáo xong.
