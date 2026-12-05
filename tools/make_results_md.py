@@ -237,6 +237,21 @@ ROWS.append(
         ],
     )
 )
+ROWS.append(
+    (
+        "Gợi ý: bản trộn ALS 32/40 vs hai ứng viên rank 16 trên test, 3 seed (ADR-0009, kiểm độ vững)",
+        "14_blend16_test",
+        [
+            ("Seed", "seeds"),
+            ("Cấu hình", "config"),
+            ("User chung", "n_common_users"),
+            ("NDCG@10 bản trộn ALS 32/40 (TB)", "test_summary.history_als.ndcg@10_mean"),
+            ("NDCG@10 bản trộn ALS 16/10 (TB)", "test_summary.history_als_cmp.ndcg@10_mean"),
+            ("NDCG@10 bản trộn ALS 16/40 (TB)", "test_summary.history_als_cmp2.ndcg@10_mean"),
+            ("Verdict (mọi seed)", "verdicts"),
+        ],
+    )
+)
 
 # extra tables rendered from lists of records: (file, json path, title, columns)
 TABLES = [
@@ -296,6 +311,12 @@ TABLES = [
     ),
     (
         "13_blend_test",
+        "significance",
+        "Bootstrap ghép cặp theo seed",
+        ["a", "b", "seed", "diff", "ci95", "verdict"],
+    ),
+    (
+        "14_blend16_test",
         "significance",
         "Bootstrap ghép cặp theo seed",
         ["a", "b", "seed", "diff", "ci95", "verdict"],
