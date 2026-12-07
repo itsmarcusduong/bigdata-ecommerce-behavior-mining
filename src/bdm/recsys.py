@@ -225,3 +225,35 @@ def verdict(boot: dict) -> str:
         return "n/a"
     lo, hi = boot["ci95"]
     return "better" if lo > 0 else "worse" if hi < 0 else "tie"
+
+
+# ---------------------------------------------------------------- model-selection rules (ADR-0008, ADR-0010)
+def _cfg(row: dict) -> tuple[int, float]:
+    return int(row["rank"]), float(row["alpha"])
+
+
+def select_max_mean(rows: list[dict], key: str = "blend_val_ndcg@10") -> dict:
+    """Rule R0 (ADR-0008): highest validation mean, rounded to 5 decimals; ties go to the smaller rank."""
+    return sorted(rows, key=lambda r: (-round(r[key], 5), r["rank"]))[0]
+
+
+def select_simplest_tie(rows: list[dict], per_user: dict, key: str = "blend_val_ndcg@10",
+                        n_boot: int = 2000, seed: int = 42) -> tuple[dict, list[dict]]:
+    """Rule R1 (ADR-0010): among candidates not significantly worse than the best, take the simplest.
+
+    ``per_user`` maps (rank, alpha) to {user: metric} on the same users. The best is ``select_max_mean``; a candidate is
+    tied with it when the 95% paired-bootstrap CI of (candidate - best) reaches 0 or above. The pick is the tied
+    candidate with the smallest rank, then the smallest alpha, then the highest mean. The best is always tied with
+    itself, so the pick is never significantly worse than the best on validation.
+    """
+    best = select_max_mean(rows, key)
+    tied = []
+    for r in rows:
+        if _cfg(r) == _cfg(best):
+            tied.append(dict(r, ci95_vs_best=[0.0, 0.0]))
+            continue
+        b = paired_bootstrap(per_user[_cfg(r)], per_user[_cfg(best)], n_boot=n_boot, seed=seed)
+        if b["ci95"][1] >= 0:
+            tied.append(dict(r, ci95_vs_best=b["ci95"]))
+    pick = min(tied, key=lambda r: (r["rank"], r["alpha"], -r[key]))
+    return pick, tied
