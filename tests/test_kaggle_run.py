@@ -132,3 +132,25 @@ def test_rank16_test_kernels_follow_notebook_12(monkeypatch):
         assert f'"BDM_ALS_ALPHA", "{val["selected"]["alpha"]:g}"' in cells
         assert '"BDM_ALS2_RANK", "16"' in cells and '"BDM_ALS2_ALPHA", "10"' in cells
         assert '"BDM_ALS3_RANK", "16"' in cells and '"BDM_ALS3_ALPHA", "40"' in cells
+
+
+def test_rule_kernels_bake_their_window(monkeypatch):
+    """ADR-0010: 15o runs the official window, 15b the backtest window (validation 25-31/10, data before 08/11)."""
+    texts = {}
+
+    def fake(*args, **kw):
+        d = Path(args[3])
+        meta = json.loads((d / "kernel-metadata.json").read_text())
+        cells = json.loads(next(d.glob("*.ipynb")).read_text())["cells"]
+        texts[meta["id"]] = "".join("".join(c["source"]) for c in cells)
+        return 0
+
+    monkeypatch.setattr(kaggle_run, "kaggle", fake)
+    for nb in ("15o", "15b"):
+        assert kaggle_run.push(nb, 1.0, "20g") == 0
+    off = texts[f"minhquangdng/{kaggle_run.slug('15o')}"]
+    back = texts[f"minhquangdng/{kaggle_run.slug('15b')}"]
+    assert '"BDM_RESULT_NAME", "15_rule_official"' in off and '"BDM_CUTOFF", "2019-11-15"' in off
+    assert '"BDM_DATA_END", "")' in off
+    assert '"BDM_RESULT_NAME", "15_rule_backtest"' in back
+    assert '"BDM_CUTOFF", "2019-11-01"' in back and '"BDM_DATA_END", "2019-11-08"' in back

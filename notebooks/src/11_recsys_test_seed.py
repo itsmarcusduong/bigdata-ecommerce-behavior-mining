@@ -10,6 +10,7 @@
 # and the pair "history_als vs history_als_cmp" is added.
 # Reused by ADR-0009 (prefix `14_blend16_test`): an optional third ALS (`BDM_ALS3_RANK` > 0) gives a second
 # comparison blend `history_als_cmp2` and the pair "history_als vs history_als_cmp2".
+# Reused by ADR-0010 (prefix `15_backtest_test`): `BDM_DATA_END` keeps events before a date, for the backtest window.
 
 # %%
 import gc
@@ -33,9 +34,12 @@ HALF_LIFE = float(os.environ.get("BDM_HALF_LIFE", "7"))
 RANK = int(os.environ.get("BDM_ALS_RANK", "128"))
 ALPHA = float(os.environ.get("BDM_ALS_ALPHA", "10"))
 CUTOFF = os.environ.get("BDM_CUTOFF", "2019-11-15")
+DATA_END = os.environ.get("BDM_DATA_END", "")  # "" = all data; ADR-0010 backtest: events before this date
 
 spark = config.get_spark(f"11-recsys-test-{SEED}", driver_memory=SPARK_MEM)
 events = io.load_events(spark, FRACTION)
+if DATA_END:
+    events = events.filter(F.col("event_date") < F.lit(DATA_END).cast("date"))
 train, test = time_split(events, CUTOFF)
 train.cache(); test.cache()
 truth, seen = recsys.truth_and_seen(train, test)
@@ -44,7 +48,7 @@ users = truth.select("user_id")
 n_eval = truth.count()
 print(f"seed {SEED}: evaluable test users {n_eval:,}; history {HALF_LIFE} d, ALS rank {RANK}, alpha {ALPHA}")
 mark_stage(NB, "split", n_eval_users=n_eval)
-out = {"fraction": FRACTION, "cutoff": CUTOFF, "seed": SEED, "adr": ADR,
+out = {"fraction": FRACTION, "cutoff": CUTOFF, "data_end": DATA_END or None, "seed": SEED, "adr": ADR,
        "config": {"history": {"half_life_days": HALF_LIFE}, "als": {"rank": RANK, "alpha": ALPHA, "reg": 0.05, "max_iter": 8}}}
 if RANK2:
     out["config"]["als_comparison"] = {"rank": RANK2, "alpha": ALPHA2, "reg": 0.05, "max_iter": 8}

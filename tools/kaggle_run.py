@@ -60,6 +60,11 @@ NOTEBOOKS = {
     "14s42": ("11_recsys_test_seed", "BDM 14 Blend16 Test Seed 42", [], {**RANK16_TEST, "BDM_SEED": "42"}),
     "14s7": ("11_recsys_test_seed", "BDM 14 Blend16 Test Seed 7", [], {**RANK16_TEST, "BDM_SEED": "7"}),
     "14s2024": ("11_recsys_test_seed", "BDM 14 Blend16 Test Seed 2024", [], {**RANK16_TEST, "BDM_SEED": "2024"}),
+    # ADR-0010: rules R0 / R1 on validation, official window and backtest window (never used for evaluation)
+    "15o": ("15_selection_rule_validation", "BDM 15 Selection Rule Official", [],
+            {"BDM_RESULT_NAME": "15_rule_official"}),
+    "15b": ("15_selection_rule_validation", "BDM 15 Selection Rule Backtest", [],
+            {"BDM_RESULT_NAME": "15_rule_backtest", "BDM_CUTOFF": "2019-11-01", "BDM_DATA_END": "2019-11-08"}),
 }
 
 

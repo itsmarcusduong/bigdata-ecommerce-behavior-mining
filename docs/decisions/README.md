@@ -18,4 +18,5 @@ commit/PR nơi quyết định thực sự có hiệu lực, để thời điể
 | [0006](ADR-0006-recsys-grid-extension.md) | Mở rộng lưới history và ALS (notebook 10), cổng tái tạo trước | Accepted | PR này, trước run 10 |
 | [0007](ADR-0007-recsys-test-per-seed.md) | Test của cấu hình mở rộng: 3 kernel song song, mỗi kernel một seed (notebook 11) | Accepted | PR này, trước run 11 |
 | [0008](ADR-0008-blend-als-component.md) | Chọn thành phần ALS của bản trộn theo validation của chính bản trộn (notebook 12 + test theo seed) | Accepted | PR này, trước run 12 |
-| [0009](ADR-0009-blend-rank16-test.md) | So bản trộn ALS 32/40 với hai ứng viên rank 16 trên test (kiểm độ vững, không đổi mô hình chính) | Accepted | PR này, trước run 14 |
+| [0009](ADR-0009-blend-rank16-test.md) | So bản trộn ALS 32/40 với hai ứng viên rank 16 trên test (kiểm độ vững, không đổi mô hình chính) | Accepted | #94, trước run 14 |
+| [0010](ADR-0010-selection-rule-backtest.md) | Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ thời gian mới 25/10–07/11 | Accepted | PR này, trước run 15 |

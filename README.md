@@ -23,6 +23,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Notebook 11: test của cấu hình mở rộng, 3 kernel song song, mỗi kernel một seed ([ADR-0007](docs/decisions/ADR-0007-recsys-test-per-seed.md)) | ✅ 3 seed, kết luận của 06 giữ nguyên |
 | Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | ✅ chọn ALS rank 32, α 40; trên test tốt hơn bản trộn 64/10 của v1.0.0 ở cả 3 seed → mô hình chính mới |
 | Test bổ sung: bản trộn ALS 32/40 so với hai ứng viên rank 16 (16/10, 16/40) trên test ([ADR-0009](docs/decisions/ADR-0009-blend-rank16-test.md)); kiểm độ vững, không đổi mô hình chính | ✅ 3 seed: 32/40 kém bản trộn ALS 16/10 (−0,0003 đến −0,0005), hòa với 16/40 → lựa chọn validation không được xác nhận trên test; mô hình chính giữ 32/40 theo ADR-0009 |
+| Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ mới chưa dùng để đánh giá ([ADR-0010](docs/decisions/ADR-0010-selection-rule-backtest.md)); mô hình chính chỉ đổi nếu R1 không kém R0 ở cửa sổ đó | 🟡 đang chạy |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
@@ -40,6 +41,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | [10](notebooks/10_recsys_grid_extension.ipynb) | Kết luận của 06 có còn đúng khi ALS và history được chỉnh rộng hơn? | cổng tái tạo + lưới mở rộng (ADR-0006) |
 | [11](notebooks/11_recsys_test_seed.ipynb) | Trên test, bản trộn còn thắng ALS rank 128 và history ở cả 3 seed? | test một seed mỗi kernel, gộp bằng `combine_seed_runs.py` (ADR-0007) |
 | [12](notebooks/12_blend_component_validation.ipynb) | ALS nào cho bản trộn tốt nhất (chọn theo validation của chính bản trộn)? | cổng tái tạo + ALS rank 16–64 × α 10/40; test bằng notebook 11 với tiền tố `13_blend_test` (ADR-0008) |
+| [15](notebooks/15_selection_rule_validation.ipynb) | Luật chọn R0 (điểm cao nhất) hay R1 (hòa → đơn giản hơn)? | validation trên cửa sổ chính thức (cổng tái tạo) và cửa sổ kiểm lùi 25–31/10; test kiểm lùi bằng notebook 11, tiền tố `15_backtest_test` (ADR-0010). Không có notebook 13, 14: đó là tiền tố kết quả của notebook 11 |
 
 ## Kết quả chính (v1.2.1, toàn bộ dữ liệu)
 
