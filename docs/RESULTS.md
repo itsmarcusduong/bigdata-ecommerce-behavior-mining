@@ -399,6 +399,56 @@ FRACTION = **1**, chạy lúc `2026-12-03T16:54:01.918904+00:00`
 | history_als | history_als_cmp2 | 7 | -6.57e-05 | [-0.0003342, 0.0002072] | tie |
 | history_als | history_als_cmp2 | 2024 | -0.0002566 | [-0.0005444, 2.442e-05] | tie |
 
+## Luật chọn R0 vs R1, cửa sổ chính thức (ADR-0010; validation 08–14/11) - `results/15_rule_official.json`
+
+FRACTION = **1**, chạy lúc `2026-12-07T22:27:06.356897+00:00`
+
+| Chỉ số | Giá trị | Nguồn |
+|---|---|---|
+| Validation | 2019-11-08 | `val_cutoff` |
+| User validation | 68,399 | `n_val_users` |
+| History 7 ngày (validation) | 0.1237 | `history_val_ndcg@10` |
+| Cổng tái tạo | có | `gate.passed` |
+| Lựa chọn R0 | {'rank': 32, 'alpha': 40.0, 'blend_val_ndcg@10': 0.13466} | `r0` |
+| Lựa chọn R1 | {'rank': 16, 'alpha': 10.0, 'blend_val_ndcg@10': 0.13461} | `r1` |
+| Cùng lựa chọn | không | `same_pick` |
+
+**Bản trộn history 7 + ALS trên validation** (`candidates`)
+
+| rank | alpha | blend_val_ndcg@10 | fit_s |
+|---|---|---|---|
+| 16 | 10 | 0.1346 | 721 |
+| 16 | 40 | 0.1346 | 747 |
+| 32 | 10 | 0.1345 | 1,056 |
+| 32 | 40 | 0.1347 | 1,089 |
+| 64 | 10 | 0.1336 | 2,018 |
+| 64 | 40 | 0.134 | 2,019 |
+
+## Luật chọn R0 vs R1, cửa sổ kiểm lùi (ADR-0010; validation 25–31/10) - `results/15_rule_backtest.json`
+
+FRACTION = **1**, chạy lúc `2026-12-07T21:10:15.256777+00:00`
+
+| Chỉ số | Giá trị | Nguồn |
+|---|---|---|
+| Validation | 2019-10-25 | `val_cutoff` |
+| User validation | 61,962 | `n_val_users` |
+| History 7 ngày (validation) | 0.1362 | `history_val_ndcg@10` |
+| Cổng tái tạo | có | `gate.passed` |
+| Lựa chọn R0 | {'rank': 16, 'alpha': 10.0, 'blend_val_ndcg@10': 0.14678} | `r0` |
+| Lựa chọn R1 | {'rank': 16, 'alpha': 10.0, 'blend_val_ndcg@10': 0.14678} | `r1` |
+| Cùng lựa chọn | có | `same_pick` |
+
+**Bản trộn history 7 + ALS trên validation** (`candidates`)
+
+| rank | alpha | blend_val_ndcg@10 | fit_s |
+|---|---|---|---|
+| 16 | 10 | 0.1468 | 302.5 |
+| 16 | 40 | 0.1464 | 300.4 |
+| 32 | 10 | 0.1462 | 458.3 |
+| 32 | 40 | 0.1464 | 447.6 |
+| 64 | 10 | 0.1453 | 816.3 |
+| 64 | 40 | 0.1457 | 811.5 |
+
 ## Hadoop 3.3.6 thật trên dữ liệu synthetic - `results/hadoop/hadoop_vs_pipe.json`
 
 Dữ liệu: **synthetic** (3000 user) - kiểm chứng cách chạy, không phải số liệu dữ liệu thật.

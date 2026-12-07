@@ -23,7 +23,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Notebook 11: test của cấu hình mở rộng, 3 kernel song song, mỗi kernel một seed ([ADR-0007](docs/decisions/ADR-0007-recsys-test-per-seed.md)) | ✅ 3 seed, kết luận của 06 giữ nguyên |
 | Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | ✅ chọn ALS rank 32, α 40; trên test tốt hơn bản trộn 64/10 của v1.0.0 ở cả 3 seed → mô hình chính mới |
 | Test bổ sung: bản trộn ALS 32/40 so với hai ứng viên rank 16 (16/10, 16/40) trên test ([ADR-0009](docs/decisions/ADR-0009-blend-rank16-test.md)); kiểm độ vững, không đổi mô hình chính | ✅ 3 seed: 32/40 kém bản trộn ALS 16/10 (−0,0003 đến −0,0005), hòa với 16/40 → lựa chọn validation không được xác nhận trên test; mô hình chính giữ 32/40 theo ADR-0009 |
-| Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ mới chưa dùng để đánh giá ([ADR-0010](docs/decisions/ADR-0010-selection-rule-backtest.md)); mô hình chính chỉ đổi nếu R1 không kém R0 ở cửa sổ đó | 🟡 đang chạy |
+| Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ mới chưa dùng để đánh giá ([ADR-0010](docs/decisions/ADR-0010-selection-rule-backtest.md)); mô hình chính chỉ đổi nếu R1 không kém R0 ở cửa sổ đó | ✅ cổng tái tạo qua; ở cửa sổ kiểm lùi R0 và R1 cùng chọn ALS 16/10 → không có bằng chứng phân biệt hai luật, không chạy test; mô hình chính giữ 32/40, R1 ghi cho lần sau (ADR-0010 bước 2) |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 

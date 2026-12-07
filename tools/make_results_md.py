@@ -252,6 +252,36 @@ ROWS.append(
         ],
     )
 )
+ROWS.append(
+    (
+        "Luật chọn R0 vs R1, cửa sổ chính thức (ADR-0010; validation 08–14/11)",
+        "15_rule_official",
+        [
+            ("Validation", "val_cutoff"),
+            ("User validation", "n_val_users"),
+            ("History 7 ngày (validation)", "history_val_ndcg@10"),
+            ("Cổng tái tạo", "gate.passed"),
+            ("Lựa chọn R0", "r0"),
+            ("Lựa chọn R1", "r1"),
+            ("Cùng lựa chọn", "same_pick"),
+        ],
+    )
+)
+ROWS.append(
+    (
+        "Luật chọn R0 vs R1, cửa sổ kiểm lùi (ADR-0010; validation 25–31/10)",
+        "15_rule_backtest",
+        [
+            ("Validation", "val_cutoff"),
+            ("User validation", "n_val_users"),
+            ("History 7 ngày (validation)", "history_val_ndcg@10"),
+            ("Cổng tái tạo", "gate.passed"),
+            ("Lựa chọn R0", "r0"),
+            ("Lựa chọn R1", "r1"),
+            ("Cùng lựa chọn", "same_pick"),
+        ],
+    )
+)
 
 # extra tables rendered from lists of records: (file, json path, title, columns)
 TABLES = [
@@ -320,6 +350,18 @@ TABLES = [
         "significance",
         "Bootstrap ghép cặp theo seed",
         ["a", "b", "seed", "diff", "ci95", "verdict"],
+    ),
+    (
+        "15_rule_official",
+        "candidates",
+        "Bản trộn history 7 + ALS trên validation",
+        ["rank", "alpha", "blend_val_ndcg@10", "fit_s"],
+    ),
+    (
+        "15_rule_backtest",
+        "candidates",
+        "Bản trộn history 7 + ALS trên validation",
+        ["rank", "alpha", "blend_val_ndcg@10", "fit_s"],
     ),
     (
         "07_segmentation_funnel",

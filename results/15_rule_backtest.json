@@ -1,0 +1,129 @@
+{
+  "experiment": "15_rule_backtest",
+  "created_utc": "2026-12-07T21:10:15.256777+00:00",
+  "fraction": 1.0,
+  "cutoff": "2019-11-01",
+  "val_cutoff": "2019-10-25",
+  "data_end": "2019-11-08",
+  "n_val_users": 61962,
+  "seed": 42,
+  "history_half_life_days": 7.0,
+  "history_val_ndcg@10": 0.13622,
+  "candidates": [
+    {
+      "rank": 16,
+      "alpha": 10.0,
+      "fit_s": 302.5,
+      "blend_val_ndcg@10": 0.14678,
+      "n_users": 50000
+    },
+    {
+      "rank": 16,
+      "alpha": 40.0,
+      "fit_s": 300.4,
+      "blend_val_ndcg@10": 0.14643,
+      "n_users": 50000
+    },
+    {
+      "rank": 32,
+      "alpha": 10.0,
+      "fit_s": 458.3,
+      "blend_val_ndcg@10": 0.1462,
+      "n_users": 50000
+    },
+    {
+      "rank": 32,
+      "alpha": 40.0,
+      "fit_s": 447.6,
+      "blend_val_ndcg@10": 0.14645,
+      "n_users": 50000
+    },
+    {
+      "rank": 64,
+      "alpha": 10.0,
+      "fit_s": 816.3,
+      "blend_val_ndcg@10": 0.14528,
+      "n_users": 50000
+    },
+    {
+      "rank": 64,
+      "alpha": 40.0,
+      "fit_s": 811.5,
+      "blend_val_ndcg@10": 0.14571,
+      "n_users": 50000
+    }
+  ],
+  "gate": {
+    "applicable": false,
+    "passed": true,
+    "rows": [
+      {
+        "check": "history",
+        "now": 0.13622,
+        "nb12": 0.12371,
+        "ok": false
+      },
+      {
+        "check": "blend_16x10",
+        "now": 0.14678,
+        "nb12": 0.13461,
+        "ok": false
+      },
+      {
+        "check": "blend_16x40",
+        "now": 0.14643,
+        "nb12": 0.1346,
+        "ok": false
+      },
+      {
+        "check": "blend_32x10",
+        "now": 0.1462,
+        "nb12": 0.13448,
+        "ok": false
+      },
+      {
+        "check": "blend_32x40",
+        "now": 0.14645,
+        "nb12": 0.13466,
+        "ok": false
+      },
+      {
+        "check": "blend_64x10",
+        "now": 0.14528,
+        "nb12": 0.13365,
+        "ok": false
+      },
+      {
+        "check": "blend_64x40",
+        "now": 0.14571,
+        "nb12": 0.13399,
+        "ok": false
+      }
+    ]
+  },
+  "r0": {
+    "rank": 16,
+    "alpha": 10.0,
+    "blend_val_ndcg@10": 0.14678
+  },
+  "r1": {
+    "rank": 16,
+    "alpha": 10.0,
+    "blend_val_ndcg@10": 0.14678
+  },
+  "r1_tied": [
+    {
+      "rank": 16,
+      "alpha": 10.0,
+      "fit_s": 302.5,
+      "blend_val_ndcg@10": 0.14678,
+      "n_users": 50000,
+      "ci95_vs_best": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "same_pick": true,
+  "adr": "docs/decisions/ADR-0010-selection-rule-backtest.md"
+}
