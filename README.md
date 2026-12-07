@@ -18,7 +18,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Thư viện `src/bdm` + test pytest (đối chiếu `networkx`, brute force, MapReduce vs Spark, khóa JSON của kết quả thật) | ✅ CI xanh |
 | Notebook 01–09 trên **toàn bộ dữ liệu** (FRACTION = 1,0), kết quả trong `results/`, bảng tự sinh [docs/RESULTS.md](docs/RESULTS.md) | ✅ |
 | Hadoop 3.3.6 trên CSV thật (notebook 09), trùng Spark từng khóa | ✅ |
-| Báo cáo, slide, release [v1.0.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.0.0); [v1.1.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.1.0) thêm kiểm độ vững của hệ gợi ý (notebook 10–11); [v1.2.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.2.0) chọn ALS của bản trộn (notebook 12); [v1.2.1](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.2.1) kiểm lựa chọn đó với hai ứng viên rank 16 (ADR-0009) | ✅ |
+| Báo cáo, slide, release [v1.0.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.0.0); [v1.1.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.1.0) thêm kiểm độ vững của hệ gợi ý (notebook 10–11); [v1.2.0](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.2.0) chọn ALS của bản trộn (notebook 12); [v1.2.1](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.2.1) kiểm lựa chọn đó với hai ứng viên rank 16 (ADR-0009); [v1.2.2](https://github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining/releases/tag/v1.2.2) kiểm luật chọn R1 trên cửa sổ kiểm lùi (notebook 15, ADR-0010) | ✅ |
 | Notebook 10: mở rộng lưới gợi ý để kiểm kết luận của 06 ([ADR-0006](docs/decisions/ADR-0006-recsys-grid-extension.md)) | ✅ validation (cổng tái tạo qua, vẫn chọn history + ALS); test chạy ở notebook 11 |
 | Notebook 11: test của cấu hình mở rộng, 3 kernel song song, mỗi kernel một seed ([ADR-0007](docs/decisions/ADR-0007-recsys-test-per-seed.md)) | ✅ 3 seed, kết luận của 06 giữ nguyên |
 | Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | ✅ chọn ALS rank 32, α 40; trên test tốt hơn bản trộn 64/10 của v1.0.0 ở cả 3 seed → mô hình chính mới |
@@ -43,7 +43,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | [12](notebooks/12_blend_component_validation.ipynb) | ALS nào cho bản trộn tốt nhất (chọn theo validation của chính bản trộn)? | cổng tái tạo + ALS rank 16–64 × α 10/40; test bằng notebook 11 với tiền tố `13_blend_test` (ADR-0008) |
 | [15](notebooks/15_selection_rule_validation.ipynb) | Luật chọn R0 (điểm cao nhất) hay R1 (hòa → đơn giản hơn)? | validation trên cửa sổ chính thức (cổng tái tạo) và cửa sổ kiểm lùi 25–31/10; test kiểm lùi bằng notebook 11, tiền tố `15_backtest_test` (ADR-0010). Không có notebook 13, 14: đó là tiền tố kết quả của notebook 11 |
 
-## Kết quả chính (v1.2.1, toàn bộ dữ liệu)
+## Kết quả chính (v1.2.2, toàn bộ dữ liệu)
 
 Số lấy từ `results/*.json`; bảng đầy đủ kèm khóa nguồn ở [docs/RESULTS.md](docs/RESULTS.md).
 
