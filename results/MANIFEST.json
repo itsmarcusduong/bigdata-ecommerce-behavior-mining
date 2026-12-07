@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-05T19:47:50.386608+00:00",
-  "source_commit": "65dd146364532e6f589f6dcfddeb6e889ba4c352",
+  "generated_utc": "2026-12-07T22:55:10.141940+00:00",
+  "source_commit": "b59ad4e8387e9a9e7546146ebba86232dfd3bcbf",
   "files": [
     {
       "path": "results/.gitkeep",
@@ -221,6 +221,30 @@
       "path": "results/14_blend16_test_seed7_stages.json",
       "bytes": 972,
       "sha256": "00314684d9a2ff1088fc96897acfe9d25e0aad1901a4cccd125625725cae5bc8"
+    },
+    {
+      "path": "results/15_rule_backtest.json",
+      "bytes": 2479,
+      "sha256": "4943f827cc6ad00ef01f7f38ccf2a0b780509ce2b0c36731999721351b51121d",
+      "created_utc": "2026-12-07T21:10:15.256777+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/15_rule_backtest_stages.json",
+      "bytes": 2885,
+      "sha256": "6d3fef0d0e056a3a7bd769de6d0a34aced1f054efda7e1bdb9a66762f2a340c1"
+    },
+    {
+      "path": "results/15_rule_official.json",
+      "bytes": 3155,
+      "sha256": "1a1242783ed6e49467f55fa5855235eb0aedadaaa8a9b2b3634cdf1e8d407692",
+      "created_utc": "2026-12-07T22:27:06.356897+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/15_rule_official_stages.json",
+      "bytes": 2872,
+      "sha256": "7290c2d391d46e4b12efbea74d8744af6176360491dfaad5dd9b532d8d931c91"
     },
     {
       "path": "results/figures/01_daily_events.png",
