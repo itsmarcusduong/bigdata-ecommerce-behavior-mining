@@ -31,6 +31,10 @@ INSTACART = "psparks/instacart-market-basket-analysis"
 # notebook id -> (file stem, title, extra dataset sources)
 BLEND_TEST = {"BDM_RESULT_PREFIX": "13_blend_test", "BDM_ADR": "docs/decisions/ADR-0008-blend-als-component.md",
               "BDM_ALS_RANK": "32", "BDM_ALS_ALPHA": "40", "BDM_ALS2_RANK": "64", "BDM_ALS2_ALPHA": "10"}
+# ADR-0011: backtest test, ALS = R1's pick and ALS2 = R0's pick on the 15c validation window (18-24/10)
+BACKTEST_TEST = {"BDM_RESULT_PREFIX": "15_backtest_test", "BDM_ADR": "docs/decisions/ADR-0011-second-backtest-window.md",
+                 "BDM_CUTOFF": "2019-11-01", "BDM_DATA_END": "2019-11-08",
+                 "BDM_ALS_RANK": "16", "BDM_ALS_ALPHA": "10", "BDM_ALS2_RANK": "32", "BDM_ALS2_ALPHA": "10"}
 # ADR-0009: the selected blend (ALS 32/40) against the two rank-16 near-ties of notebook 12 on test
 RANK16_TEST = {"BDM_RESULT_PREFIX": "14_blend16_test", "BDM_ADR": "docs/decisions/ADR-0009-blend-rank16-test.md",
                "BDM_ALS_RANK": "32", "BDM_ALS_ALPHA": "40", "BDM_ALS2_RANK": "16", "BDM_ALS2_ALPHA": "10",
@@ -68,6 +72,10 @@ NOTEBOOKS = {
     # ADR-0011: second backtest window, validation 18-24/10 (test 01-07/11 only if R0 and R1 differ)
     "15c": ("15_selection_rule_validation", "BDM 15 Selection Rule Backtest 2", [],
             {"BDM_RESULT_NAME": "15_rule_backtest2", "BDM_CUTOFF": "2019-10-25", "BDM_DATA_END": "2019-10-25"}),
+    # ADR-0011 step 4: R1's pick (ALS 16/10) vs R0's pick (ALS 32/10) of 15c, tested on 01-07/11
+    "15s42": ("11_recsys_test_seed", "BDM 15 Backtest Test Seed 42", [], {**BACKTEST_TEST, "BDM_SEED": "42"}),
+    "15s7": ("11_recsys_test_seed", "BDM 15 Backtest Test Seed 7", [], {**BACKTEST_TEST, "BDM_SEED": "7"}),
+    "15s2024": ("11_recsys_test_seed", "BDM 15 Backtest Test Seed 2024", [], {**BACKTEST_TEST, "BDM_SEED": "2024"}),
 }
 
 
