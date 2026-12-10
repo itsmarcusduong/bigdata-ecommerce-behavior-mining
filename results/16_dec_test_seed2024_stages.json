@@ -1,0 +1,62 @@
+[
+  {
+    "stage": "split",
+    "status": "OK",
+    "utc": "2026-12-10T20:07:07.398970+00:00",
+    "n_eval_users": 138186,
+    "extra_data": [
+      {
+        "month": "2019-Dec",
+        "url": "https://data.rees46.com/datasets/marketplace/2019-Dec.csv.gz",
+        "bytes": 2951549375,
+        "sha256": "da6710fe2ee8a5034ae3d442c6da1b1c5c0b355505eb3a9af14b60774b376dc2",
+        "headers": {
+          "Content-Length": "2951549375",
+          "Last-Modified": "Mon, 22 May 2023 11:50:05 GMT",
+          "ETag": "\"646b56ed-afed11bf\""
+        },
+        "download_s": 98.0,
+        "rows": 67542878,
+        "users": 4577232,
+        "first_date": "2019-12-01",
+        "last_date": "2019-12-31"
+      }
+    ]
+  },
+  {
+    "stage": "refit",
+    "status": "OK",
+    "utc": "2026-12-10T20:23:45.022377+00:00",
+    "seconds": 997.4
+  },
+  {
+    "stage": "refit_comparison",
+    "status": "OK",
+    "utc": "2026-12-10T20:44:30.005674+00:00",
+    "seconds": 1218.9
+  },
+  {
+    "stage": "refit_comparison2",
+    "status": "OK",
+    "utc": "2026-12-10T21:22:38.794018+00:00",
+    "seconds": 2288.8
+  },
+  {
+    "stage": "test",
+    "status": "OK",
+    "utc": "2026-12-10T21:23:57.946109+00:00",
+    "ndcg10": {
+      "popularity": 0.0684576373520008,
+      "history": 0.11631963097537756,
+      "als": 0.08564344300432808,
+      "history_als": 0.1262688131103557,
+      "history_als_cmp": 0.12599633996695808,
+      "history_als_cmp2": 0.12488245422751806
+    }
+  },
+  {
+    "stage": "saved",
+    "status": "OK",
+    "utc": "2026-12-10T21:24:12.644709+00:00"
+  }
+]
