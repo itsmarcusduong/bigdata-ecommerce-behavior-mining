@@ -42,3 +42,14 @@ def test_prefix_names_the_output():
     out = c.combine({42: run(42, .09, "better"), 7: run(7, .09, "better")}, [42, 7], "13_blend_test")
     assert out["experiment"] == "13_blend_test"
     assert out["source_files"] == ["results/13_blend_test_seed42.json", "results/13_blend_test_seed7.json"]
+
+
+def test_extra_data_must_match_across_seeds():
+    """ADR-0012: every seed must have read the same December file (same SHA-256 and rows)."""
+    dec = {"month": "2019-Dec", "sha256": "aa", "rows": 10}
+    a, b = run(42, .09, "better"), run(7, .09, "better")
+    a["extra_data"], b["extra_data"] = [dec], [dict(dec, sha256="bb")]
+    with pytest.raises(ValueError, match="extra data"):
+        c.combine({42: a, 7: b}, [42, 7])
+    b["extra_data"] = [dict(dec)]
+    assert c.combine({42: a, 7: b}, [42, 7])["extra_data"] == [dec]

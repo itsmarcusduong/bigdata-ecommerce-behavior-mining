@@ -31,6 +31,11 @@ INSTACART = "psparks/instacart-market-basket-analysis"
 # notebook id -> (file stem, title, extra dataset sources)
 BLEND_TEST = {"BDM_RESULT_PREFIX": "13_blend_test", "BDM_ADR": "docs/decisions/ADR-0008-blend-als-component.md",
               "BDM_ALS_RANK": "32", "BDM_ALS_ALPHA": "40", "BDM_ALS2_RANK": "64", "BDM_ALS2_ALPHA": "10"}
+# ADR-0012: unbiased test on 01-14/12/2019 (December downloaded from data.rees46.com), main model vs earlier blends
+DEC_TEST = {"BDM_RESULT_PREFIX": "16_dec_test", "BDM_ADR": "docs/decisions/ADR-0012-december-test.md",
+            "BDM_EXTRA_MONTHS": "2019-Dec", "BDM_CUTOFF": "2019-12-01", "BDM_DATA_END": "2019-12-15",
+            "BDM_ALS_RANK": "16", "BDM_ALS_ALPHA": "10", "BDM_ALS2_RANK": "32", "BDM_ALS2_ALPHA": "40",
+            "BDM_ALS3_RANK": "64", "BDM_ALS3_ALPHA": "10"}
 # ADR-0011: backtest test, ALS = R1's pick and ALS2 = R0's pick on the 15c validation window (18-24/10)
 BACKTEST_TEST = {"BDM_RESULT_PREFIX": "15_backtest_test",
                  "BDM_ADR": "docs/decisions/ADR-0011-second-backtest-window.md",
@@ -77,6 +82,9 @@ NOTEBOOKS = {
     "15s42": ("11_recsys_test_seed", "BDM 15 Backtest Test Seed 42", [], {**BACKTEST_TEST, "BDM_SEED": "42"}),
     "15s7": ("11_recsys_test_seed", "BDM 15 Backtest Test Seed 7", [], {**BACKTEST_TEST, "BDM_SEED": "7"}),
     "15s2024": ("11_recsys_test_seed", "BDM 15 Backtest Test Seed 2024", [], {**BACKTEST_TEST, "BDM_SEED": "2024"}),
+    "16s42": ("11_recsys_test_seed", "BDM 16 December Test Seed 42", [], {**DEC_TEST, "BDM_SEED": "42"}),
+    "16s7": ("11_recsys_test_seed", "BDM 16 December Test Seed 7", [], {**DEC_TEST, "BDM_SEED": "7"}),
+    "16s2024": ("11_recsys_test_seed", "BDM 16 December Test Seed 2024", [], {**DEC_TEST, "BDM_SEED": "2024"}),
 }
 
 
