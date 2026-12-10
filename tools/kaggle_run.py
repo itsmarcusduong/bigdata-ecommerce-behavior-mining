@@ -32,7 +32,8 @@ INSTACART = "psparks/instacart-market-basket-analysis"
 BLEND_TEST = {"BDM_RESULT_PREFIX": "13_blend_test", "BDM_ADR": "docs/decisions/ADR-0008-blend-als-component.md",
               "BDM_ALS_RANK": "32", "BDM_ALS_ALPHA": "40", "BDM_ALS2_RANK": "64", "BDM_ALS2_ALPHA": "10"}
 # ADR-0011: backtest test, ALS = R1's pick and ALS2 = R0's pick on the 15c validation window (18-24/10)
-BACKTEST_TEST = {"BDM_RESULT_PREFIX": "15_backtest_test", "BDM_ADR": "docs/decisions/ADR-0011-second-backtest-window.md",
+BACKTEST_TEST = {"BDM_RESULT_PREFIX": "15_backtest_test",
+                 "BDM_ADR": "docs/decisions/ADR-0011-second-backtest-window.md",
                  "BDM_CUTOFF": "2019-11-01", "BDM_DATA_END": "2019-11-08",
                  "BDM_ALS_RANK": "16", "BDM_ALS_ALPHA": "10", "BDM_ALS2_RANK": "32", "BDM_ALS2_ALPHA": "10"}
 # ADR-0009: the selected blend (ALS 32/40) against the two rank-16 near-ties of notebook 12 on test
