@@ -268,6 +268,24 @@ ROWS.append(
 )
 ROWS.append(
     (
+        "Gợi ý: test không chệch 01–14/12/2019 (dữ liệu tháng 12 mới, ADR-0012), 3 seed",
+        "16_dec_test",
+        [
+            ("Seed", "seeds"),
+            ("Cấu hình", "config"),
+            ("User chung", "n_common_users"),
+            ("Dữ liệu thêm", "extra_data"),
+            ("NDCG@10 bản trộn ALS 16/10 (mô hình chính)", "test_summary.history_als.ndcg@10_mean"),
+            ("NDCG@10 bản trộn ALS 32/40", "test_summary.history_als_cmp.ndcg@10_mean"),
+            ("NDCG@10 bản trộn ALS 64/10", "test_summary.history_als_cmp2.ndcg@10_mean"),
+            ("NDCG@10 history", "test_summary.history.ndcg@10_mean"),
+            ("NDCG@10 popularity", "test_summary.popularity.ndcg@10_mean"),
+            ("Verdict (mọi seed)", "verdicts"),
+        ],
+    )
+)
+ROWS.append(
+    (
         "Luật chọn R0 vs R1, cửa sổ chính thức (ADR-0010; validation 08–14/11)",
         "15_rule_official",
         [
@@ -382,6 +400,12 @@ TABLES = [
     ),
     (
         "15_backtest_test",
+        "significance",
+        "Bootstrap ghép cặp theo seed",
+        ["a", "b", "seed", "diff", "ci95", "verdict"],
+    ),
+    (
+        "16_dec_test",
         "significance",
         "Bootstrap ghép cặp theo seed",
         ["a", "b", "seed", "diff", "ci95", "verdict"],
