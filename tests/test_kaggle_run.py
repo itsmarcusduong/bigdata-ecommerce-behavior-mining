@@ -172,3 +172,28 @@ def test_second_backtest_kernel_uses_unused_weeks(monkeypatch):
     cells = texts[f"minhquangdng/{kaggle_run.slug('15c')}"]
     assert '"BDM_RESULT_NAME", "15_rule_backtest2"' in cells
     assert '"BDM_CUTOFF", "2019-10-25"' in cells and '"BDM_DATA_END", "2019-10-25"' in cells
+
+
+def test_backtest_test_kernels_follow_15c(monkeypatch):
+    """ADR-0011: 15s* bake R1's pick as ALS and R0's pick as ALS2 from results/15_rule_backtest2.json."""
+    res = json.loads((Path(__file__).resolve().parents[1] / "results" / "15_rule_backtest2.json").read_text())
+    assert not res["same_pick"]
+    texts = {}
+
+    def fake(*args, **kw):
+        d = Path(args[3])
+        meta = json.loads((d / "kernel-metadata.json").read_text())
+        cells = json.loads(next(d.glob("*.ipynb")).read_text())["cells"]
+        texts[meta["id"]] = "".join("".join(c["source"]) for c in cells)
+        return 0
+
+    monkeypatch.setattr(kaggle_run, "kaggle", fake)
+    for nb, seed in (("15s42", "42"), ("15s7", "7"), ("15s2024", "2024")):
+        assert kaggle_run.push(nb, 1.0, "20g") == 0
+        cells = texts[f"minhquangdng/{kaggle_run.slug(nb)}"]
+        assert f'"BDM_SEED", "{seed}"' in cells and '"BDM_RESULT_PREFIX", "15_backtest_test"' in cells
+        assert '"BDM_CUTOFF", "2019-11-01"' in cells and '"BDM_DATA_END", "2019-11-08"' in cells
+        assert f'"BDM_ALS_RANK", "{res["r1"]["rank"]}"' in cells
+        assert f'"BDM_ALS_ALPHA", "{res["r1"]["alpha"]:g}"' in cells
+        assert f'"BDM_ALS2_RANK", "{res["r0"]["rank"]}"' in cells
+        assert f'"BDM_ALS2_ALPHA", "{res["r0"]["alpha"]:g}"' in cells

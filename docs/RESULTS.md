@@ -449,6 +449,31 @@ FRACTION = **1**, chạy lúc `2026-12-07T21:10:15.256777+00:00`
 | 64 | 10 | 0.1453 | 816.3 |
 | 64 | 40 | 0.1457 | 811.5 |
 
+## Luật chọn R0 vs R1, cửa sổ kiểm lùi thứ hai (ADR-0011; validation 18–24/10) - `results/15_rule_backtest2.json`
+
+FRACTION = **1**, chạy lúc `2026-12-10T16:55:58.032901+00:00`
+
+| Chỉ số | Giá trị | Nguồn |
+|---|---|---|
+| Validation | 2019-10-18 | `val_cutoff` |
+| User validation | 63,716 | `n_val_users` |
+| History 7 ngày (validation) | 0.1379 | `history_val_ndcg@10` |
+| Cổng tái tạo | có | `gate.passed` |
+| Lựa chọn R0 | {'rank': 32, 'alpha': 10.0, 'blend_val_ndcg@10': 0.14885} | `r0` |
+| Lựa chọn R1 | {'rank': 16, 'alpha': 10.0, 'blend_val_ndcg@10': 0.14876} | `r1` |
+| Cùng lựa chọn | không | `same_pick` |
+
+**Bản trộn history 7 + ALS trên validation** (`candidates`)
+
+| rank | alpha | blend_val_ndcg@10 | fit_s |
+|---|---|---|---|
+| 16 | 10 | 0.1488 | 554.2 |
+| 16 | 40 | 0.1486 | 566.8 |
+| 32 | 10 | 0.1489 | 729.7 |
+| 32 | 40 | 0.1488 | 688.7 |
+| 64 | 10 | 0.1484 | 1,176 |
+| 64 | 40 | 0.1484 | 1,180 |
+
 ## Hadoop 3.3.6 thật trên dữ liệu synthetic - `results/hadoop/hadoop_vs_pipe.json`
 
 Dữ liệu: **synthetic** (3000 user) - kiểm chứng cách chạy, không phải số liệu dữ liệu thật.

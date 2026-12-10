@@ -282,6 +282,21 @@ ROWS.append(
         ],
     )
 )
+ROWS.append(
+    (
+        "Luật chọn R0 vs R1, cửa sổ kiểm lùi thứ hai (ADR-0011; validation 18–24/10)",
+        "15_rule_backtest2",
+        [
+            ("Validation", "val_cutoff"),
+            ("User validation", "n_val_users"),
+            ("History 7 ngày (validation)", "history_val_ndcg@10"),
+            ("Cổng tái tạo", "gate.passed"),
+            ("Lựa chọn R0", "r0"),
+            ("Lựa chọn R1", "r1"),
+            ("Cùng lựa chọn", "same_pick"),
+        ],
+    )
+)
 
 # extra tables rendered from lists of records: (file, json path, title, columns)
 TABLES = [
@@ -359,6 +374,12 @@ TABLES = [
     ),
     (
         "15_rule_backtest",
+        "candidates",
+        "Bản trộn history 7 + ALS trên validation",
+        ["rank", "alpha", "blend_val_ndcg@10", "fit_s"],
+    ),
+    (
+        "15_rule_backtest2",
         "candidates",
         "Bản trộn history 7 + ALS trên validation",
         ["rank", "alpha", "blend_val_ndcg@10", "fit_s"],
