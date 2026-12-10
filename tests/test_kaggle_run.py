@@ -154,3 +154,21 @@ def test_rule_kernels_bake_their_window(monkeypatch):
     assert '"BDM_DATA_END", "")' in off
     assert '"BDM_RESULT_NAME", "15_rule_backtest"' in back
     assert '"BDM_CUTOFF", "2019-11-01"' in back and '"BDM_DATA_END", "2019-11-08"' in back
+
+
+def test_second_backtest_kernel_uses_unused_weeks(monkeypatch):
+    """ADR-0011: 15c validates on 18-24/10 with data before 25/10 only."""
+    texts = {}
+
+    def fake(*args, **kw):
+        d = Path(args[3])
+        meta = json.loads((d / "kernel-metadata.json").read_text())
+        cells = json.loads(next(d.glob("*.ipynb")).read_text())["cells"]
+        texts[meta["id"]] = "".join("".join(c["source"]) for c in cells)
+        return 0
+
+    monkeypatch.setattr(kaggle_run, "kaggle", fake)
+    assert kaggle_run.push("15c", 1.0, "20g") == 0
+    cells = texts[f"minhquangdng/{kaggle_run.slug('15c')}"]
+    assert '"BDM_RESULT_NAME", "15_rule_backtest2"' in cells
+    assert '"BDM_CUTOFF", "2019-10-25"' in cells and '"BDM_DATA_END", "2019-10-25"' in cells

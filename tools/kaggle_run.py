@@ -65,6 +65,9 @@ NOTEBOOKS = {
             {"BDM_RESULT_NAME": "15_rule_official"}),
     "15b": ("15_selection_rule_validation", "BDM 15 Selection Rule Backtest", [],
             {"BDM_RESULT_NAME": "15_rule_backtest", "BDM_CUTOFF": "2019-11-01", "BDM_DATA_END": "2019-11-08"}),
+    # ADR-0011: second backtest window, validation 18-24/10 (test 01-07/11 only if R0 and R1 differ)
+    "15c": ("15_selection_rule_validation", "BDM 15 Selection Rule Backtest 2", [],
+            {"BDM_RESULT_NAME": "15_rule_backtest2", "BDM_CUTOFF": "2019-10-25", "BDM_DATA_END": "2019-10-25"}),
 }
 
 
