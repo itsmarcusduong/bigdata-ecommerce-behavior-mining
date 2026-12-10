@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-07T22:55:10.141940+00:00",
-  "source_commit": "b59ad4e8387e9a9e7546146ebba86232dfd3bcbf",
+  "generated_utc": "2026-12-10T19:06:00.507151+00:00",
+  "source_commit": "7f22533206e449ad336f3e905aad975c88673040",
   "files": [
     {
       "path": "results/.gitkeep",
@@ -223,11 +223,66 @@
       "sha256": "00314684d9a2ff1088fc96897acfe9d25e0aad1901a4cccd125625725cae5bc8"
     },
     {
+      "path": "results/15_backtest_test.json",
+      "bytes": 6284,
+      "sha256": "69caae07ce08fbf166e6fd12fd8d1ba89e8c7307976976d4d3b8a51f0e39c961",
+      "created_utc": "2026-12-10T18:34:37.923451+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/15_backtest_test_seed2024.json",
+      "bytes": 6410,
+      "sha256": "f2c3bbd7fe0a114307caf957fa61da1d6462d0ca0c2a87dcc4426315d9539554",
+      "created_utc": "2026-12-10T18:32:27.298881+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/15_backtest_test_seed2024_stages.json",
+      "bytes": 791,
+      "sha256": "ee5a824d64dd5d27285b014c3012301b5c932f249337faf697c858e9606b8eea"
+    },
+    {
+      "path": "results/15_backtest_test_seed42.json",
+      "bytes": 6332,
+      "sha256": "4b77e810ac4f07751a90a93faecb34b7a8939376df0f76c052200cfd55e9df97",
+      "created_utc": "2026-12-10T18:34:37.923451+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/15_backtest_test_seed42_stages.json",
+      "bytes": 791,
+      "sha256": "6e17a22a982b6b43a943c56454d7a85613f4594b5ee3be6c9d4da210708abbd4"
+    },
+    {
+      "path": "results/15_backtest_test_seed7.json",
+      "bytes": 6325,
+      "sha256": "00db09742eff3b0c37572a0827fb434cbfe4fd8b0ba62b0b6f9fbf7bbcf90de5",
+      "created_utc": "2026-12-10T18:29:31.804553+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/15_backtest_test_seed7_stages.json",
+      "bytes": 791,
+      "sha256": "e27feb3fef5d1e8477ff33a2ac5f7101f6b96ad13f0699cf9700656f34e30817"
+    },
+    {
       "path": "results/15_rule_backtest.json",
       "bytes": 2479,
       "sha256": "4943f827cc6ad00ef01f7f38ccf2a0b780509ce2b0c36731999721351b51121d",
       "created_utc": "2026-12-07T21:10:15.256777+00:00",
       "fraction": 1.0
+    },
+    {
+      "path": "results/15_rule_backtest2.json",
+      "bytes": 3169,
+      "sha256": "a7059f4d9791373360bc5e1bf483fef388e7d72ee43cde53de42bceee1c7865b",
+      "created_utc": "2026-12-10T16:55:58.032901+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/15_rule_backtest2_stages.json",
+      "bytes": 2890,
+      "sha256": "f82f51a5824fd503c385faf918852565c1b06434f1f66215d5a821b952eabae0"
     },
     {
       "path": "results/15_rule_backtest_stages.json",
