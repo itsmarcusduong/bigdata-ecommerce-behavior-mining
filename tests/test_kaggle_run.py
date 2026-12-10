@@ -197,3 +197,25 @@ def test_backtest_test_kernels_follow_15c(monkeypatch):
         assert f'"BDM_ALS_ALPHA", "{res["r1"]["alpha"]:g}"' in cells
         assert f'"BDM_ALS2_RANK", "{res["r0"]["rank"]}"' in cells
         assert f'"BDM_ALS2_ALPHA", "{res["r0"]["alpha"]:g}"' in cells
+
+
+def test_december_test_kernels(monkeypatch):
+    """ADR-0012: 16s* add 2019-Dec, test 01-14/12, main model 16/10 vs 32/40 and 64/10."""
+    texts = {}
+
+    def fake(*args, **kw):
+        d = Path(args[3])
+        meta = json.loads((d / "kernel-metadata.json").read_text())
+        cells = json.loads(next(d.glob("*.ipynb")).read_text())["cells"]
+        texts[meta["id"]] = ("".join("".join(c["source"]) for c in cells), meta["enable_internet"])
+        return 0
+
+    monkeypatch.setattr(kaggle_run, "kaggle", fake)
+    for nb, seed in (("16s42", "42"), ("16s7", "7"), ("16s2024", "2024")):
+        assert kaggle_run.push(nb, 1.0, "20g") == 0
+        cells, internet = texts[f"minhquangdng/{kaggle_run.slug(nb)}"]
+        assert internet and f'"BDM_SEED", "{seed}"' in cells
+        for k, v in (("RESULT_PREFIX", "16_dec_test"), ("EXTRA_MONTHS", "2019-Dec"), ("CUTOFF", "2019-12-01"),
+                     ("DATA_END", "2019-12-15"), ("ALS_RANK", "16"), ("ALS_ALPHA", "10"), ("ALS2_RANK", "32"),
+                     ("ALS2_ALPHA", "40"), ("ALS3_RANK", "64"), ("ALS3_ALPHA", "10")):
+            assert f'"BDM_{k}", "{v}"' in cells, k

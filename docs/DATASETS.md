@@ -25,6 +25,12 @@ thuộc tác giả, không phải giấy phép mở); mô tả dataset cho phép
 kiện **ghi nguồn: link trang Kaggle và link REES46 Marketing Platform (https://rees46.com)**. Báo cáo và slide phải có
 hai link này. Không phân phối lại dữ liệu - repo **không chứa dữ liệu**.
 
+### Tháng 12/2019 (ADR-0012, chỉ để đánh giá)
+Trang dataset (metadata lưu ở `results/licenses/`, truy cập 2026-11-21) ghi rằng các tháng 12/2019–4/2020 không nằm trên Kaggle
+vì giới hạn 20 GB và được đặt tại `https://data.rees46.com/datasets/marketplace/<tháng>.csv.gz`, cùng điều khoản (dùng miễn
+phí, ghi nguồn link trang Kaggle và link REES46). Dự án chỉ dùng `2019-Dec.csv.gz`, tải trong kernel Kaggle; URL, số byte,
+SHA-256, header HTTP, số dòng và khoảng ngày được ghi vào `results/16_dec_test_seed*.json` (`extra_data`). Không commit dữ liệu.
+
 ## 2. Instacart Market Basket Analysis (giỏ hàng thật)
 
 * Kaggle: cuộc thi `instacart-market-basket-analysis` hoặc dataset cộng đồng `psparks/instacart-market-basket-analysis` (CSV thường).

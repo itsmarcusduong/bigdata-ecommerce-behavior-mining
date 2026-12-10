@@ -38,6 +38,9 @@ def combine(runs: dict[int, dict], seeds: list[int], prefix: str = "11_recsys_te
         r = runs[s]
         if r["n_common_users"] != first["n_common_users"]:
             raise ValueError(f"seed {s}: n_common_users {r['n_common_users']} != {first['n_common_users']}")
+        key = lambda run: [(d["month"], d["sha256"], d.get("rows")) for d in run.get("extra_data") or []]  # noqa: E731
+        if key(r) != key(first):  # ADR-0012: every seed must read the same extra month, byte for byte
+            raise ValueError(f"seed {s}: extra data {key(r)} != {key(first)}")
         for m in DETERMINISTIC:
             a = next(x["ndcg@10"] for x in first["test"] if x["model"] == m)
             b = next(x["ndcg@10"] for x in r["test"] if x["model"] == m)
@@ -57,6 +60,7 @@ def combine(runs: dict[int, dict], seeds: list[int], prefix: str = "11_recsys_te
         summary[m] = {"ndcg@10_mean": mean, "ndcg@10_sd": sd, "ndcg@10_by_seed": dict(zip(map(str, seeds), vals))}
     return {"experiment": prefix, "seeds": seeds, "config": first["config"], "cutoff": first["cutoff"],
             "fraction": first["fraction"], "n_common_users": first["n_common_users"],
+            "data_end": first.get("data_end"), "extra_data": first.get("extra_data"),
             "created_utc": max(runs[s]["created_utc"] for s in seeds),
             "source_files": [f"results/{prefix}_seed{s}.json" for s in seeds], "test_summary": summary,
             "significance": [r for rows in pairs.values() for r in rows], "verdicts": verdicts,

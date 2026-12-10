@@ -11,6 +11,8 @@
 # Reused by ADR-0009 (prefix `14_blend16_test`): an optional third ALS (`BDM_ALS3_RANK` > 0) gives a second
 # comparison blend `history_als_cmp2` and the pair "history_als vs history_als_cmp2".
 # Reused by ADR-0010 (prefix `15_backtest_test`): `BDM_DATA_END` keeps events before a date, for the backtest window.
+# Reused by ADR-0012 (prefix `16_dec_test`): `BDM_EXTRA_MONTHS` downloads further REES46 months (e.g. 2019-Dec) and
+# appends them; `BDM_EXTRA_URL` ("month=url") overrides the address for smoke runs.
 
 # %%
 import gc
@@ -35,9 +37,19 @@ RANK = int(os.environ.get("BDM_ALS_RANK", "128"))
 ALPHA = float(os.environ.get("BDM_ALS_ALPHA", "10"))
 CUTOFF = os.environ.get("BDM_CUTOFF", "2019-11-15")
 DATA_END = os.environ.get("BDM_DATA_END", "")  # "" = all data; ADR-0010 backtest: events before this date
+EXTRA_MONTHS = [m for m in os.environ.get("BDM_EXTRA_MONTHS", "").split(",") if m]   # ADR-0012
+EXTRA_URL = dict(kv.split("=", 1) for kv in os.environ.get("BDM_EXTRA_URL", "").split(",") if "=" in kv)
 
 spark = config.get_spark(f"11-recsys-test-{SEED}", driver_memory=SPARK_MEM)
-events = io.load_events(spark, FRACTION)
+extra_data = []
+for month in EXTRA_MONTHS:
+    t0 = time.perf_counter()
+    info = io.download_extra_month(month, "/tmp/bdm-extra" if config.on_kaggle() else str(config.WORK_DIR / "extra"),
+                                   url=EXTRA_URL.get(month))
+    info["download_s"] = round(time.perf_counter() - t0, 1)
+    extra_data.append(info)
+    print("downloaded", {k: v for k, v in info.items() if k != "path"})
+events = io.load_events(spark, FRACTION, extra_paths=[d["path"] for d in extra_data])
 if DATA_END:
     events = events.filter(F.col("event_date") < F.lit(DATA_END).cast("date"))
 train, test = time_split(events, CUTOFF)
@@ -47,8 +59,17 @@ truth.cache(); seen.cache()
 users = truth.select("user_id")
 n_eval = truth.count()
 print(f"seed {SEED}: evaluable test users {n_eval:,}; history {HALF_LIFE} d, ALS rank {RANK}, alpha {ALPHA}")
-mark_stage(NB, "split", n_eval_users=n_eval)
-out = {"fraction": FRACTION, "cutoff": CUTOFF, "data_end": DATA_END or None, "seed": SEED, "adr": ADR,
+if extra_data:  # data check (ADR-0012): rows and dates of each appended month
+    for d in extra_data:
+        part = io.read_rees46_csv(spark, fraction=FRACTION, paths=[d["path"]])
+        stats = part.agg(F.count("*").alias("rows"), F.countDistinct("user_id").alias("users"),
+                         F.min("event_date").alias("first"), F.max("event_date").alias("last")).collect()[0]
+        d.update(rows=stats["rows"], users=stats["users"], first_date=str(stats["first"]), last_date=str(stats["last"]))
+        d.pop("path")
+    print("extra months:", extra_data)
+mark_stage(NB, "split", n_eval_users=n_eval, extra_data=extra_data)
+out = {"fraction": FRACTION, "cutoff": CUTOFF, "data_end": DATA_END or None, "extra_data": extra_data or None,
+       "seed": SEED, "adr": ADR,
        "config": {"history": {"half_life_days": HALF_LIFE}, "als": {"rank": RANK, "alpha": ALPHA, "reg": 0.05, "max_iter": 8}}}
 if RANK2:
     out["config"]["als_comparison"] = {"rank": RANK2, "alpha": ALPHA2, "reg": 0.05, "max_iter": 8}

@@ -25,6 +25,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Test bổ sung: bản trộn ALS 32/40 so với hai ứng viên rank 16 (16/10, 16/40) trên test ([ADR-0009](docs/decisions/ADR-0009-blend-rank16-test.md)); kiểm độ vững, không đổi mô hình chính | ✅ 3 seed: 32/40 kém bản trộn ALS 16/10 (−0,0003 đến −0,0005), hòa với 16/40 → lựa chọn validation không được xác nhận trên test; mô hình chính giữ 32/40 theo ADR-0009 |
 | Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ mới chưa dùng để đánh giá ([ADR-0010](docs/decisions/ADR-0010-selection-rule-backtest.md)); mô hình chính chỉ đổi nếu R1 không kém R0 ở cửa sổ đó | ✅ cổng tái tạo qua; ở cửa sổ kiểm lùi R0 và R1 cùng chọn ALS 16/10 → không có bằng chứng phân biệt hai luật, không chạy test; mô hình chính giữ 32/40, R1 ghi cho lần sau (ADR-0010 bước 2) |
 | Cửa sổ kiểm lùi thứ hai cho R0/R1: validation 18–24/10, test 01–07/11 ([ADR-0011](docs/decisions/ADR-0011-second-backtest-window.md)) | ✅ R0 chọn ALS 32/10, R1 chọn 16/10; trên test 01–07/11 lựa chọn của R1 tốt hơn ở cả 3 seed → mô hình chính đổi sang ALS 16/10 (ADR-0011 bước 4) |
+| Test không chệch cho mô hình chính trên dữ liệu mới 01–14/12/2019 ([ADR-0012](docs/decisions/ADR-0012-december-test.md)); mô hình không đổi theo kết quả | 🟡 đang chạy |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
@@ -117,6 +118,8 @@ results/                JSON + hình + log Hadoop + metadata license từ các l
 - **REES46:** dữ liệu do [REES46 Marketing Platform](https://rees46.com) thu thập, công bố trên Kaggle tại
   [mkechinov/ecommerce-behavior-data-from-multi-category-store](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store).
   License `copyright-authors`; được dùng miễn phí khi ghi nguồn hai link trên.
+  Tháng 12/2019 (chỉ dùng để đánh giá, ADR-0012) tải từ link REES46 ghi trên trang dataset:
+  `https://data.rees46.com/datasets/marketplace/2019-Dec.csv.gz`, cùng điều khoản; SHA-256 ghi trong `results/16_dec_test*.json`.
 - **Instacart:** [psparks/instacart-market-basket-analysis](https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis)
   (The Instacart Online Grocery Shopping Dataset 2017); chỉ dùng cho học tập, phi thương mại.
 - Bằng chứng license (metadata API Kaggle kèm ngày truy cập): `results/licenses/`. Repo không chứa dữ liệu thô. Chi tiết: [docs/DATASETS.md](docs/DATASETS.md).
