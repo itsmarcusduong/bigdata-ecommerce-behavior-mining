@@ -45,6 +45,7 @@ Commit theo [Conventional Commits](https://www.conventionalcommits.org): `feat(s
 | M13 Bản trộn 32/40 vs ứng viên rank 16 | sau v1.2.0 | test 3 seed, ADR-0009 (kiểm độ vững) | v1.2.1 |
 | M14 Luật chọn R1, cửa sổ kiểm lùi | sau v1.2.1 | notebook 15, ADR-0010 | v1.2.2 |
 | M15 Cửa sổ kiểm lùi thứ hai, R0 vs R1 | sau v1.2.2 | notebook 15 + test notebook 11, ADR-0011 | v1.3.0 |
+| M16 Test không chệch tháng 12/2019 | sau v1.3.0 | notebook 11 + dữ liệu tháng 12, ADR-0012 | v1.3.1 |
 
 > Quy ước tag: `v0.N.0` đánh dấu *code-complete + kiểm thử* của milestone; kết quả Kaggle thật được ghi nhận qua các issue
 > "Run on Kaggle" và PR `results/...`. `v1.0.0` chỉ gắn sau khi M9 hoàn tất và báo cáo xong.
