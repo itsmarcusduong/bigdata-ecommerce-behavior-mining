@@ -20,3 +20,4 @@ commit/PR nơi quyết định thực sự có hiệu lực, để thời điể
 | [0008](ADR-0008-blend-als-component.md) | Chọn thành phần ALS của bản trộn theo validation của chính bản trộn (notebook 12 + test theo seed) | Accepted | PR này, trước run 12 |
 | [0009](ADR-0009-blend-rank16-test.md) | So bản trộn ALS 32/40 với hai ứng viên rank 16 trên test (kiểm độ vững, không đổi mô hình chính) | Accepted | #94, trước run 14 |
 | [0010](ADR-0010-selection-rule-backtest.md) | Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ thời gian mới 25/10–07/11 | Accepted | #98, trước run 15 |
+| [0011](ADR-0011-second-backtest-window.md) | Cửa sổ kiểm lùi thứ hai cho R0/R1: validation 18–24/10, test 01–07/11 (chỉ tuần chưa dùng) | Accepted | PR này, trước run 15c |
