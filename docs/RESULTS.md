@@ -432,6 +432,46 @@ FRACTION = **1**, chạy lúc `2026-12-10T18:34:37.923451+00:00`
 | history_als | history_als_cmp | 7 | 0.000483 | [0.000124, 0.0008332] | better |
 | history_als | history_als_cmp | 2024 | 0.0004417 | [9.389e-05, 0.000792] | better |
 
+## Gợi ý: test không chệch 01–14/12/2019 (dữ liệu tháng 12 mới, ADR-0012), 3 seed - `results/16_dec_test.json`
+
+FRACTION = **1**, chạy lúc `2026-12-10T22:35:29.536979+00:00`
+
+| Chỉ số | Giá trị | Nguồn |
+|---|---|---|
+| Seed | [42, 7, 2024] | `seeds` |
+| Cấu hình | {'history': {'half_life_days': 7.0}, 'als': {'rank': 16, 'alpha': 10.0, 'reg': 0.05, 'max_iter': 8}, 'als_comparison': {'rank': 32, 'alpha': 40.0, 'reg': 0.05, 'max_iter': 8}, 'als_comparison2': {'rank': 64, 'alpha': 10.0, 'reg': 0.05, 'max_iter': 8}} | `config` |
+| User chung | 119,393 | `n_common_users` |
+| Dữ liệu thêm | [{'month': '2019-Dec', 'url': 'https://data.rees46.com/datasets/marketplace/2019-Dec.csv.gz', 'bytes': 2951549375, 'sha256': 'da6710fe2ee8a5034ae3d442c6da1b1c5c0b355505eb3a9af14b60774b376dc2', 'headers': {'Content-Length': '2951549375', 'Last-Modified': 'Mon, 22 May 2023 11:50:05 GMT', 'ETag': '"646b56ed-afed11bf"'}, 'download_s': 55.8, 'rows': 67542878, 'users': 4577232, 'first_date': '2019-12-01', 'last_date': '2019-12-31'}] | `extra_data` |
+| NDCG@10 bản trộn ALS 16/10 (mô hình chính) | 0.1263 | `test_summary.history_als.ndcg@10_mean` |
+| NDCG@10 bản trộn ALS 32/40 | 0.1259 | `test_summary.history_als_cmp.ndcg@10_mean` |
+| NDCG@10 bản trộn ALS 64/10 | 0.125 | `test_summary.history_als_cmp2.ndcg@10_mean` |
+| NDCG@10 history | 0.1163 | `test_summary.history.ndcg@10_mean` |
+| NDCG@10 popularity | 0.06846 | `test_summary.popularity.ndcg@10_mean` |
+| Verdict (mọi seed) | {'history_als vs history': 'better', 'history_als vs als': 'better', 'history_als vs popularity': 'better', 'history vs als': 'better', 'history_als vs history_als_cmp': 'better', 'history_als vs history_als_cmp2': 'better'} | `verdicts` |
+
+**Bootstrap ghép cặp theo seed** (`significance`)
+
+| a | b | seed | diff | ci95 | verdict |
+|---|---|---|---|---|---|
+| history_als | history | 42 | 0.01006 | [0.00955, 0.01054] | better |
+| history_als | history | 7 | 0.009841 | [0.009379, 0.01034] | better |
+| history_als | history | 2024 | 0.009949 | [0.009438, 0.01043] | better |
+| history_als | als | 42 | 0.04032 | [0.03794, 0.04258] | better |
+| history_als | als | 7 | 0.04148 | [0.03916, 0.04382] | better |
+| history_als | als | 2024 | 0.04063 | [0.03827, 0.04314] | better |
+| history_als | popularity | 42 | 0.05792 | [0.05515, 0.06076] | better |
+| history_als | popularity | 7 | 0.0577 | [0.05502, 0.06029] | better |
+| history_als | popularity | 2024 | 0.05781 | [0.05513, 0.06051] | better |
+| history | als | 42 | 0.03026 | [0.02776, 0.03269] | better |
+| history | als | 7 | 0.03164 | [0.02923, 0.03404] | better |
+| history | als | 2024 | 0.03068 | [0.02823, 0.03328] | better |
+| history_als | history_als_cmp | 42 | 0.000609 | [0.0003216, 0.0009197] | better |
+| history_als | history_als_cmp | 7 | 0.0003588 | [9.109e-05, 0.0006305] | better |
+| history_als | history_als_cmp | 2024 | 0.0002725 | [1.114e-06, 0.000555] | better |
+| history_als | history_als_cmp2 | 42 | 0.001259 | [0.000852, 0.001661] | better |
+| history_als | history_als_cmp2 | 7 | 0.001121 | [0.0007551, 0.001508] | better |
+| history_als | history_als_cmp2 | 2024 | 0.001386 | [0.000974, 0.001779] | better |
+
 ## Luật chọn R0 vs R1, cửa sổ chính thức (ADR-0010; validation 08–14/11) - `results/15_rule_official.json`
 
 FRACTION = **1**, chạy lúc `2026-12-07T22:27:06.356897+00:00`

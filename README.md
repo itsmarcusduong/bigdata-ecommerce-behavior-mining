@@ -25,7 +25,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Test bổ sung: bản trộn ALS 32/40 so với hai ứng viên rank 16 (16/10, 16/40) trên test ([ADR-0009](docs/decisions/ADR-0009-blend-rank16-test.md)); kiểm độ vững, không đổi mô hình chính | ✅ 3 seed: 32/40 kém bản trộn ALS 16/10 (−0,0003 đến −0,0005), hòa với 16/40 → lựa chọn validation không được xác nhận trên test; mô hình chính giữ 32/40 theo ADR-0009 |
 | Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ mới chưa dùng để đánh giá ([ADR-0010](docs/decisions/ADR-0010-selection-rule-backtest.md)); mô hình chính chỉ đổi nếu R1 không kém R0 ở cửa sổ đó | ✅ cổng tái tạo qua; ở cửa sổ kiểm lùi R0 và R1 cùng chọn ALS 16/10 → không có bằng chứng phân biệt hai luật, không chạy test; mô hình chính giữ 32/40, R1 ghi cho lần sau (ADR-0010 bước 2) |
 | Cửa sổ kiểm lùi thứ hai cho R0/R1: validation 18–24/10, test 01–07/11 ([ADR-0011](docs/decisions/ADR-0011-second-backtest-window.md)) | ✅ R0 chọn ALS 32/10, R1 chọn 16/10; trên test 01–07/11 lựa chọn của R1 tốt hơn ở cả 3 seed → mô hình chính đổi sang ALS 16/10 (ADR-0011 bước 4) |
-| Test không chệch cho mô hình chính trên dữ liệu mới 01–14/12/2019 ([ADR-0012](docs/decisions/ADR-0012-december-test.md)); mô hình không đổi theo kết quả | 🟡 đang chạy |
+| Test không chệch cho mô hình chính trên dữ liệu mới 01–14/12/2019 ([ADR-0012](docs/decisions/ADR-0012-december-test.md)); mô hình không đổi theo kết quả | ✅ NDCG@10 0,1263; bản trộn 16/10 tốt hơn 32/40 và 64/10 ở cả 3 seed → lựa chọn được xác nhận trên dữ liệu mới |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
@@ -59,6 +59,9 @@ Số lấy từ `results/*.json`; bảng đầy đủ kèm khóa nguồn ở [do
   của luật cũ R0 (32/10) ở cả 3 seed trên test 01–07/11 (0,1459 so với 0,1454; +0,0004 đến +0,0008).
   NDCG@10 test chính thức của 16/10: 0,1133 (đo ở ADR-0009, **trước** khi đặt luật R1, nên lạc quan); bản trộn 32/40
   (v1.2.x) 0,1129, ALS 64/10 (v1.0.0) 0,1122, history 0,1038, popularity 0,0591. ALS 64/10 đứng riêng: 0,0883.
+  **Test không chệch trên dữ liệu mới 01–14/12/2019** (ADR-0012, 119.393 user chung, 3 seed): mô hình chính 0,1263;
+  bản trộn 32/40 0,1259 và 64/10 0,1250 (mô hình chính tốt hơn cả hai ở cả 3 seed), history 0,1163, ALS 16/10 0,0855,
+  popularity 0,0685. Tháng 12 là mùa mua sắm, không so con số tuyệt đối với 15–30/11.
 - **Kiểm độ vững (notebook 10–11):** lưới mở rộng vẫn chọn history + ALS; history half-life 7 ngày là tối ưu bên trong lưới,
   ALS rank 128 chỉ nhỉnh hơn rank 64 (test NDCG@10 0,0894 so với 0,0883). Trên test với ALS rank 128, ở cả 3 seed: history + ALS
   tốt hơn history (+0,0067), ALS (+0,021) và popularity; history tốt hơn ALS (+0,014).
