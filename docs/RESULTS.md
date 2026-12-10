@@ -399,6 +399,39 @@ FRACTION = **1**, chạy lúc `2026-12-03T16:54:01.918904+00:00`
 | history_als | history_als_cmp2 | 7 | -6.57e-05 | [-0.0003342, 0.0002072] | tie |
 | history_als | history_als_cmp2 | 2024 | -0.0002566 | [-0.0005444, 2.442e-05] | tie |
 
+## Luật chọn: lựa chọn R1 (ALS 16/10) vs lựa chọn R0 (ALS 32/10) trên test kiểm lùi 01–07/11, 3 seed (ADR-0011) - `results/15_backtest_test.json`
+
+FRACTION = **1**, chạy lúc `2026-12-10T18:34:37.923451+00:00`
+
+| Chỉ số | Giá trị | Nguồn |
+|---|---|---|
+| Seed | [42, 7, 2024] | `seeds` |
+| Cấu hình | {'history': {'half_life_days': 7.0}, 'als': {'rank': 16, 'alpha': 10.0, 'reg': 0.05, 'max_iter': 8}, 'als_comparison': {'rank': 32, 'alpha': 10.0, 'reg': 0.05, 'max_iter': 8}} | `config` |
+| User chung | 56,011 | `n_common_users` |
+| NDCG@10 bản trộn R1 16/10 (TB) | 0.1459 | `test_summary.history_als.ndcg@10_mean` |
+| NDCG@10 bản trộn R0 32/10 (TB) | 0.1453 | `test_summary.history_als_cmp.ndcg@10_mean` |
+| Verdict (mọi seed) | {'history_als vs history': 'better', 'history_als vs als': 'better', 'history_als vs popularity': 'better', 'history vs als': 'better', 'history_als vs history_als_cmp': 'better'} | `verdicts` |
+
+**Bootstrap ghép cặp theo seed** (`significance`)
+
+| a | b | seed | diff | ci95 | verdict |
+|---|---|---|---|---|---|
+| history_als | history | 42 | 0.01323 | [0.01263, 0.01383] | better |
+| history_als | history | 7 | 0.01303 | [0.01241, 0.0136] | better |
+| history_als | history | 2024 | 0.01293 | [0.0124, 0.0135] | better |
+| history_als | als | 42 | 0.059 | [0.05653, 0.06147] | better |
+| history_als | als | 7 | 0.05897 | [0.05648, 0.06146] | better |
+| history_als | als | 2024 | 0.05888 | [0.05642, 0.06126] | better |
+| history_als | popularity | 42 | 0.08658 | [0.08383, 0.08939] | better |
+| history_als | popularity | 7 | 0.08637 | [0.08347, 0.08906] | better |
+| history_als | popularity | 2024 | 0.08628 | [0.08362, 0.08908] | better |
+| history | als | 42 | 0.04577 | [0.04316, 0.04847] | better |
+| history | als | 7 | 0.04594 | [0.0433, 0.04862] | better |
+| history | als | 2024 | 0.04594 | [0.04336, 0.04856] | better |
+| history_als | history_als_cmp | 42 | 0.0007699 | [0.0004258, 0.001095] | better |
+| history_als | history_als_cmp | 7 | 0.000483 | [0.000124, 0.0008332] | better |
+| history_als | history_als_cmp | 2024 | 0.0004417 | [9.389e-05, 0.000792] | better |
+
 ## Luật chọn R0 vs R1, cửa sổ chính thức (ADR-0010; validation 08–14/11) - `results/15_rule_official.json`
 
 FRACTION = **1**, chạy lúc `2026-12-07T22:27:06.356897+00:00`

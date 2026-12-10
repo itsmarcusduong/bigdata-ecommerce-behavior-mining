@@ -24,7 +24,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Notebook 12 + test theo seed: chọn thành phần ALS của bản trộn theo validation của chính bản trộn ([ADR-0008](docs/decisions/ADR-0008-blend-als-component.md)) | ✅ chọn ALS rank 32, α 40; trên test tốt hơn bản trộn 64/10 của v1.0.0 ở cả 3 seed → mô hình chính mới |
 | Test bổ sung: bản trộn ALS 32/40 so với hai ứng viên rank 16 (16/10, 16/40) trên test ([ADR-0009](docs/decisions/ADR-0009-blend-rank16-test.md)); kiểm độ vững, không đổi mô hình chính | ✅ 3 seed: 32/40 kém bản trộn ALS 16/10 (−0,0003 đến −0,0005), hòa với 16/40 → lựa chọn validation không được xác nhận trên test; mô hình chính giữ 32/40 theo ADR-0009 |
 | Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ mới chưa dùng để đánh giá ([ADR-0010](docs/decisions/ADR-0010-selection-rule-backtest.md)); mô hình chính chỉ đổi nếu R1 không kém R0 ở cửa sổ đó | ✅ cổng tái tạo qua; ở cửa sổ kiểm lùi R0 và R1 cùng chọn ALS 16/10 → không có bằng chứng phân biệt hai luật, không chạy test; mô hình chính giữ 32/40, R1 ghi cho lần sau (ADR-0010 bước 2) |
-| Cửa sổ kiểm lùi thứ hai cho R0/R1: validation 18–24/10, test 01–07/11 ([ADR-0011](docs/decisions/ADR-0011-second-backtest-window.md)) | 🟡 validation xong: R0 chọn ALS 32/10, R1 chọn 16/10 (hòa trên validation) → test 3 seed trên 01–07/11 đang chạy |
+| Cửa sổ kiểm lùi thứ hai cho R0/R1: validation 18–24/10, test 01–07/11 ([ADR-0011](docs/decisions/ADR-0011-second-backtest-window.md)) | ✅ R0 chọn ALS 32/10, R1 chọn 16/10; trên test 01–07/11 lựa chọn của R1 tốt hơn ở cả 3 seed → mô hình chính đổi sang ALS 16/10 (ADR-0011 bước 4) |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
@@ -52,11 +52,12 @@ Số lấy từ `results/*.json`; bảng đầy đủ kèm khóa nguồn ở [do
 - **Tập phổ biến:** PCY giảm 99,6% cặp ứng viên so với A-Priori, cùng kết quả, nhưng chậm hơn trong bản RDD Python.
 - **LSH:** 1.578 cặp tương tự trong 202 s (so mọi cặp ~81 giờ); ở Jaccard 0,2 recall 0,975 so với 0,870 của MinHashLSH mặc định.
 - **PageRank:** Spearman 0,79 với lượt xem, 0,60 với lượt mua.
-- **Gợi ý:** history + ALS được chọn trên validation, tốt hơn mọi họ ở cả 3 seed. Mô hình chính hiện tại (notebook 12 + test,
-  ADR-0008) dùng ALS rank 32, α 40 trong bản trộn: NDCG@10 test 0,1129, tốt hơn bản trộn ALS 64/10 của v1.0.0 (0,1122,
-  +0,0006 đến +0,0008, cả 3 seed), history 0,1038 và popularity 0,0591. ALS 64/10 đứng riêng: 0,0883.
-  Giới hạn (ADR-0009): trên test, bản trộn ALS 16/10 nhỉnh hơn 32/40 ở cả 3 seed (0,1133 so với 0,1129) và 16/40 hòa,
-  nên lựa chọn trên validation (ba ứng viên cách nhau < 0,0001) không được xác nhận; mô hình chính vẫn giữ 32/40 vì không chọn trên test.
+- **Gợi ý:** history + ALS được chọn trên validation, tốt hơn mọi họ ở cả 3 seed. Mô hình chính hiện tại là bản trộn
+  history 7 ngày + **ALS rank 16, α 10**, chọn bằng luật R1 (ứng viên hòa trên validation → cấu hình đơn giản hơn,
+  ADR-0010/0011). Luật R1 được kiểm trên cửa sổ kiểm lùi chưa dùng để đánh giá: lựa chọn của R1 (16/10) tốt hơn lựa chọn
+  của luật cũ R0 (32/10) ở cả 3 seed trên test 01–07/11 (0,1459 so với 0,1454; +0,0004 đến +0,0008).
+  NDCG@10 test chính thức của 16/10: 0,1133 (đo ở ADR-0009, **trước** khi đặt luật R1, nên lạc quan); bản trộn 32/40
+  (v1.2.x) 0,1129, ALS 64/10 (v1.0.0) 0,1122, history 0,1038, popularity 0,0591. ALS 64/10 đứng riêng: 0,0883.
 - **Kiểm độ vững (notebook 10–11):** lưới mở rộng vẫn chọn history + ALS; history half-life 7 ngày là tối ưu bên trong lưới,
   ALS rank 128 chỉ nhỉnh hơn rank 64 (test NDCG@10 0,0894 so với 0,0883). Trên test với ALS rank 128, ở cả 3 seed: history + ALS
   tốt hơn history (+0,0067), ALS (+0,021) và popularity; history tốt hơn ALS (+0,014).

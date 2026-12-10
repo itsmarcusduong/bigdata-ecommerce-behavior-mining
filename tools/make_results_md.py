@@ -254,6 +254,20 @@ ROWS.append(
 )
 ROWS.append(
     (
+        "Luật chọn: lựa chọn R1 (ALS 16/10) vs lựa chọn R0 (ALS 32/10) trên test kiểm lùi 01–07/11, 3 seed (ADR-0011)",
+        "15_backtest_test",
+        [
+            ("Seed", "seeds"),
+            ("Cấu hình", "config"),
+            ("User chung", "n_common_users"),
+            ("NDCG@10 bản trộn R1 16/10 (TB)", "test_summary.history_als.ndcg@10_mean"),
+            ("NDCG@10 bản trộn R0 32/10 (TB)", "test_summary.history_als_cmp.ndcg@10_mean"),
+            ("Verdict (mọi seed)", "verdicts"),
+        ],
+    )
+)
+ROWS.append(
+    (
         "Luật chọn R0 vs R1, cửa sổ chính thức (ADR-0010; validation 08–14/11)",
         "15_rule_official",
         [
@@ -362,6 +376,12 @@ TABLES = [
     ),
     (
         "14_blend16_test",
+        "significance",
+        "Bootstrap ghép cặp theo seed",
+        ["a", "b", "seed", "diff", "ci95", "verdict"],
+    ),
+    (
+        "15_backtest_test",
         "significance",
         "Bootstrap ghép cặp theo seed",
         ["a", "b", "seed", "diff", "ci95", "verdict"],
