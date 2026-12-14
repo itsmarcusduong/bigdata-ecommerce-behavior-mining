@@ -51,7 +51,7 @@ Số lấy từ `results/*.json`; bảng đầy đủ kèm khóa nguồn ở [do
 
 - **Sketch:** Count-Min 5,4 MB không bao giờ underestimate ở 3 seed, top-k overlap 1,0; Bloom FPR 0,08% (mục tiêu 1%).
 - **Tập phổ biến:** PCY giảm 99,6% cặp ứng viên so với A-Priori, cùng kết quả, nhưng chậm hơn trong bản RDD Python.
-- **LSH:** 1.578 cặp tương tự trong 202 s (so mọi cặp ~81 giờ); ở Jaccard 0,2 recall 0,975 so với 0,870 của MinHashLSH mặc định.
+- **LSH:** 1.578 cặp tương tự trong 202 s (so mọi cặp ~81 giờ); ở Jaccard 0,2 recall 0,975 so với 0,870 của MinHashLSH MLlib (10 bảng, chỉ khuếch đại OR; lý thuyết 1 − 0,8^10 ≈ 0,89).
 - **PageRank:** Spearman 0,79 với lượt xem, 0,60 với lượt mua.
 - **Gợi ý:** history + ALS được chọn trên validation, tốt hơn mọi họ ở cả 3 seed. Mô hình chính hiện tại là bản trộn
   history 7 ngày + **ALS rank 16, α 10**, chọn bằng luật R1 (ứng viên hòa trên validation → cấu hình đơn giản hơn,
