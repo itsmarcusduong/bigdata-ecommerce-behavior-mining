@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Khai phá hành vi thương mại điện tử quy mô lớn (CS246)</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2430;--mute:#5d6673;--line:#e3e0d8;--acc:#c2410c;--acc2:#1d4ed8;--good:#15803d;--bad:#b91c1c;--soft:#fbeee6;--chip:#eef2ff}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8eaee;--mute:#9aa3af;--line:#2e343d;--acc:#fb923c;--acc2:#93b4ff;--good:#4ade80;--bad:#f87171;--soft:#3a2a20;--chip:#24304a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 24px 8px;max-width:1200px;margin:auto}
+header h1{margin:0 0 4px;font-size:24px;line-height:1.25}
+header p{margin:0;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:1200px;margin:auto;padding:0 16px;display:flex;gap:2px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--mute);padding:12px 12px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+main{max-width:1200px;margin:auto;padding:16px 16px 48px}
+section[role=tabpanel]{display:none}section.on{display:block}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h3{margin:0 0 8px;font-size:16px}
+.wide{grid-column:1/-1}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.card svg{max-width:640px;display:block}
+.kpi .n{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.kpi .l{color:var(--mute);font-size:13px}
+.src{display:block;color:var(--mute);font-size:12px;margin-top:8px;word-break:break-word}
+[data-s]{text-decoration:underline dotted var(--mute);text-underline-offset:3px;cursor:help}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.lead{font-size:16px;max-width:820px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--chip)}
+.better{color:var(--good)}.worse{color:var(--bad)}.tie{color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.flow span{background:var(--chip);border-radius:8px;padding:6px 10px}
+.flow b{color:var(--mute)}
+svg text{fill:var(--mute);font-size:11px}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:8px 0}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:14px}
+input[type=range]{width:160px}
+select,input[type=search],input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button.b{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button.b.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.recs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.recs ol{margin:0;padding-left:22px;font-size:13px}
+.recs li{margin:3px 0}
+.hit{background:color-mix(in srgb,var(--good) 18%,transparent);border-radius:4px;padding:0 3px;font-weight:600}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+.list{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.list div{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
+.list div:last-child{border:0}
+.tag{font-size:11px;border-radius:6px;padding:1px 6px;background:var(--chip);margin-left:4px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:6px;max-width:360px;display:none;z-index:9}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Khai phá hành vi thương mại điện tử quy mô lớn với Spark và Hadoop</h1>
+  <p>Đồ án CS246 · REES46 (10–11/2019, thêm 12/2019 để kiểm tra) + Instacart · mọi số trên trang đọc từ <code>results/*.json</code> của lần chạy Kaggle thật; rê chuột vào số có gạch chấm để xem file và khóa nguồn.</p>
+</header>
+<nav><div class="in" role="tablist" id="tabs"></div></nav>
+<main id="main"></main>
+<div id="tip"></div>
+<footer id="foot"></footer>
+<script id="data" type="application/json">{"overview":{"n_events":{"v":109950743,"s":"results/01_ingest_eda.json → overview.n_events"},"n_users":{"v":5316649,"s":"results/01_ingest_eda.json → overview.n_users"},"n_products":{"v":206876,"s":"results/01_ingest_eda.json → overview.n_products"},"n_sessions":{"v":23016650,"s":"results/01_ingest_eda.json → overview.n_sessions"},"t_min":{"v":"2019-10-01 00:00:00","s":"results/01_ingest_eda.json → overview.t_min"},"t_max":{"v":"2019-11-30 23:59:59","s":"results/01_ingest_eda.json → overview.t_max"},"event_types":{"v":{"purchase":1659788,"view":104335509,"cart":3955446},"s":"results/01_ingest_eda.json → overview.event_types"}},"session_conversion":{"v":0.0609453591204628,"s":"results/01_ingest_eda.json → session_stats.session_conversion"},"csv_bytes":{"v":14675375250,"s":"results/09_hadoop_real.json → input_bytes"},"baskets":{"v":3055045,"s":"results/03_frequent_itemsets.json → instacart.n_baskets"},"dec":{"rows":{"v":67542878,"s":"results/16_dec_test.json → extra_data.0.rows"},"users":{"v":4577232,"s":"results/16_dec_test.json → extra_data.0.users"},"bytes":{"v":2951549375,"s":"results/16_dec_test.json → extra_data.0.bytes"},"sha256":{"v":"da6710fe2ee8a5034ae3d442c6da1b1c5c0b355505eb3a9af14b60774b376dc2","s":"results/16_dec_test.json → extra_data.0.sha256"}},"cms":{"eps":{"v":2e-05,"s":"results/02_streaming_sketches.json → cms.eps"},"delta":{"v":0.01,"s":"results/02_streaming_sketches.json → cms.delta"},"memory_mb":{"v":5.4366,"s":"results/02_streaming_sketches.json → cms.memory_mb"},"n_stream":{"v":104335509,"s":"results/02_streaming_sketches.json → cms.n_stream"},"n_distinct_products":{"v":206876,"s":"results/02_streaming_sketches.json → cms.n_distinct_products"},"top_k_overlap":{"v":1.0,"s":"results/02_streaming_sketches.json → cms.top_k_overlap"},"within_bound_fraction":{"v":1.0,"s":"results/02_streaming_sketches.json → cms.within_bound_fraction"},"distributed_equals_sequential":{"v":true,"s":"results/02_streaming_sketches.json → cms.distributed_equals_sequential"}},"cms_seeds":{"rows":[{"seed":42,"never_under":true,"within_bound":1.0,"mean_abs_err":10.59637981899095,"max_abs_err":1729.0,"bound":2086.71018},{"seed":7,"never_under":true,"within_bound":1.0,"mean_abs_err":8.565278263913196,"max_abs_err":1267.0,"bound":2086.71018},{"seed":2024,"never_under":true,"within_bound":1.0,"mean_abs_err":10.019100955047753,"max_abs_err":968.0,"bound":2086.71018}],"s":"results/02_streaming_sketches.json → cms_seeds"},"bloom":{"n_bits":{"v":56810891,"s":"results/02_streaming_sketches.json → bloom.n_bits"},"k":{"v":7,"s":"results/02_streaming_sketches.json → bloom.k"},"empirical_fpr":{"v":0.0007587486027383038,"s":"results/02_streaming_sketches.json → bloom.empirical_fpr"},"target_fpr":{"v":0.01,"s":"results/02_streaming_sketches.json → bloom.target_fpr"},"memory_mb":{"v":7.101361375,"s":"results/02_streaming_sketches.json → bloom.memory_mb"}},"dgim":{"window":{"v":100000,"s":"results/02_streaming_sketches.json → dgim.window"},"max_rel_err":{"v":0.2923906530856801,"s":"results/02_streaming_sketches.json → dgim.max_rel_err"},"mean_rel_err":{"v":0.11601979928198101,"s":"results/02_streaming_sketches.json → dgim.mean_rel_err"},"n_buckets":{"v":15,"s":"results/02_streaming_sketches.json → dgim.n_buckets"}},"hll":{"rows":[{"rsd":0.01,"mean_rel_err":-0.004796743211748603,"sd_rel_err":0.010477502748984164,"within_2rsd":0.9},{"rsd":0.05,"mean_rel_err":0.013571988671811886,"sd_rel_err":0.03298981980097608,"within_2rsd":1.0},{"rsd":0.2,"mean_rel_err":0.05791616110072341,"sd_rel_err":0.1622129473629998,"within_2rsd":1.0}],"s":"results/02_streaming_sketches.json → hll_salted"},"itemsets":{"rows":[{"rel_support":0.01,"frequent_pairs":19,"apriori_candidates":5878,"pcy_candidates":19,"same_result":true,"t_apriori_s":96.1,"t_pcy_s":331.5,"t_fpgrowth_s":157.5},{"rel_support":0.005,"frequent_pairs":89,"apriori_candidates":34915,"pcy_candidates":97,"same_result":true,"t_apriori_s":106.9,"t_pcy_s":333.8,"t_fpgrowth_s":334.5},{"rel_support":0.002,"frequent_pairs":609,"apriori_candidates":374703,"pcy_candidates":942,"same_result":true,"t_apriori_s":175.0,"t_pcy_s":353.8,"t_fpgrowth_s":877.1},{"rel_support":0.001,"frequent_pairs":2025,"apriori_candidates":1517074,"pcy_candidates":6161,"same_result":true,"t_apriori_s":266.3,"t_pcy_s":379.1,"t_fpgrowth_s":1534.0}],"s":"results/03_frequent_itemsets.json → instacart.benchmark"},"lsh_all":{"pairs":{"v":1578,"s":"results/04_lsh_similarity.json → lsh_all.pairs"},"seconds":{"v":202.29259912699945,"s":"results/04_lsh_similarity.json → lsh_all.seconds"},"bands":{"v":64,"s":"results/04_lsh_similarity.json → lsh_all.bands"},"rows":{"v":2,"s":"results/04_lsh_similarity.json → lsh_all.rows"},"naive_extrapolated_hours":{"v":80.55628616475433,"s":"results/04_lsh_similarity.json → lsh_all.naive_extrapolated_hours"}},"lsh_sets":{"v":168626,"s":"results/04_lsh_similarity.json → n_product_sets"},"lsh_summary":{"rows":[{"subset":"multi-category","threshold":0.2,"method":"128h, P>=0.9","n_true":386,"recall_mean":0.9749568221070812,"recall_min":0.9715025906735751,"precision_min":1.0,"seconds":11.229999999999999},{"subset":"multi-category","threshold":0.2,"method":"128h, P>=0.99","n_true":386,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":119.54333333333334},{"subset":"multi-category","threshold":0.2,"method":"256h, P>=0.99","n_true":386,"recall_mean":0.998272884283247,"recall_min":0.9948186528497409,"precision_min":1.0,"seconds":16.746666666666666},{"subset":"multi-category","threshold":0.2,"method":"64h, P>=0.8","n_true":386,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":73.77333333333333},{"subset":"multi-category","threshold":0.2,"method":"MLlib 10 tables","n_true":386,"recall_mean":0.8696027633851467,"recall_min":0.7979274611398963,"precision_min":1.0,"seconds":30.09},{"subset":"multi-category","threshold":0.3,"method":"128h, P>=0.9","n_true":86,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":11.0},{"subset":"multi-category","threshold":0.3,"method":"128h, P>=0.99","n_true":86,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":10.75},{"subset":"multi-category","threshold":0.3,"method":"256h, P>=0.99","n_true":86,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":17.05666666666667},{"subset":"multi-category","threshold":0.3,"method":"64h, P>=0.8","n_true":86,"recall_mean":0.9922480620155039,"recall_min":0.9767441860465116,"precision_min":1.0,"seconds":9.07},{"subset":"multi-category","threshold":0.3,"method":"MLlib 10 tables","n_true":86,"recall_mean":0.9767441860465116,"recall_min":0.9302325581395349,"precision_min":1.0,"seconds":30.409999999999997},{"subset":"random","threshold":0.2,"method":"128h, P>=0.9","n_true":64,"recall_mean":0.9739583333333334,"recall_min":0.96875,"precision_min":1.0,"seconds":8.016666666666667},{"subset":"random","threshold":0.2,"method":"128h, P>=0.99","n_true":64,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":26.613333333333333},{"subset":"random","threshold":0.2,"method":"256h, P>=0.99","n_true":64,"recall_mean":0.9947916666666666,"recall_min":0.984375,"precision_min":1.0,"seconds":11.666666666666666},{"subset":"random","threshold":0.2,"method":"64h, P>=0.8","n_true":64,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":16.763333333333335},{"subset":"random","threshold":0.2,"method":"MLlib 10 tables","n_true":64,"recall_mean":0.6197916666666666,"recall_min":0.609375,"precision_min":1.0,"seconds":13.676666666666668},{"subset":"random","threshold":0.3,"method":"128h, P>=0.9","n_true":3,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":8.63},{"subset":"random","threshold":0.3,"method":"128h, P>=0.99","n_true":3,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":8.643333333333333},{"subset":"random","threshold":0.3,"method":"256h, P>=0.99","n_true":3,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":12.01},{"subset":"random","threshold":0.3,"method":"64h, P>=0.8","n_true":3,"recall_mean":1.0,"recall_min":1.0,"precision_min":1.0,"seconds":9.453333333333333},{"subset":"random","threshold":0.3,"method":"MLlib 10 tables","n_true":3,"recall_mean":0.6666666666666666,"recall_min":0.6666666666666666,"precision_min":1.0,"seconds":15.533333333333331}],"s":"results/04_lsh_similarity.json → lsh_eval_summary"},"lsh_scaling":{"rows":[{"n_sets":250,"naive_s":0.49,"lsh_s":4.11},{"n_sets":500,"naive_s":2.06,"lsh_s":3.79},{"n_sets":1000,"naive_s":9.12,"lsh_s":4.11},{"n_sets":2000,"naive_s":40.12,"lsh_s":4.46},{"n_sets":3000,"naive_s":91.79,"lsh_s":5.8}],"s":"results/04_lsh_similarity.json → scaling"},"graph":{"nodes":{"v":152189,"s":"results/05_link_analysis.json → graph.nodes"},"edges":{"v":4445337,"s":"results/05_link_analysis.json → graph.edges"}},"pagerank":{"iterations":{"v":40,"s":"results/05_link_analysis.json → pagerank.iterations"},"final_delta":{"v":1.1884567420278349e-05,"s":"results/05_link_analysis.json → pagerank.final_delta"},"top1000_overlap_with_views":{"v":0.569,"s":"results/05_link_analysis.json → pagerank.top1000_overlap_with_views"}},"spearman":{"views":{"v":0.7948498917044543,"s":"results/05_link_analysis.json → pagerank.spearman.rank.views"},"purchases":{"v":0.5957202691347044,"s":"results/05_link_analysis.json → pagerank.spearman.rank.purchases"}},"damping":{"rows":[{"beta":0.5,"iterations":24,"top1000_overlap_with_0.85":0.77},{"beta":0.7,"iterations":40,"top1000_overlap_with_0.85":0.877},{"beta":0.85,"iterations":40,"top1000_overlap_with_0.85":1.0},{"beta":0.95,"iterations":40,"top1000_overlap_with_0.85":0.84}],"s":"results/05_link_analysis.json → damping_sweep"},"topic":{"topic":{"v":"apparel","s":"results/05_link_analysis.json → topic_sensitive.topic"},"mass_personalised":{"v":0.6309766174317888,"s":"results/05_link_analysis.json → topic_sensitive.mass_personalised"},"mass_global":{"v":0.08299052931859784,"s":"results/05_link_analysis.json → topic_sensitive.mass_global"}},"rec_dec":{"history_als":{"v":0.1262684635461634,"s":"results/16_dec_test.json → test_summary.history_als.ndcg@10_mean"},"history_als_cmp":{"v":0.1258550385055074,"s":"results/16_dec_test.json → test_summary.history_als_cmp.ndcg@10_mean"},"history_als_cmp2":{"v":0.12501317000194415,"s":"results/16_dec_test.json → test_summary.history_als_cmp2.ndcg@10_mean"},"history":{"v":0.11631963097537756,"s":"results/16_dec_test.json → test_summary.history.ndcg@10_mean"},"als":{"v":0.08546109956611474,"s":"results/16_dec_test.json → test_summary.als.ndcg@10_mean"},"popularity":{"v":0.0684576373520008,"s":"results/16_dec_test.json → test_summary.popularity.ndcg@10_mean"}},"rec_dec_users":{"v":119393,"s":"results/16_dec_test.json → n_common_users"},"rec_dec_sig":{"rows":[{"a":"history_als","b":"history","seed":42,"diff":0.010056052797411305,"ci95":[0.009549827997782949,0.010538394618667497],"verdict":"better"},{"a":"history_als","b":"history","seed":7,"diff":0.009841262779967996,"ci95":[0.009379235337833412,0.010339995805738508],"verdict":"better"},{"a":"history_als","b":"history","seed":2024,"diff":0.009949182134978122,"ci95":[0.009438359262264252,0.010426135832432676],"verdict":"better"},{"a":"history_als","b":"als","seed":42,"diff":0.040317771957652064,"ci95":[0.03794011025705676,0.04258309534930308],"verdict":"better"},{"a":"history_als","b":"als","seed":7,"diff":0.04147894987646627,"ci95":[0.03916368289439103,0.04382406024163383],"verdict":"better"},{"a":"history_als","b":"als","seed":2024,"diff":0.040625370106027625,"ci95":[0.038273628766442955,0.043140006652354485],"verdict":"better"},{"a":"history_als","b":"popularity","seed":42,"diff":0.05791804642078807,"ci95":[0.055150268966815116,0.06075870869145208],"verdict":"better"},{"a":"history_als","b":"popularity","seed":7,"diff":0.05770325640334477,"ci95":[0.055024212688426784,0.06029068329268728],"verdict":"better"},{"a":"history_als","b":"popularity","seed":2024,"diff":0.05781117575835489,"ci95":[0.05512972878275256,0.060513318746221914],"verdict":"better"},{"a":"history","b":"als","seed":42,"diff":0.030261719160240758,"ci95":[0.027755837954791678,0.03269088434989288],"verdict":"better"},{"a":"history","b":"als","seed":7,"diff":0.03163768709649827,"ci95":[0.029230594373601093,0.03403922836141582],"verdict":"better"},{"a":"history","b":"als","seed":2024,"diff":0.0306761879710495,"ci95":[0.02822722750237607,0.03327635160923429],"verdict":"better"},{"a":"history_als","b":"history_als_cmp","seed":42,"diff":0.0006089976381877455,"ci95":[0.00032159456400982666,0.0009197005816785877],"verdict":"better"},{"a":"history_als","b":"history_als_cmp","seed":7,"diff":0.0003588043403826979,"ci95":[9.109035968353449e-05,0.0006305399596390086],"verdict":"better"},{"a":"history_als","b":"history_als_cmp","seed":2024,"diff":0.00027247314339759704,"ci95":[1.1135739088387359e-06,0.0005550325679486991],"verdict":"better"},{"a":"history_als","b":"history_als_cmp2","seed":42,"diff":0.0012588302982468886,"ci95":[0.000851975983030681,0.0016609248396103104],"verdict":"better"},{"a":"history_als","b":"history_als_cmp2","seed":7,"diff":0.0011206914515732276,"ci95":[0.0007550709559146559,0.0015080933543642704],"verdict":"better"},{"a":"history_als","b":"history_als_cmp2","seed":2024,"diff":0.0013863588828376117,"ci95":[0.0009739797858928365,0.0017788600075582925],"verdict":"better"}],"s":"results/16_dec_test.json → significance"},"rec_history":[{"m":"M7 (v1.0.0)","what":"history + ALS 64/10, chọn theo ADR-0002","window":"15–30/11","ndcg":{"v":0.11217364157618037,"s":"results/06_recommender.json → test_summary.history_als.ndcg@10_mean"}},{"m":"M11 (v1.1.0)","what":"history + ALS 128/10 (lưới mở rộng)","window":"15–30/11","ndcg":{"v":0.11049113788216734,"s":"results/11_recsys_test.json → test_summary.history_als.ndcg@10_mean"}},{"m":"M12 (v1.2.0)","what":"history + ALS 32/40 (chọn theo validation của bản trộn)","window":"15–30/11","ndcg":{"v":0.11285608313379779,"s":"results/13_blend_test.json → test_summary.history_als.ndcg@10_mean"}},{"m":"M13 (v1.2.1)","what":"history + ALS 16/10 (ứng viên hòa trên validation)","window":"15–30/11","ndcg":{"v":0.1132566705931664,"s":"results/14_blend16_test.json → test_summary.history_als_cmp.ndcg@10_mean"}},{"m":"M15 (v1.3.0)","what":"R1 chọn 16/10 trên cửa sổ kiểm lùi 2","window":"01–07/11","ndcg":{"v":0.14591476935817563,"s":"results/15_backtest_test.json → test_summary.history_als.ndcg@10_mean"}},{"m":"M16 (v1.3.1)","what":"mô hình chính 16/10, tháng chưa từng nhìn","window":"01–14/12","ndcg":{"v":0.1262684635461634,"s":"results/16_dec_test.json → test_summary.history_als.ndcg@10_mean"}}],"rfm":{"rows":[{"segment":0,"users":272839,"avg_recency":28.28107052144305,"avg_frequency":1.6003907066071932,"avg_monetary":688.7752574961783},{"segment":1,"users":75093,"avg_recency":14.059592771629845,"avg_frequency":7.199246267961062,"avg_monetary":3414.5285403433068},{"segment":2,"users":88004,"avg_recency":3.0818712785782463,"avg_frequency":1.5678264624335259,"avg_monetary":384.79054077087386},{"segment":3,"users":261534,"avg_recency":30.895550865279468,"avg_frequency":1.0993637538522716,"avg_monetary":103.07394778499162}],"s":"results/07_segmentation_funnel.json → rfm.profile"},"rfm_buyers":{"v":697470,"s":"results/07_segmentation_funnel.json → rfm.n_buyers"},"rfm_sil":{"v":{"3":0.4547537837750411,"4":0.45721985168576823,"5":0.4251781814916428,"6":0.41979607633194654},"s":"results/07_segmentation_funnel.json → rfm.silhouette"},"funnel":{"rows":[{"category":"electronics","view":3107670,"cart":640941,"purchase":404255,"view_to_cart":0.2062448715597216,"cart_to_purchase":0.6307210804114576},{"category":"unknown","view":2868261,"cart":333374,"purchase":231804,"view_to_cart":0.1162286137837526,"cart_to_purchase":0.6953271700852496},{"category":"appliances","view":1087757,"cart":168509,"purchase":111151,"view_to_cart":0.1549141949902414,"cart_to_purchase":0.6596146199906237},{"category":"apparel","view":625281,"cart":23279,"purchase":13974,"view_to_cart":0.03722966154416974,"cart_to_purchase":0.6002835173332188},{"category":"computers","view":547334,"cart":56799,"purchase":35784,"view_to_cart":0.10377392962980557,"cart_to_purchase":0.6300110917445729},{"category":"furniture","view":432393,"cart":20106,"purchase":13293,"view_to_cart":0.0464993651608606,"cart_to_purchase":0.6611459265890779},{"category":"auto","view":287456,"cart":20956,"purchase":14835,"view_to_cart":0.07290159189580318,"cart_to_purchase":0.7079118152319145},{"category":"kids","view":226188,"cart":10800,"purchase":7710,"view_to_cart":0.047747891134808214,"cart_to_purchase":0.7138888888888889},{"category":"construction","view":219134,"cart":18893,"purchase":11354,"view_to_cart":0.08621665282429929,"cart_to_purchase":0.6009633197480548},{"category":"accessories","view":115556,"cart":4063,"purchase":2716,"view_to_cart":0.03516044169060888,"cart_to_purchase":0.6684715727295102},{"category":"sport","view":82276,"cart":3186,"purchase":1881,"view_to_cart":0.03872332150323302,"cart_to_purchase":0.5903954802259888},{"category":"country_yard","view":8220,"cart":213,"purchase":113,"view_to_cart":0.025912408759124088,"cart_to_purchase":0.5305164319248826},{"category":"medicine","view":7564,"cart":862,"purchase":552,"view_to_cart":0.11396086726599683,"cart_to_purchase":0.6403712296983759},{"category":"stationery","view":5690,"cart":380,"purchase":219,"view_to_cart":0.06678383128295255,"cart_to_purchase":0.5763157894736842}],"s":"results/07_segmentation_funnel.json → funnel_top"},"hadoop":{"counts_s":{"v":327.1,"s":"results/09_hadoop_real.json → jobs.counts.seconds"},"pairs_s":{"v":95.2,"s":"results/09_hadoop_real.json → jobs.baskets_to_pairs.seconds"},"pair_counts_s":{"v":7.1,"s":"results/09_hadoop_real.json → jobs.pair_counts.seconds"},"spark_counts_s":{"v":100.7,"s":"results/09_hadoop_real.json → spark.counts_seconds"},"spark_pairs_s":{"v":168.6,"s":"results/09_hadoop_real.json → spark.pairs_seconds"},"map_input":{"v":109950745,"s":"results/09_hadoop_real.json → jobs.counts.counters.Map input records"},"event_keys":{"v":356254,"s":"results/09_hadoop_real.json → compare_event_counts.keys_hadoop"},"event_mismatch":{"v":0,"s":"results/09_hadoop_real.json → compare_event_counts.mismatched_keys"},"pair_keys":{"v":355861,"s":"results/09_hadoop_real.json → compare_pair_counts.keys_hadoop"},"pair_mismatch":{"v":0,"s":"results/09_hadoop_real.json → compare_pair_counts.mismatched_keys"}},"scaling":{"rows":[{"fraction":0.01,"n_events":1082304,"t_aggregate":2.49,"t_fpgrowth":8.9,"t_pagerank5":72.3,"t_als3":20.64},{"fraction":0.05,"n_events":5462959,"t_aggregate":1.78,"t_fpgrowth":6.84,"t_pagerank5":78.56,"t_als3":39.56},{"fraction":0.1,"n_events":10984839,"t_aggregate":2.23,"t_fpgrowth":9.8,"t_pagerank5":90.49,"t_als3":63.8},{"fraction":0.25,"n_events":27467474,"t_aggregate":4.18,"t_fpgrowth":15.56,"t_pagerank5":129.08,"t_als3":137.84},{"fraction":0.5,"n_events":54977424,"t_aggregate":7.55,"t_fpgrowth":26.01,"t_pagerank5":156.03,"t_als3":273.23},{"fraction":1.0,"n_events":109950743,"t_aggregate":15.91,"t_fpgrowth":51.09,"t_pagerank5":239.98,"t_als3":542.94}],"s":"results/08_scalability_benchmark.json → size_scaling"},"speedup":{"rows":[{"cores":1,"speedup_aggregate":1.0,"speedup_fpgrowth":1.0,"speedup_pagerank5":1.0,"speedup_als3":1.0},{"cores":2,"speedup_aggregate":1.45,"speedup_fpgrowth":1.65,"speedup_pagerank5":1.66,"speedup_als3":1.83},{"cores":4,"speedup_aggregate":1.79,"speedup_fpgrowth":1.85,"speedup_pagerank5":2.12,"speedup_als3":1.97}],"s":"results/08_scalability_benchmark.json → speedup"},"plan":[{"m":"M1","title":"Repo, đặc tả, CI, skill","status":"xong"},{"m":"M2","title":"CSV→Parquet, EDA (01)","status":"xong (109.950.743)"},{"m":"M3","title":"Sketch (02)","status":"xong (#69)"},{"m":"M4","title":"Itemsets (03)","status":"xong"},{"m":"M5","title":"LSH (04)","status":"xong (#71)"},{"m":"M6","title":"Link analysis (05)","status":"xong"},{"m":"M7","title":"Recommender (06)","status":"xong (#76; không cần ADR-0005)"},{"m":"M8","title":"Phân khúc + Hadoop (07, 09)","status":"xong (#72, #73)"},{"m":"M9","title":"Thí nghiệm + benchmark (08)","status":"xong (#22 đóng ở #76)"},{"m":"M10","title":"Báo cáo, slide, release","status":"xong (v1.0.0 tại 3b75ab3)"},{"m":"M11","title":"Mở rộng lưới gợi ý (10, ADR-0006)","status":"xong: validation (#82), test 3 seed qua notebook 11 (ADR-0007, PR kết quả 11); kết luận 06 giữ nguyên"},{"m":"M12","title":"Thành phần ALS của bản trộn (12 + test, ADR-0008)","status":"xong: validation (#89) chọn ALS 32/40; test 3 seed: bản trộn 32/40 tốt hơn 64/10 ở cả 3 seed → mô hình chính đổi; báo cáo, slide, v1.2.0 xong"},{"m":"M13","title":"Bản trộn 32/40 so với hai ứng viên rank 16 trên test (ADR-0009)","status":"xong: cổng tái tạo qua; 32/40 kém 16/10 ở cả 3 seed, hòa với 16/40 → ghi là giới hạn; mô hình chính giữ 32/40"},{"m":"M14","title":"Luật chọn R1 kiểm trên cửa sổ mới (ADR-0010)","status":"xong: cổng qua; `15b` R0 = R1 = 16/10 → bước 2: không test, giữ 32/40; R1 ghi cho lần sau"},{"m":"M15","title":"Cửa sổ kiểm lùi thứ hai cho R0/R1 (ADR-0011)","status":"xong: R0 32/10, R1 16/10; R1 tốt hơn ở cả 3 seed trên 01–07/11 → mô hình chính 16/10; báo cáo, slide, v1.3.0 xong"},{"m":"M16","title":"Test không chệch trên 01–14/12/2019 (ADR-0012)","status":"xong: cùng SHA-256 và 67.542.878 dòng ở 3 seed; 16/10 0,1263 tốt hơn 32/40 (0,1259) và 64/10 (0,1250) ở cả 3 seed → xác nhận; báo cáo, slide, v1.3.1 xong"},{"m":"M17","title":"Demo: gợi ý cho user mẫu và bộ mô phỏng (ADR-0013)","status":"đang chạy"}],"adrs":[{"n":"0001","file":"docs/decisions/ADR-0001-data-and-split.md","title":"Dữ liệu REES46 + Instacart, tách train/val/test theo ngày"},{"n":"0002","file":"docs/decisions/ADR-0002-model-selection-rules.md","title":"Luật chọn mô hình đặt trước cho 04, 06, 07"},{"n":"0003","file":"docs/decisions/ADR-0003-hadoop-local-mode.md","title":"Hadoop 3.3.6 local mode để đối chiếu độ đúng với Spark"},{"n":"0004","file":"docs/decisions/ADR-0004-kaggle-via-actions.md","title":"Chạy Kaggle qua GitHub Actions, mỗi run một nhánh results/ + PR"},{"n":"0005","file":"docs/decisions/ADR-0005-recsys-time-limit-fallback.md","title":"Phương án nếu notebook 06 vượt giới hạn 12 h của Kaggle"},{"n":"0006","file":"docs/decisions/ADR-0006-recsys-grid-extension.md","title":"Mở rộng lưới history và ALS (notebook 10), cổng tái tạo trước"},{"n":"0007","file":"docs/decisions/ADR-0007-recsys-test-per-seed.md","title":"Test của cấu hình mở rộng: 3 kernel song song, mỗi kernel một seed (notebook 11)"},{"n":"0008","file":"docs/decisions/ADR-0008-blend-als-component.md","title":"Chọn thành phần ALS của bản trộn theo validation của chính bản trộn (notebook 12 + test theo seed)"},{"n":"0009","file":"docs/decisions/ADR-0009-blend-rank16-test.md","title":"So bản trộn ALS 32/40 với hai ứng viên rank 16 trên test (kiểm độ vững, không đổi mô hình chính)"},{"n":"0010","file":"docs/decisions/ADR-0010-selection-rule-backtest.md","title":"Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ thời gian mới 25/10–07/11"},{"n":"0011","file":"docs/decisions/ADR-0011-second-backtest-window.md","title":"Cửa sổ kiểm lùi thứ hai cho R0/R1: validation 18–24/10, test 01–07/11 (chỉ tuần chưa dùng)"},{"n":"0012","file":"docs/decisions/ADR-0012-december-test.md","title":"Thêm tháng 12/2019 (data.rees46.com) để đo test không chệch 01–14/12 cho mô hình chính; mô hình không đổi theo kết quả"},{"n":"0013","file":"docs/decisions/ADR-0013-demo-recommendations.md","title":"Xuất gợi ý cho 40 user mẫu (chọn tất định) và hệ số ALS cho bộ mô phỏng trong dashboard demo; không đổi kết luận"}],"demo":null,"built_from":"results"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const NF = (v, d = 0) => v == null ? "—" : Number(v).toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const PCT = (v, d = 1) => v == null ? "—" : NF(100 * v, d) + "%";
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+    else if (v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+// a number with its source shown on hover
+const S = (f, fmt = x => NF(x)) => h("span", {"data-s": f.s}, fmt(f.v));
+const src = (...s) => h("span", {class: "src"}, "Nguồn: " + s.join("; "));
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest && e.target.closest("[data-s]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.textContent = t.getAttribute("data-s"); tip.style.display = "block";
+  const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+const card = (title, ...kids) => h("div", {class: "card"}, title ? h("h3", {}, title) : null, ...kids);
+const kpi = (f, label, fmt) => h("div", {class: "card kpi"}, h("div", {class: "n"}, S(f, fmt)), h("div", {class: "l"}, label));
+function tbl(cols, rows, source) {
+  const t = h("table", {}, h("thead", {}, h("tr", {}, cols.map(c => h("th", {class: c.r ? "r" : ""}, c.t)))),
+    h("tbody", {}, rows.map((r, i) => h("tr", {}, cols.map(c => {
+      const v = c.f ? c.f(r, i) : r[c.k];
+      const td = h("td", {class: c.r ? "r" : ""}, v);
+      if (source && c.k) td.setAttribute("data-s", `${source} → ${i}.${c.k}`);
+      return td;
+    })))));
+  return h("div", {class: "tw"}, t);
+}
+// ---------- small SVG charts (no libraries, works offline)
+const NS = "http://www.w3.org/2000/svg";
+function svg(w, hgt) { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", `0 0 ${w} ${hgt}`); s.setAttribute("width", "100%"); return s; }
+function sv(tag, a, txt) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
+function hbars(items, {fmt = x => NF(x, 3), color = "var(--acc)", max} = {}) {
+  const W = 560, row = 26, lab = 190, H = items.length * row + 6, m = max || Math.max(...items.map(i => i.v));
+  const s = svg(W, H);
+  items.forEach((it, i) => {
+    const y = i * row + 4, w = Math.max(1, (W - lab - 95) * it.v / m);
+    s.append(sv("text", {x: 0, y: y + 15, style: "fill:var(--ink);font-size:12px"}, it.l));
+    const r = sv("rect", {x: lab, y, width: w, height: row - 8, rx: 3, fill: it.c || color});
+    if (it.s) r.setAttribute("data-s", it.s);
+    s.append(r, sv("text", {x: lab + w + 6, y: y + 14, style: "fill:var(--ink);font-size:12px"}, fmt(it.v)));
+  });
+  return s;
+}
+function lineChart(series, {xl = "", yl = "", xmax, ymax, xmin = 0, ymin = 0, logx = false, marks = []} = {}) {
+  const W = 560, H = 270, L = 48, B = 34, T = 24, R = 28;
+  const tx = v => logx ? Math.log10(v) : v;
+  const X0 = tx(xmin || (logx ? 1 : 0)), X1 = tx(xmax), sx = v => L + (W - L - R) * (tx(v) - X0) / (X1 - X0);
+  const sy = v => H - B - (H - B - T) * (v - ymin) / (ymax - ymin);
+  const s = svg(W, H);
+  for (let k = 0; k <= 4; k++) { const v = ymin + (ymax - ymin) * k / 4; s.append(sv("line", {x1: L, x2: W - R, y1: sy(v), y2: sy(v), stroke: "var(--line)"}), sv("text", {x: L - 6, y: sy(v) + 4, "text-anchor": "end"}, NF(v, ymax <= 1 ? 2 : 0))); }
+  const ticks = logx ? [1, 10, 100, 1000, 10000].filter(v => v >= (xmin || 1) && v <= xmax) : [0, .25, .5, .75, 1].map(f => xmin + (xmax - xmin) * f);
+  ticks.forEach(v => s.append(sv("text", {x: sx(v), y: H - B + 16, "text-anchor": "middle"}, NF(v, xmax <= 1 ? 2 : 0))));
+  s.append(sv("text", {x: (W + L) / 2, y: H - 4, "text-anchor": "middle"}, xl), sv("text", {x: 4, y: 11, "text-anchor": "start"}, yl));
+  series.forEach(se => {
+    const d = se.pts.map((p, i) => (i ? "L" : "M") + sx(p[0]).toFixed(1) + " " + sy(p[1]).toFixed(1)).join(" ");
+    s.append(sv("path", {d, fill: "none", stroke: se.c, "stroke-width": 2.2, "stroke-dasharray": se.dash || ""}));
+    if (se.dots) se.pts.forEach(p => s.append(sv("circle", {cx: sx(p[0]), cy: sy(p[1]), r: 3.5, fill: se.c})));
+  });
+  marks.forEach(m => { const c = sv("circle", {cx: sx(m.x), cy: sy(m.y), r: 5.5, fill: "var(--card)", stroke: m.c, "stroke-width": 2.5}); if (m.s) c.setAttribute("data-s", m.s); s.append(c); });
+  return s;
+}
+const legend = items => h("div", {class: "flow small"}, items.map(([c, t]) => h("span", {style: `background:none;padding:0`}, h("b", {style: `color:${c}`}, "■ "), t)));
+
+// ---------- tabs
+const TABS = [];
+function tab(id, title, build) { TABS.push({id, title, build}); }
+const MODEL = {history_als: "Bản trộn history + ALS 16/10 (mô hình chính)", history_als_cmp: "Bản trộn + ALS 32/40", history_als_cmp2: "Bản trộn + ALS 64/10", history: "History (lịch sử gần đây)", als: "ALS 16/10 đứng riêng", popularity: "Phổ biến (baseline)"};
+
+tab("overview", "Tổng quan", () => {
+  const o = D.overview, ev = o.event_types.v;
+  return [
+    h("p", {class: "lead"}, "Câu hỏi: từ " + NF(o.n_events.v / 1e6, 0) + " triệu lượt xem, thêm giỏ và mua, ta rút được gì về sản phẩm, khách hàng và gợi ý — với thuật toán của CS246 chạy được trên một máy Kaggle? Mỗi kết luận đi kèm baseline, nhiều seed và luật chọn viết trước khi chạy (ADR)."),
+    h("div", {class: "grid"},
+      kpi(o.n_events, "sự kiện (10–11/2019)"), kpi(o.n_users, "người dùng"), kpi(o.n_products, "sản phẩm"), kpi(o.n_sessions, "phiên"),
+      kpi(D.csv_bytes, "GB CSV đầu vào", v => NF(v / 1e9, 1)), kpi(D.baskets, "giỏ hàng Instacart"),
+      kpi(D.dec.rows, "sự kiện tháng 12 (chỉ để kiểm tra)"), kpi(D.session_conversion, "phiên có mua", v => PCT(v))),
+    h("div", {class: "grid", style: "margin-top:14px"},
+      card("Loại sự kiện", hbars([["view", "Xem"], ["cart", "Thêm giỏ"], ["purchase", "Mua"]].map(([k, l]) => ({l, v: ev[k], s: o.event_types.s + "." + k})), {fmt: v => NF(v)}),
+        src(o.event_types.s)),
+      card("Luồng xử lý",
+        h("div", {class: "flow"}, h("span", {}, "CSV " + NF(D.csv_bytes.v / 1e9, 1) + " GB"), h("b", {}, "→"), h("span", {}, "Parquet theo ngày"), h("b", {}, "→"), h("span", {}, "notebook 01–17 (PySpark, Kaggle)"), h("b", {}, "→"), h("span", {}, "results/*.json"), h("b", {}, "→"), h("span", {}, "PR + review + CI"), h("b", {}, "→"), h("span", {}, "release + MANIFEST SHA-256")),
+        h("p", {class: "small muted"}, "GitHub Actions đẩy notebook lên Kaggle, chờ, tải kết quả về một nhánh results/…; Hadoop Streaming chạy lại hai job đếm để đối chiếu với Spark."),
+        h("p", {class: "small"}, "Thời gian: ", S(o.t_min, x => x), " → ", S(o.t_max, x => x)))),
+  ];
+});
+
+tab("sketch", "Luồng (sketch)", () => {
+  const c = D.cms, b = D.bloom, g = D.dgim;
+  const calc = h("div", {});
+  const eps = h("input", {type: "number", value: c.eps.v, step: "0.00001", min: "0.000001", style: "width:110px"});
+  const del = h("input", {type: "number", value: c.delta.v, step: "0.001", min: "0.0001", max: "0.5", style: "width:90px"});
+  function upd() {
+    const e = +eps.value, d = +del.value, w = Math.ceil(Math.E / e), dd = Math.ceil(Math.log(1 / d));
+    calc.replaceChildren(h("p", {}, `Độ rộng w = ⌈e/ε⌉ = ${NF(w)}, số hàng d = ⌈ln(1/δ)⌉ = ${dd} → ${NF(w * dd)} ô × 8 byte = `, h("b", {}, NF(w * dd * 8 / 1e6, 2) + " MB"), `. Sai số ≤ ε·N = ${NF(e * c.n_stream.v)} lượt với xác suất ≥ ${PCT(1 - d, 1)} (N = số lượt xem).`));
+  }
+  eps.oninput = del.oninput = upd; upd();
+  return [h("div", {class: "grid"},
+    kpi(c.memory_mb, "MB cho Count-Min, thay bảng đếm đầy đủ", v => NF(v, 2)),
+    kpi(c.top_k_overlap, "trùng top sản phẩm với đếm chính xác", v => PCT(v, 0)),
+    kpi(c.within_bound_fraction, "ước lượng nằm trong cận lý thuyết", v => PCT(v, 0)),
+    kpi(b.empirical_fpr, "tỉ lệ dương tính giả Bloom (mục tiêu 1%)", v => PCT(v, 3)),
+    ), h("div", {class: "grid g2", style: "margin-top:14px"},
+    card("Count-Min ở 3 seed: không bao giờ đếm thiếu", tbl([
+      {t: "Seed", k: "seed"}, {t: "Không đếm thiếu", k: "never_under", f: r => r.never_under ? "✓" : "✗"},
+      {t: "Sai số TB", k: "mean_abs_err", r: 1, f: r => NF(r.mean_abs_err, 1)}, {t: "Sai số lớn nhất", k: "max_abs_err", r: 1, f: r => NF(r.max_abs_err)},
+      {t: "Cận εN", k: "bound", r: 1, f: r => NF(r.bound)}], D.cms_seeds.rows, D.cms_seeds.s), src(D.cms_seeds.s)),
+    card("Thử: chọn ε, δ để ra kích thước Count-Min", h("div", {class: "ctl"}, h("label", {}, "ε", eps), h("label", {}, "δ", del)), calc,
+      h("p", {class: "small muted"}, "Với ε, δ của lần chạy thật, công thức cho ra đúng ", S(c.memory_mb, v => NF(v, 2) + " MB"), " đã đo.")),
+    card("HyperLogLog: sai số theo độ chính xác (10 salt)", tbl([
+      {t: "rsd danh nghĩa", k: "rsd", f: r => PCT(r.rsd, 1)}, {t: "Sai số TB", k: "mean_rel_err", r: 1, f: r => PCT(r.mean_rel_err, 2)},
+      {t: "Độ lệch chuẩn", k: "sd_rel_err", r: 1, f: r => PCT(r.sd_rel_err, 2)}, {t: "Trong ±2 rsd", k: "within_2rsd", r: 1, f: r => PCT(r.within_2rsd, 0)}],
+      D.hll.rows, D.hll.s), src(D.hll.s)),
+    card("DGIM (cửa sổ trượt)", h("p", {}, "Cửa sổ ", S(g.window), " bit, ", S(g.n_buckets), " bucket; sai số lớn nhất ", S(g.max_rel_err, v => PCT(v, 1)), " < cận 50%, trung bình ", S(g.mean_rel_err, v => PCT(v, 1)), "."), src("results/02_streaming_sketches.json → dgim")))];
+});
+
+tab("itemsets", "Tập phổ biến", () => {
+  const r = D.itemsets.rows;
+  return [h("div", {class: "grid g2"},
+    card("A-Priori, PCY, FP-Growth trên " + NF(D.baskets.v) + " giỏ Instacart", tbl([
+      {t: "Support", k: "rel_support", f: x => PCT(x.rel_support, 1)}, {t: "Cặp phổ biến", k: "frequent_pairs", r: 1, f: x => NF(x.frequent_pairs)},
+      {t: "Ứng viên A-Priori", k: "apriori_candidates", r: 1, f: x => NF(x.apriori_candidates)}, {t: "Ứng viên PCY", k: "pcy_candidates", r: 1, f: x => NF(x.pcy_candidates)},
+      {t: "Cùng kết quả", k: "same_result", f: x => x.same_result ? "✓" : "✗"},
+      {t: "A-Priori (s)", k: "t_apriori_s", r: 1, f: x => NF(x.t_apriori_s, 0)}, {t: "PCY (s)", k: "t_pcy_s", r: 1, f: x => NF(x.t_pcy_s, 0)}, {t: "FP-Growth (s)", k: "t_fpgrowth_s", r: 1, f: x => NF(x.t_fpgrowth_s, 0)}],
+      r, D.itemsets.s), src(D.itemsets.s)),
+    card("Số cặp ứng viên phải đếm ở lượt 2 (support 0,1%)", hbars([
+      {l: "A-Priori", v: r[r.length - 1].apriori_candidates, s: D.itemsets.s + ` → ${r.length - 1}.apriori_candidates`},
+      {l: "PCY", v: r[r.length - 1].pcy_candidates, c: "var(--acc2)", s: D.itemsets.s + ` → ${r.length - 1}.pcy_candidates`}], {fmt: v => NF(v)}),
+      h("p", {class: "small"}, "PCY loại hơn 99% ứng viên nhờ bảng băm cặp ở lượt 1 (bộ nhớ), nhưng trong bản RDD Python lượt 1 băm mọi cặp nên ", h("b", {}, "không nhanh hơn"), " — ba thuật toán cho cùng tập cặp ở mọi mức."), src(D.itemsets.s)))];
+});
+
+tab("lsh", "LSH", () => {
+  const a = D.lsh_all, rows = D.lsh_summary.rows;
+  const pick = (sub, t, m) => rows.findIndex(r => r.subset === sub && r.threshold === t && r.method === m);
+  const out = h("div", {}), chart = h("div", {});
+  const bR = h("input", {type: "range", min: 1, max: 64, value: 32}), rR = h("input", {type: "range", min: 1, max: 8, value: 4}), tR = h("input", {type: "range", min: 5, max: 95, value: 20});
+  const bL = h("b"), rL = h("b"), tL = h("b");
+  function upd() {
+    const b = +bR.value, r = +rR.value, t = tR.value / 100; bL.textContent = b; rL.textContent = r; tL.textContent = NF(t, 2);
+    const P = s => 1 - Math.pow(1 - Math.pow(s, r), b), M = s => 1 - Math.pow(1 - s, 10);
+    const pts = f => Array.from({length: 101}, (_, i) => [i / 100, f(i / 100)]);
+    const ml = [0.2, 0.3].map(th => pick("multi-category", th, "MLlib 10 tables")).filter(i => i >= 0)
+      .map(i => ({x: rows[i].threshold, y: rows[i].recall_mean, c: "var(--acc2)", s: `${D.lsh_summary.s} → ${i}.recall_mean`}));
+    chart.replaceChildren(lineChart([{pts: pts(P), c: "var(--acc)"}, {pts: pts(M), c: "var(--acc2)", dash: "5 4"}],
+      {xl: "Độ tương đồng Jaccard s", yl: "P(thành ứng viên)", xmax: 1, ymax: 1, marks: ml}),
+      legend([["var(--acc)", `${b} band × ${r} hàng (${b * r} hàm băm)`], ["var(--acc2)", "MLlib: 10 bảng, chỉ OR = 1 − (1 − s)¹⁰"], ["var(--acc2)", "○ recall MLlib đo được"]]));
+    out.replaceChildren(h("p", {}, `Ở ngưỡng t = ${NF(t, 2)}: cấu hình của bạn bắt ${PCT(P(t), 1)} cặp, MLlib 10 bảng bắt ${PCT(M(t), 1)}. Ngưỡng nghiêng của đường S ≈ (1/b)^(1/r) = ${NF(Math.pow(1 / b, 1 / r), 2)}.`));
+  }
+  [bR, rR, tR].forEach(x => x.oninput = upd); upd();
+  const sc = D.lsh_scaling.rows;
+  return [h("div", {class: "grid"},
+    kpi(a.pairs, "cặp sản phẩm tương tự (Jaccard ≥ 0,3) trên toàn bộ dữ liệu"),
+    kpi(a.seconds, "giây với LSH", v => NF(v, 0)),
+    kpi(a.naive_extrapolated_hours, "giờ nếu so mọi cặp (ngoại suy, không chạy)", v => "≈ " + NF(v, 0)),
+    kpi(D.lsh_sets, "tập sản phẩm (người xem mỗi sản phẩm)"),
+    ), h("div", {class: "grid g2", style: "margin-top:14px"},
+    card("Thử: đường cong S của banding", h("div", {class: "ctl"}, h("label", {}, "b (band) ", bR, bL), h("label", {}, "r (hàng/band) ", rR, rL), h("label", {}, "ngưỡng t ", tR, tL)), chart, out,
+      h("p", {class: "small muted"}, "Điểm tròn là recall đo được của MLlib (tập nhiều ngành, trung bình 3 seed); chúng nằm sát đường lý thuyết của 10 bảng chỉ OR — MLlib không \"sai\", chỉ thiếu bảng.")),
+    card("Recall đo được (3 seed, mọi ứng viên được kiểm Jaccard chính xác nên precision = 1)", tbl([
+      {t: "Tập", k: "subset", f: r => r.subset === "random" ? "ngẫu nhiên" : "nhiều ngành"}, {t: "Ngưỡng", k: "threshold", f: r => NF(r.threshold, 1)},
+      {t: "Cách", k: "method"}, {t: "Cặp thật", k: "n_true", r: 1}, {t: "Recall TB", k: "recall_mean", r: 1, f: r => NF(r.recall_mean, 3)},
+      {t: "Recall min", k: "recall_min", r: 1, f: r => NF(r.recall_min, 3)}, {t: "Giây", k: "seconds", r: 1, f: r => NF(r.seconds, 0)}], rows, D.lsh_summary.s),
+      h("p", {class: "small muted"}, "Hàng có ít cặp thật (ví dụ 3 cặp) có khoảng tin cậy Wilson rất rộng: không kết luận từ chúng."), src(D.lsh_summary.s)),
+    card("Thời gian theo số tập: so mọi cặp tăng bậc hai, LSH gần phẳng", lineChart([
+      {pts: sc.map(r => [r.n_sets, r.naive_s]), c: "var(--bad)", dots: 1}, {pts: sc.map(r => [r.n_sets, r.lsh_s]), c: "var(--good)", dots: 1}],
+      {xl: "Số tập", yl: "giây", xmax: Math.max(...sc.map(r => r.n_sets)), ymax: Math.ceil(Math.max(...sc.map(r => r.naive_s)) / 10) * 10}),
+      legend([["var(--bad)", "So mọi cặp"], ["var(--good)", "LSH"]]), src(D.lsh_scaling.s)))];
+});
+
+tab("pagerank", "PageRank", () => {
+  const g = D.graph, p = D.pagerank, d = D.damping.rows;
+  return [h("div", {class: "grid"},
+    kpi(g.nodes, "sản phẩm (nút)"), kpi(g.edges, "cạnh \"xem A rồi xem B\" trong phiên (trọng số ≥ 2)"),
+    kpi(p.iterations, "vòng lặp (β = 0,85)"), kpi(D.spearman.views, "tương quan Spearman với số lượt xem", v => NF(v, 2)),
+    ), h("div", {class: "grid g2", style: "margin-top:14px"},
+    card("PageRank gần độ phổ biến nhưng không trùng", h("p", {}, "Top 1000 theo PageRank trùng ", S(p.top1000_overlap_with_views, v => PCT(v, 1)), " với top 1000 theo lượt xem; tương quan với lượt mua chỉ ", S(D.spearman.purchases, v => NF(v, 2)), ". PageRank đo vị trí trong luồng duyệt, không đo doanh số."),
+      h("p", {}, "PageRank theo chủ đề (", S(D.topic.topic, x => x), "): khối lượng trên ngành đó tăng từ ", S(D.topic.mass_global, v => PCT(v, 1)), " lên ", S(D.topic.mass_personalised, v => PCT(v, 1)), "."), src("results/05_link_analysis.json → pagerank, topic_sensitive")),
+    card("Đổi hệ số β: top 1000 trùng bao nhiêu với β = 0,85", hbars(d.map((r, i) => ({l: "β = " + NF(r.beta, 2), v: r["top1000_overlap_with_0.85"], s: `${D.damping.s} → ${i}.top1000_overlap_with_0.85`})), {fmt: v => PCT(v, 1), max: 1}), src(D.damping.s)))];
+});
+
+tab("recsys", "Gợi ý", () => {
+  const r = D.rec_dec, order = ["history_als", "history_als_cmp", "history_als_cmp2", "history", "als", "popularity"];
+  const sig = D.rec_dec_sig.rows;
+  const pairs = [...new Set(sig.filter(x => x.a === "history_als").map(x => x.b))];
+  return [h("p", {class: "lead"}, "Mô hình chính: đặt các sản phẩm người dùng vừa xem/thêm giỏ (điểm giảm một nửa sau 7 ngày) lên đầu, sau đó là gợi ý của ALS (rank 16, α 10). Đo trên tháng 12/2019 — dữ liệu chưa từng dùng khi chọn mô hình."),
+    h("div", {class: "grid g2"},
+      card(["NDCG@10 trên 01–14/12/2019 (", S(D.rec_dec_users), " user, trung bình 3 seed)"], hbars(order.map(m => ({l: MODEL[m].replace(" (mô hình chính)", " ★"), v: r[m].v, s: r[m].s, c: m === "history_als" ? "var(--acc)" : "var(--acc2)"})), {fmt: v => NF(v, 4)}), src("results/16_dec_test.json → test_summary")),
+      card("Bootstrap ghép cặp: mô hình chính so với từng mô hình", h("div", {class: "tw"}, h("table", {},
+        h("thead", {}, h("tr", {}, h("th", {}, "So với"), [42, 7, 2024].map(sd => h("th", {class: "r"}, "Seed " + sd + ": chênh [CI 95%]")), h("th", {}, "Kết luận"))),
+        h("tbody", {}, pairs.map(b => { const rs = sig.map((x, i) => [x, i]).filter(([x]) => x.a === "history_als" && x.b === b);
+          const all = rs.every(([x]) => x.verdict === "better") ? "better" : rs.some(([x]) => x.verdict === "worse") ? "worse" : "tie";
+          return h("tr", {}, h("td", {}, MODEL[b]), [42, 7, 2024].map(sd => { const p = rs.find(([x]) => x.seed === sd); if (!p) return h("td", {}, "—"); const [x, i] = p;
+            return h("td", {class: "r", "data-s": `${D.rec_dec_sig.s} → ${i}`}, `${NF(x.diff, 4)} [${NF(x.ci95[0], 4)}; ${NF(x.ci95[1], 4)}]`); }),
+            h("td", {}, h("span", {class: all}, {better: "tốt hơn ở cả 3 seed", worse: "kém hơn", tie: "hòa"}[all]))); })))),
+        h("p", {class: "small muted"}, "\"Tốt hơn\" chỉ khi CI 95% không chứa 0 ở cả 3 seed (CLAUDE.md, bất biến 8). Cặp với bản trộn 32/40 sát ngưỡng: cận dưới seed 2024 rất gần 0."), src(D.rec_dec_sig.s)),
+      card("Mô hình chính qua các mốc (mỗi mốc có ADR viết trước khi chạy)", tbl([
+        {t: "Mốc", k: "m"}, {t: "Cấu hình", k: "what"}, {t: "Tuần test", k: "window"}, {t: "NDCG@10", r: 1, f: x => S(x.ndcg, v => NF(v, 4))}], D.rec_history),
+        h("p", {class: "small muted"}, "Không so trực tiếp các cửa sổ khác nhau. Tuần 15–30/11 đã dùng nhiều lần nên số của nó lạc quan; con số không chệch là tháng 12."))),
+  ];
+});
+
+tab("users", "Gợi ý theo user", () => {
+  const M = D.demo;
+  if (!M) return [card("Đang chạy", h("p", {}, "Notebook 17 (ADR-0013) đang chạy trên Kaggle để lấy gợi ý thật cho 40 user mẫu. Tab này tự có dữ liệu khi trang được dựng lại từ results/17_demo_recommendations.json."))];
+  if (!M.gate.passed && M.gate.checked) return [card("Cổng tái tạo không qua", h("p", {}, "Lần chạy demo không tái tạo đúng kết quả seed 42 nên không hiển thị gợi ý."))];
+  const P = id => M.products[String(id)] || {};
+  const name = id => { const p = P(id); return `${p.category || "(không rõ ngành)"} · ${p.brand || "—"} · ${p.price != null ? NF(p.price, 2) + " $" : ""}`; };
+  const sel = h("select", {}, M.users.map((u, i) => h("option", {value: i}, `User ${u.user_id} · NDCG@10 mô hình chính ${NF(u["ndcg@10"].history_als, 3)}`)));
+  const body = h("div", {});
+  function show() {
+    const u = M.users[+sel.value], truth = new Set(u.test_purchases);
+    const evc = u.event_counts;
+    body.replaceChildren(
+      h("div", {class: "grid"},
+        card("Lịch sử trong train (trước " + M.cutoff + ")", h("p", {class: "small"}, `Xem ${NF(evc.view || 0)} · thêm giỏ ${NF(evc.cart || 0)} · mua ${NF(evc.purchase || 0)} lần.`),
+          h("div", {class: "list"}, u.recent_events.map(e => h("div", {}, h("span", {}, h("span", {class: "tag"}, {view: "xem", cart: "giỏ", purchase: "mua"}[e.type]), " ", `#${e.product_id} `, h("span", {class: "muted"}, name(e.product_id))), h("span", {class: "muted"}, e.time.slice(5, 16)))))),
+        card("Thực tế đã mua trong test (" + M.cutoff + " → trước " + M.data_end + ")", h("div", {class: "list"}, u.test_purchases.map(id => h("div", {}, h("span", {}, `#${id} `, h("span", {class: "muted"}, name(id))))))),
+      ),
+      card("Top-10 của từng mô hình (ô xanh = user đã mua thật trong tuần test)", h("div", {class: "recs"},
+        ["history_als", "history", "als", "popularity"].map(m => h("div", {}, h("b", {}, MODEL[m]), h("div", {class: "small muted"}, "NDCG@10 = " + NF(u["ndcg@10"][m], 3)),
+          h("ol", {}, u.top10[m].map(id => h("li", {}, h("span", {class: truth.has(id) ? "hit" : ""}, `#${id}`), " ", h("span", {class: "muted"}, name(id)))))))),
+        h("p", {class: "small muted"}, "Đã bỏ sản phẩm user đã mua trong train, đúng như khi chấm điểm.")));
+  }
+  sel.onchange = show;
+  const rnd = h("button", {class: "b", on: {click: () => { sel.value = Math.floor(Math.random() * M.users.length); show(); }}}, "User ngẫu nhiên");
+  show();
+  const f = M.ndcg10_full, s = M.ndcg10_sample_mean;
+  return [h("p", {class: "lead"}, "Gợi ý thật của mô hình chính (Spark, seed 42) cho " + M.users.length + " user, chọn tự động: các user đầu tiên khi sắp theo giá trị băm của user_id (cùng cách chọn tập chấm điểm) — không chọn tay, có cả user trúng và trượt."),
+    h("div", {class: "note"}, "NDCG@10 trung bình của 40 user này: mô hình chính ", h("b", {"data-s": M.s + " → ndcg10_sample_mean.history_als"}, NF(s.history_als, 3)), ", trên toàn bộ ", NF(M.n_common_users), " user: ", h("b", {"data-s": M.s + " → ndcg10_full.history_als"}, NF(f.history_als, 4)), ". 40 user chỉ để minh họa, không dùng cho kết luận."),
+    h("div", {class: "ctl"}, sel, rnd), body, src(M.s)];
+});
+
+tab("simulate", "Mô phỏng user mới", () => {
+  const M = D.demo;
+  if (!M) return [card("Đang chạy", h("p", {}, "Cần hệ số ALS từ notebook 17 (đang chạy trên Kaggle)."))];
+  const sim = M.simulator, als = M.config.als, W = M.config.event_weights, k = als.rank;
+  const items = sim.catalog, idx = new Map(items.map((it, i) => [it.product_id, i]));
+  const P = id => M.products[String(id)] || {};
+  const label = id => { const p = P(id); return `${p.category || "(không rõ ngành)"} · ${p.brand || "—"} · ${p.price != null ? NF(p.price, 2) + " $" : ""}`; };
+  const picked = new Map();   // product_id -> {view, cart, purchase}
+  function solve(A, b) {   // Gaussian elimination with partial pivoting
+    const n = b.length, a = A.map((r, i) => [...r, b[i]]);
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(a[r][c]) > Math.abs(a[p][c])) p = r;
+      [a[c], a[p]] = [a[p], a[c]];
+      for (let r = c + 1; r < n; r++) { const f = a[r][c] / a[c][c]; for (let j = c; j <= n; j++) a[r][j] -= f * a[c][j]; }
+    }
+    const x = Array(n).fill(0);
+    for (let r = n - 1; r >= 0; r--) { let s = a[r][n]; for (let j = r + 1; j < n; j++) s -= a[r][j] * x[j]; x[r] = s / a[r][r]; }
+    return x;
+  }
+  function recommend() {
+    const w = [...picked].map(([id, c]) => [id, c.view * W.view + c.cart * W.cart + c.purchase * W.purchase]).filter(([, v]) => v > 0);
+    const bought = new Set([...picked].filter(([, c]) => c.purchase > 0).map(([id]) => id));
+    const hist = w.slice().sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([id]) => id).filter(id => !bought.has(id));
+    let alsTop = [];
+    const pos = w.filter(([id]) => idx.has(id));
+    if (pos.length) {
+      const A = sim.gram.map(r => r.slice()), b = Array(k).fill(0);
+      for (const [id, wt] of pos) {
+        const y = items[idx.get(id)].factor, r = Math.log1p(wt);
+        for (let i = 0; i < k; i++) { b[i] += (1 + als.alpha * r) * y[i]; for (let j = 0; j < k; j++) A[i][j] += als.alpha * r * y[i] * y[j]; }
+      }
+      for (let i = 0; i < k; i++) A[i][i] += als.reg * pos.length;
+      const x = solve(A, b);
+      alsTop = items.map(it => [it.product_id, it.factor.reduce((s, v, i) => s + v * x[i], 0)])
+        .filter(([id]) => !bought.has(id)).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id]) => id);
+    }
+    const blend = [...new Set([...hist, ...alsTop])].slice(0, 10);
+    return {hist: hist.slice(0, 10), alsTop, blend};
+  }
+  const q = h("input", {type: "search", placeholder: "Lọc theo ngành hoặc thương hiệu, ví dụ smartphone, samsung", style: "width:100%"});
+  const list = h("div", {class: "list"}), basket = h("div", {}), out = h("div", {});
+  function act(id, t) { const c = picked.get(id) || {view: 0, cart: 0, purchase: 0}; c[t]++; picked.set(id, c); redraw(); }
+  function drawList() {
+    const s = q.value.trim().toLowerCase();
+    const rows = items.filter(it => !s || label(it.product_id).toLowerCase().includes(s)).slice(0, 60);
+    list.replaceChildren(...rows.map(it => h("div", {}, h("span", {}, `#${it.product_id} `, h("span", {class: "muted"}, label(it.product_id))),
+      h("span", {}, ["view", "cart", "purchase"].map(t => h("button", {class: "b", style: "padding:2px 8px;margin-left:4px;font-size:12px", on: {click: () => act(it.product_id, t)}}, {view: "xem", cart: "giỏ", purchase: "mua"}[t]))))));
+  }
+  function redraw() {
+    basket.replaceChildren(picked.size ? h("div", {class: "list"}, [...picked].map(([id, c]) => h("div", {}, h("span", {}, `#${id} `, h("span", {class: "muted"}, label(id))), h("span", {class: "small"}, `xem ${c.view} · giỏ ${c.cart} · mua ${c.purchase}`)))) : h("p", {class: "muted small"}, "Chưa chọn sản phẩm nào. Bấm \"xem\", \"giỏ\" hoặc \"mua\" ở danh sách bên trái."));
+    if (!picked.size) { out.replaceChildren(); return; }
+    const r = recommend();
+    const col = (t, ids, note) => h("div", {}, h("b", {}, t), h("div", {class: "small muted"}, note), h("ol", {}, ids.map(id => h("li", {}, `#${id} `, h("span", {class: "muted"}, label(id))))));
+    out.replaceChildren(h("div", {class: "recs"}, col("Mô hình chính (bản trộn)", r.blend, "history trước, ALS sau, bỏ trùng"), col("Phần history", r.hist, "xếp theo tổng trọng số xem 1 · giỏ 3 · mua 5"), col("Phần ALS (fold-in)", r.alsTop, `${NF(items.length)} sản phẩm có nhiều user nhất`)));
+  }
+  q.oninput = drawList; drawList(); redraw();
+  const fc = sim.fold_in_check;
+  return [h("p", {class: "lead"}, "Đóng vai một khách mới: chọn vài sản phẩm đã xem, thêm giỏ hoặc mua. Trang tính gợi ý ngay trong trình duyệt bằng đúng công thức của mô hình chính."),
+    h("div", {class: "note"}, "Cách tính: vector của khách = nghiệm phương trình chuẩn implicit ALS của Spark với hệ số sản phẩm cố định (fold-in, ", h("code", {}, "recsys.als_fold_in"), ", có test so với lời giải brute force). Kiểm trên 40 user mẫu: cosine với vector Spark ", h("b", {"data-s": M.s + " → simulator.fold_in_check.cosine_user_vector"}, NF(fc.cosine_user_vector, 3)), ", top-10 trùng ", h("b", {"data-s": M.s + " → simulator.fold_in_check.overlap10_all_items"}, PCT(fc.overlap10_all_items, 0)), " với Spark. Đây là mô phỏng: chỉ ", NF(items.length), "/", NF(sim.n_items_total), " sản phẩm có trong trang, và mọi sự kiện coi như xảy ra hôm nay."),
+    h("div", {class: "grid", style: "margin-top:14px"}, card("Danh mục", q, h("div", {style: "height:8px"}), list), card("Hành vi của khách", basket, h("div", {style: "margin-top:8px"}, h("button", {class: "b", on: {click: () => { picked.clear(); redraw(); }}}, "Xóa")))),
+    h("div", {class: "card", style: "margin-top:14px"}, h("h3", {}, "Gợi ý"), out), src(M.s + " → simulator, products")];
+});
+
+tab("segments", "Phân khúc", () => {
+  const rf = D.rfm.rows, fu = D.funnel.rows.slice(0, 10), tot = rf.reduce((s, r) => s + r.users * r.avg_monetary, 0);
+  return [h("div", {class: "grid"},
+    kpi(D.rfm_buyers, "người mua được phân cụm (RFM)"),
+    ), h("div", {class: "grid g2", style: "margin-top:14px"},
+    card(["K-Means k = 4 (silhouette ", S({v: D.rfm_sil.v["4"], s: D.rfm_sil.s + ".4"}, v => NF(v, 3)), ")"], tbl([
+      {t: "Cụm", k: "segment"}, {t: "Người mua", k: "users", r: 1, f: r => NF(r.users)}, {t: "Ngày từ lần mua cuối", k: "avg_recency", r: 1, f: r => NF(r.avg_recency, 1)},
+      {t: "Số lần mua TB", k: "avg_frequency", r: 1, f: r => NF(r.avg_frequency, 2)}, {t: "Chi tiêu TB ($)", k: "avg_monetary", r: 1, f: r => NF(r.avg_monetary, 0)},
+      {t: "Tỉ phần chi tiêu", r: 1, f: r => PCT(r.users * r.avg_monetary / tot, 1)}], rf, D.rfm.s),
+      h("p", {class: "small muted"}, "Tỉ phần chi tiêu = người mua × chi tiêu TB của cụm / tổng (tính trên trang từ bảng nguồn). k = 4 hòa với k = 3 theo luật chọn; k = 4 ổn định hơn giữa các seed."), src(D.rfm.s)),
+    card("Phễu theo ngành (10 ngành nhiều lượt xem nhất)", tbl([
+      {t: "Ngành", k: "category"}, {t: "Xem", k: "view", r: 1, f: r => NF(r.view)}, {t: "Giỏ", k: "cart", r: 1, f: r => NF(r.cart)}, {t: "Mua", k: "purchase", r: 1, f: r => NF(r.purchase)},
+      {t: "Xem → giỏ", k: "view_to_cart", r: 1, f: r => PCT(r.view_to_cart, 1)}, {t: "Giỏ → mua", k: "cart_to_purchase", r: 1, f: r => PCT(r.cart_to_purchase, 1)}], fu, D.funnel.s),
+      h("p", {class: "small muted"}, "Đếm số user phân biệt ở mỗi bước."), src(D.funnel.s)))];
+});
+
+tab("hadoop", "Hadoop và quy mô", () => {
+  const H = D.hadoop, sc = D.scaling.rows, sp = D.speedup.rows;
+  return [h("div", {class: "grid"},
+    kpi(H.map_input, "bản ghi Hadoop đọc (= sự kiện + 2 dòng tiêu đề)"),
+    kpi(H.event_mismatch, "khóa đếm lệch giữa Hadoop và Spark (trên " + NF(H.event_keys.v) + " khóa)"),
+    kpi(H.pair_mismatch, "cặp lệch (trên " + NF(H.pair_keys.v) + " cặp)"),
+    ), h("div", {class: "grid g2", style: "margin-top:14px"},
+    card("Thời gian một lần chạy (chỉ báo, Hadoop ở chế độ local)", hbars([
+      {l: "Đếm sự kiện · Hadoop", v: H.counts_s.v, s: H.counts_s.s}, {l: "Đếm sự kiện · Spark", v: H.spark_counts_s.v, s: H.spark_counts_s.s, c: "var(--acc2)"},
+      {l: "Cặp trong giỏ · Hadoop", v: H.pairs_s.v + H.pair_counts_s.v, s: H.pairs_s.s + " + " + H.pair_counts_s.s}, {l: "Cặp trong giỏ · Spark", v: H.spark_pairs_s.v, s: H.spark_pairs_s.s, c: "var(--acc2)"}], {fmt: v => NF(v, 0) + " s"}),
+      h("p", {class: "small muted"}, "Hadoop dùng để kiểm độ đúng; một lần đo trên một máy không đủ để so hiệu năng cụm (ADR-0003)."), src("results/09_hadoop_real.json")),
+    card("Thời gian theo kích thước dữ liệu (Spark)", lineChart([
+      {pts: sc.map(r => [r.fraction * 100, r.t_als3]), c: "var(--acc)", dots: 1}, {pts: sc.map(r => [r.fraction * 100, r.t_pagerank5]), c: "var(--acc2)", dots: 1},
+      {pts: sc.map(r => [r.fraction * 100, r.t_fpgrowth]), c: "var(--good)", dots: 1}, {pts: sc.map(r => [r.fraction * 100, r.t_aggregate]), c: "var(--mute)", dots: 1}],
+      {xl: "% dữ liệu", yl: "giây", xmax: 100, ymax: Math.ceil(Math.max(...sc.map(r => r.t_als3)) / 100) * 100}),
+      legend([["var(--acc)", "ALS 3 vòng"], ["var(--acc2)", "PageRank 5 vòng"], ["var(--good)", "FP-Growth"], ["var(--mute)", "Tổng hợp"]]), src(D.scaling.s)),
+    card("Tăng tốc theo số lõi (10% dữ liệu)", tbl([
+      {t: "Lõi", k: "cores"}, {t: "Tổng hợp", k: "speedup_aggregate", r: 1, f: r => "×" + NF(r.speedup_aggregate, 2)}, {t: "FP-Growth", k: "speedup_fpgrowth", r: 1, f: r => "×" + NF(r.speedup_fpgrowth, 2)},
+      {t: "PageRank", k: "speedup_pagerank5", r: 1, f: r => "×" + NF(r.speedup_pagerank5, 2)}, {t: "ALS", k: "speedup_als3", r: 1, f: r => "×" + NF(r.speedup_als3, 2)}], sp, D.speedup.s), src(D.speedup.s)))];
+});
+
+tab("progress", "Quá trình", () => [h("div", {class: "grid g2"},
+  card("Mốc và kết quả (PLAN.md)", tbl([{t: "Mốc", k: "m"}, {t: "Nội dung", k: "title"}, {t: "Trạng thái", k: "status"}], D.plan), src("PLAN.md")),
+  card("Quyết định kiến trúc (ADR, viết và merge trước lần chạy dùng nó)", tbl([{t: "ADR", k: "n", f: r => h("code", {}, r.n)}, {t: "Nội dung", k: "title"}], D.adrs), src("docs/decisions/README.md")))]);
+
+// ---------- mount
+const tabs = document.getElementById("tabs"), main = document.getElementById("main");
+TABS.forEach((t, i) => {
+  const sec = h("section", {role: "tabpanel", id: "p-" + t.id, "aria-labelledby": "t-" + t.id});
+  let built = false;
+  const btn = h("button", {role: "tab", id: "t-" + t.id, "aria-controls": "p-" + t.id, "aria-selected": "false", on: {click: () => go(t.id)}}, t.title);
+  t.open = () => { if (!built) { sec.append(...t.build()); built = true; } };
+  t.sec = sec; t.btn = btn; tabs.append(btn); main.append(sec);
+});
+function go(id) {
+  TABS.forEach(t => { const on = t.id === id; t.sec.classList.toggle("on", on); t.btn.setAttribute("aria-selected", on); if (on) t.open(); });
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  scrollTo(0, 0);
+}
+const fromHash = () => { const id = location.hash.slice(1); go(TABS.some(t => t.id === id) ? id : "overview"); };
+addEventListener("hashchange", fromHash); fromHash();
+document.getElementById("foot").textContent = "Dựng bởi tools/build_dashboard.py từ results/*.json, PLAN.md và docs/decisions/. Repo: github.com/itsmarcusduong/bigdata-ecommerce-behavior-mining · Dữ liệu: REES46 Marketing Platform (qua Kaggle, ghi nguồn), Instacart.";
+</script>
+</body>
+</html>

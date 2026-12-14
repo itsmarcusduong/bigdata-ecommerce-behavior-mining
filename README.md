@@ -98,7 +98,11 @@ GitHub Actions điều khiển Kaggle qua API (workflow `kaggle-run`: run / outp
 pip install -r requirements.txt          # cần Java 11/17/21
 make test                                # pytest, Spark local
 make smoke                               # chạy các notebook trên dữ liệu synthetic
+python tools/build_dashboard.py          # dựng lại dashboard demo docs/demo/index.html từ results/*.json
 ```
+**Dashboard demo**: mở [docs/demo/index.html](docs/demo/index.html) bằng trình duyệt (một file, chạy offline). Mọi số đọc từ
+`results/*.json`, rê chuột để thấy file và khóa nguồn; có phần tương tác (đường cong S của LSH, kích thước Count-Min),
+gợi ý thật cho user mẫu và bộ mô phỏng user mới (notebook 17, ADR-0013).
 Chạy dữ liệu thật trên Kaggle: [docs/INSTRUCTIONS.md](docs/INSTRUCTIONS.md) (API / Actions) hoặc [docs/KAGGLE_RUNBOOK.md](docs/KAGGLE_RUNBOOK.md) (làm tay).
 
 ## Cấu trúc repo
@@ -107,13 +111,14 @@ Chạy dữ liệu thật trên Kaggle: [docs/INSTRUCTIONS.md](docs/INSTRUCTIONS
 PROJECT.md              đặc tả đề tài, RQ, dữ liệu, rubric, rủi ro
 PLAN.md                 mốc M1-M11 và tiêu chí xong (đặt trước khi xem kết quả)
 CLAUDE.md               hướng dẫn cho trợ lý AI/cộng tác viên (lệnh, quy ước, bất biến)
+docs/demo/              dashboard demo (template.html → index.html, sinh bằng tools/build_dashboard.py)
 docs/                   INSTRUCTIONS, DATASETS, GITHUB_WORKFLOW, HADOOP, RUBRIC_MAPPING, REPORT_OUTLINE, RESULTS
 docs/decisions/         ADR: dữ liệu và split, luật chọn mô hình, Hadoop, Kaggle qua Actions, phương án dự phòng, mở rộng lưới, test theo seed, thành phần của bản trộn, so với ứng viên rank 16, luật chọn R1, tháng 12, demo
 src/bdm/                thư viện: io, sessions, sketches, lsh, fpm, graph, recsys, segmentation, eda, results
 notebooks/src/*.py      nguồn notebook (jupytext "# %%"); notebooks/*.ipynb sinh bằng tools/build_notebooks.py
 hadoop/                 mapper/reducer Hadoop Streaming + script chạy
 tests/                  unit/integration test (pytest, Spark local)
-tools/                  kaggle_run.py, make_results_md.py, build_manifest.py, build_notebooks.py, make_synthetic.py, compare_mapreduce.py, combine_seed_runs.py, create_tags.sh
+tools/                  kaggle_run.py, make_results_md.py, build_dashboard.py, build_manifest.py, build_notebooks.py, make_synthetic.py, compare_mapreduce.py, combine_seed_runs.py, create_tags.sh
 results/                JSON + hình + log Hadoop + metadata license từ các lần chạy Kaggle; MANIFEST.json (SHA-256)
 .claude/skills/         kaggle-spark-job, bdm-experiment-protocol, cs246-algorithms, github-milestone-workflow, report-writing, critical-review
 .github/                CI, kaggle-run, hadoop-streaming, release-tags; issue/PR template
