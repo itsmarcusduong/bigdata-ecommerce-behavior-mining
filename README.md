@@ -26,6 +26,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ mới chưa dùng để đánh giá ([ADR-0010](docs/decisions/ADR-0010-selection-rule-backtest.md)); mô hình chính chỉ đổi nếu R1 không kém R0 ở cửa sổ đó | ✅ cổng tái tạo qua; ở cửa sổ kiểm lùi R0 và R1 cùng chọn ALS 16/10 → không có bằng chứng phân biệt hai luật, không chạy test; mô hình chính giữ 32/40, R1 ghi cho lần sau (ADR-0010 bước 2) |
 | Cửa sổ kiểm lùi thứ hai cho R0/R1: validation 18–24/10, test 01–07/11 ([ADR-0011](docs/decisions/ADR-0011-second-backtest-window.md)) | ✅ R0 chọn ALS 32/10, R1 chọn 16/10; trên test 01–07/11 lựa chọn của R1 tốt hơn ở cả 3 seed → mô hình chính đổi sang ALS 16/10 (ADR-0011 bước 4) |
 | Test không chệch cho mô hình chính trên dữ liệu mới 01–14/12/2019 ([ADR-0012](docs/decisions/ADR-0012-december-test.md)); mô hình không đổi theo kết quả | ✅ NDCG@10 0,1263; bản trộn 16/10 tốt hơn 32/40 và 64/10 ở cả 3 seed → lựa chọn được xác nhận trên dữ liệu mới |
+| Demo: gợi ý của mô hình chính cho 40 user mẫu chọn tất định và hệ số ALS cho bộ mô phỏng user mới ([ADR-0013](docs/decisions/ADR-0013-demo-recommendations.md)); chỉ để trình bày | ⏳ notebook 17 đang chạy trên Kaggle |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
@@ -44,6 +45,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | [11](notebooks/11_recsys_test_seed.ipynb) | Trên test, bản trộn còn thắng ALS rank 128 và history ở cả 3 seed? | test một seed mỗi kernel, gộp bằng `combine_seed_runs.py` (ADR-0007) |
 | [12](notebooks/12_blend_component_validation.ipynb) | ALS nào cho bản trộn tốt nhất (chọn theo validation của chính bản trộn)? | cổng tái tạo + ALS rank 16–64 × α 10/40; test bằng notebook 11 với tiền tố `13_blend_test` (ADR-0008) |
 | [15](notebooks/15_selection_rule_validation.ipynb) | Luật chọn R0 (điểm cao nhất) hay R1 (hòa → đơn giản hơn)? | validation trên cửa sổ chính thức (cổng tái tạo) và cửa sổ kiểm lùi 25–31/10; test kiểm lùi bằng notebook 11, tiền tố `15_backtest_test` (ADR-0010). Không có notebook 13, 14: đó là tiền tố kết quả của notebook 11 |
+| [17](notebooks/17_demo_recommendations.ipynb) | Mô hình chính gợi ý gì cho một user cụ thể? | cấu hình `16s42` (cổng tái tạo), 40 user mẫu theo thứ tự hash, hệ số ALS + kiểm fold-in cho bộ mô phỏng trong dashboard (ADR-0013); không dùng cho kết luận |
 
 ## Kết quả chính (v1.3.1, toàn bộ dữ liệu)
 
@@ -106,7 +108,7 @@ PROJECT.md              đặc tả đề tài, RQ, dữ liệu, rubric, rủi r
 PLAN.md                 mốc M1-M11 và tiêu chí xong (đặt trước khi xem kết quả)
 CLAUDE.md               hướng dẫn cho trợ lý AI/cộng tác viên (lệnh, quy ước, bất biến)
 docs/                   INSTRUCTIONS, DATASETS, GITHUB_WORKFLOW, HADOOP, RUBRIC_MAPPING, REPORT_OUTLINE, RESULTS
-docs/decisions/         ADR: dữ liệu và split, luật chọn mô hình, Hadoop, Kaggle qua Actions, phương án dự phòng, mở rộng lưới, test theo seed, thành phần của bản trộn, so với ứng viên rank 16
+docs/decisions/         ADR: dữ liệu và split, luật chọn mô hình, Hadoop, Kaggle qua Actions, phương án dự phòng, mở rộng lưới, test theo seed, thành phần của bản trộn, so với ứng viên rank 16, luật chọn R1, tháng 12, demo
 src/bdm/                thư viện: io, sessions, sketches, lsh, fpm, graph, recsys, segmentation, eda, results
 notebooks/src/*.py      nguồn notebook (jupytext "# %%"); notebooks/*.ipynb sinh bằng tools/build_notebooks.py
 hadoop/                 mapper/reducer Hadoop Streaming + script chạy

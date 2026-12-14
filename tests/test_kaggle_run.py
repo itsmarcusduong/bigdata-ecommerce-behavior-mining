@@ -219,3 +219,25 @@ def test_december_test_kernels(monkeypatch):
                      ("DATA_END", "2019-12-15"), ("ALS_RANK", "16"), ("ALS_ALPHA", "10"), ("ALS2_RANK", "32"),
                      ("ALS2_ALPHA", "40"), ("ALS3_RANK", "64"), ("ALS3_ALPHA", "10")):
             assert f'"BDM_{k}", "{v}"' in cells, k
+
+
+def test_demo_kernel_matches_december_seed42(monkeypatch):
+    """ADR-0013: key 17 bakes the 16s42 setting, and its gate values are those of results/16_dec_test_seed42.json."""
+    texts = {}
+
+    def fake(*args, **kw):
+        d = Path(args[3])
+        cells = json.loads(next(d.glob("*.ipynb")).read_text())["cells"]
+        texts["17"] = "".join("".join(c["source"]) for c in cells)
+        return 0
+
+    monkeypatch.setattr(kaggle_run, "kaggle", fake)
+    assert kaggle_run.push("17", 1.0, "20g") == 0
+    cells = texts["17"]
+    for k, v in (("SEED", "42"), ("EXTRA_MONTHS", "2019-Dec"), ("CUTOFF", "2019-12-01"), ("DATA_END", "2019-12-15"),
+                 ("ALS_RANK", "16"), ("ALS_ALPHA", "10")):
+        assert f'"BDM_{k}", "{v}"' in cells, k
+    root = Path(__file__).resolve().parents[1]
+    ref = {r["model"]: r["ndcg@10"] for r in json.loads((root / "results/16_dec_test_seed42.json").read_text())["test"]}
+    for m in ("history", "als", "history_als"):
+        assert f'"{m}": {ref[m]!r}' in cells, m
