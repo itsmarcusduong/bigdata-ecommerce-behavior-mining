@@ -85,6 +85,10 @@ NOTEBOOKS = {
     "16s42": ("11_recsys_test_seed", "BDM 16 December Test Seed 42", [], {**DEC_TEST, "BDM_SEED": "42"}),
     "16s7": ("11_recsys_test_seed", "BDM 16 December Test Seed 7", [], {**DEC_TEST, "BDM_SEED": "7"}),
     "16s2024": ("11_recsys_test_seed", "BDM 16 December Test Seed 2024", [], {**DEC_TEST, "BDM_SEED": "2024"}),
+    # ADR-0013: demo export (sample users, ALS factors) in the 16s42 setting; presentation only
+    "17": ("17_demo_recommendations", "BDM 17 Demo Recommendations", [],
+           {"BDM_SEED": "42", "BDM_EXTRA_MONTHS": "2019-Dec", "BDM_CUTOFF": "2019-12-01", "BDM_DATA_END": "2019-12-15",
+            "BDM_ALS_RANK": "16", "BDM_ALS_ALPHA": "10"}),
 }
 
 

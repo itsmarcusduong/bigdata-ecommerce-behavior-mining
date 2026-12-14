@@ -257,3 +257,22 @@ def select_simplest_tie(rows: list[dict], per_user: dict, key: str = "blend_val_
             tied.append(dict(r, ci95_vs_best=b["ci95"]))
     pick = min(tied, key=lambda r: (r["rank"], r["alpha"], -r[key]))
     return pick, tied
+
+
+# ---------------------------------------------------------------- demo (ADR-0013)
+def als_fold_in(item_factors, gram, items, ratings, alpha: float, reg: float):
+    """User vector for a user unseen in training, from fixed item factors (one half-step of implicit ALS).
+
+    Solves Spark's implicit normal equation (Hu, Koren & Volinsky 2008; Spark scales ``reg`` by the number of
+    positive ratings): ``(Y^T Y + sum_i alpha r_i y_i y_i^T + reg n I) x = sum_i (1 + alpha r_i) y_i``.
+    ``item_factors``: (n_items, k) array; ``gram``: Y^T Y over **all** items; ``items``: row indices of the user's
+    items; ``ratings``: their ratings r_i > 0. Exact minimiser of the implicit objective for fixed Y.
+    """
+    import numpy as np
+
+    y = np.asarray(item_factors, dtype=float)[np.asarray(items, dtype=int)]
+    r = np.asarray(ratings, dtype=float)
+    k = y.shape[1]
+    a = np.asarray(gram, dtype=float) + (y.T * (alpha * r)) @ y + reg * len(r) * np.eye(k)
+    b = ((1.0 + alpha * r)[:, None] * y).sum(axis=0)
+    return np.linalg.solve(a, b)
