@@ -1,0 +1,57 @@
+[
+  {
+    "stage": "split",
+    "status": "OK",
+    "utc": "2026-12-14T20:50:07.260115+00:00",
+    "n_eval_users": 138186
+  },
+  {
+    "stage": "gate",
+    "status": "OK",
+    "utc": "2026-12-14T21:19:54.442211+00:00",
+    "gate": {
+      "reference": "results/16_dec_test_seed42.json",
+      "tolerance": 0.0001,
+      "checked": true,
+      "passed": true,
+      "diffs": {
+        "history": 0.0,
+        "als": 0.0,
+        "history_als": 0.0
+      }
+    },
+    "ndcg10": {
+      "popularity": 0.0684576373520008,
+      "history": 0.11631963097537756,
+      "als": 0.0860579118151368,
+      "history_als": 0.12637568377278888
+    },
+    "seconds": 1787.1
+  },
+  {
+    "stage": "sample_users",
+    "status": "OK",
+    "utc": "2026-12-14T21:20:18.635195+00:00",
+    "n": 40,
+    "sample_mean": {
+      "popularity": 0.11989538997874279,
+      "history": 0.13133085106737305,
+      "als": 0.1491886786577866,
+      "history_als": 0.13133085106737305
+    }
+  },
+  {
+    "stage": "fold_in_check",
+    "status": "OK",
+    "utc": "2026-12-14T21:20:40.916782+00:00",
+    "cosine_user_vector": 0.9999999999999997,
+    "overlap10_all_items": 1.0,
+    "overlap10_catalog": 1.0,
+    "n_users": 40
+  },
+  {
+    "stage": "saved",
+    "status": "OK",
+    "utc": "2026-12-14T21:21:21.221341+00:00"
+  }
+]

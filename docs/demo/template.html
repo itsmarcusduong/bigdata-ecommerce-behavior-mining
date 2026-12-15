@@ -308,7 +308,9 @@ tab("users", "Gợi ý theo user", () => {
   show();
   const f = M.ndcg10_full, s = M.ndcg10_sample_mean;
   return [h("p", {class: "lead"}, "Gợi ý thật của mô hình chính (Spark, seed 42) cho " + M.users.length + " user, chọn tự động: các user đầu tiên khi sắp theo giá trị băm của user_id (cùng cách chọn tập chấm điểm) — không chọn tay, có cả user trúng và trượt."),
-    h("div", {class: "note"}, "NDCG@10 trung bình của 40 user này: mô hình chính ", h("b", {"data-s": M.s + " → ndcg10_sample_mean.history_als"}, NF(s.history_als, 3)), ", trên toàn bộ ", NF(M.n_common_users), " user: ", h("b", {"data-s": M.s + " → ndcg10_full.history_als"}, NF(f.history_als, 4)), ". 40 user chỉ để minh họa, không dùng cho kết luận."),
+    h("div", {class: "note"}, "Mẫu 40 user nhỏ và nhiễu: so điểm trung bình của mẫu với toàn bộ ", NF(M.n_common_users), " user (cùng lần chạy, seed 42). Chỉ để minh họa, không dùng cho kết luận.",
+      tbl([{t: "Mô hình", f: r => MODEL[r]}, {t: "NDCG@10 · 40 user mẫu", r: 1, f: r => h("span", {"data-s": M.s + " → ndcg10_sample_mean." + r}, NF(s[r], 3))},
+        {t: "NDCG@10 · toàn bộ", r: 1, f: r => h("span", {"data-s": M.s + " → ndcg10_full." + r}, NF(f[r], 4))}], ["history_als", "history", "als", "popularity"])),
     h("div", {class: "ctl"}, sel, rnd), body, src(M.s)];
 });
 
