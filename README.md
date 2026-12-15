@@ -103,6 +103,8 @@ python tools/build_dashboard.py          # dựng lại dashboard demo docs/demo
 **Dashboard demo**: mở [docs/demo/index.html](docs/demo/index.html) bằng trình duyệt (một file, chạy offline). Mọi số đọc từ
 `results/*.json`, rê chuột để thấy file và khóa nguồn; có phần tương tác (đường cong S của LSH, kích thước Count-Min),
 gợi ý thật cho user mẫu và bộ mô phỏng user mới (notebook 17, ADR-0013).
+
+**Báo cáo, slide, hồ sơ bảo vệ** (PDF/Word để nộp và đọc offline): [reports/](reports/README.md).
 Chạy dữ liệu thật trên Kaggle: [docs/INSTRUCTIONS.md](docs/INSTRUCTIONS.md) (API / Actions) hoặc [docs/KAGGLE_RUNBOOK.md](docs/KAGGLE_RUNBOOK.md) (làm tay).
 
 ## Cấu trúc repo
@@ -111,6 +113,7 @@ Chạy dữ liệu thật trên Kaggle: [docs/INSTRUCTIONS.md](docs/INSTRUCTIONS
 PROJECT.md              đặc tả đề tài, RQ, dữ liệu, rubric, rủi ro
 PLAN.md                 mốc M1-M11 và tiêu chí xong (đặt trước khi xem kết quả)
 CLAUDE.md               hướng dẫn cho trợ lý AI/cộng tác viên (lệnh, quy ước, bất biến)
+reports/                báo cáo PDF/Word, slide PDF, hồ sơ bảo vệ (bản xuất để nộp, xem reports/README.md)
 docs/demo/              dashboard demo (template.html → index.html, sinh bằng tools/build_dashboard.py)
 docs/                   INSTRUCTIONS, DATASETS, GITHUB_WORKFLOW, HADOOP, RUBRIC_MAPPING, REPORT_OUTLINE, RESULTS
 docs/decisions/         ADR: dữ liệu và split, luật chọn mô hình, Hadoop, Kaggle qua Actions, phương án dự phòng, mở rộng lưới, test theo seed, thành phần của bản trộn, so với ứng viên rank 16, luật chọn R1, tháng 12, demo
