@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T23:03:07.728646+00:00",
-  "source_commit": "c4bab3b21bfa0ce2e3d16447128ba68a1dffaa49",
+  "generated_utc": "2026-12-15T19:31:03.162637+00:00",
+  "source_commit": "d5f9a460fc646b873f0ba4df65b0228966d50d57",
   "files": [
     {
       "path": "results/.gitkeep",
@@ -343,6 +343,18 @@
       "path": "results/16_dec_test_seed7_stages.json",
       "bytes": 1564,
       "sha256": "a12e3cbaf2c82432a40bdf69936b919d23e107134deea5682477a28e462cfa24"
+    },
+    {
+      "path": "results/17_demo_recommendations.json",
+      "bytes": 1772918,
+      "sha256": "777301bbae659a6f961315593efb912560dc2a29424d3db24498228ee749f68a",
+      "created_utc": "2026-12-14T21:21:21.187733+00:00",
+      "fraction": 1.0
+    },
+    {
+      "path": "results/17_demo_recommendations_stages.json",
+      "bytes": 1291,
+      "sha256": "3a7459f358ee05dbdb23f8587303c6e6db4e1224eab11f4a8ba5ff2092f669e5"
     },
     {
       "path": "results/figures/01_daily_events.png",
