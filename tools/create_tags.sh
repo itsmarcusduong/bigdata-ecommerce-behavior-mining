@@ -25,6 +25,7 @@ declare -A SHA=(
   [v1.2.2]=69ceae50cc4643ac064d823928fc16770592174e
   [v1.3.0]=242a2eefd667ef9f7e6765039d2ef1a7771fa01e
   [v1.3.1]=2727bf5d4b1f9e48021e06d932f9b477cdaa7fef
+  [v1.4.0]=d5808d93af85615f697a700942cf0caf5f5c2872
 )
 
 git fetch -q origin main --tags
