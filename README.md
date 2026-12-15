@@ -26,7 +26,7 @@ Bài tập lớn môn **Khai phá dữ liệu lớn** (CS246 / Mining Massive Da
 | Luật chọn R1 (hòa trên validation → cấu hình đơn giản hơn), kiểm trên cửa sổ mới chưa dùng để đánh giá ([ADR-0010](docs/decisions/ADR-0010-selection-rule-backtest.md)); mô hình chính chỉ đổi nếu R1 không kém R0 ở cửa sổ đó | ✅ cổng tái tạo qua; ở cửa sổ kiểm lùi R0 và R1 cùng chọn ALS 16/10 → không có bằng chứng phân biệt hai luật, không chạy test; mô hình chính giữ 32/40, R1 ghi cho lần sau (ADR-0010 bước 2) |
 | Cửa sổ kiểm lùi thứ hai cho R0/R1: validation 18–24/10, test 01–07/11 ([ADR-0011](docs/decisions/ADR-0011-second-backtest-window.md)) | ✅ R0 chọn ALS 32/10, R1 chọn 16/10; trên test 01–07/11 lựa chọn của R1 tốt hơn ở cả 3 seed → mô hình chính đổi sang ALS 16/10 (ADR-0011 bước 4) |
 | Test không chệch cho mô hình chính trên dữ liệu mới 01–14/12/2019 ([ADR-0012](docs/decisions/ADR-0012-december-test.md)); mô hình không đổi theo kết quả | ✅ NDCG@10 0,1263; bản trộn 16/10 tốt hơn 32/40 và 64/10 ở cả 3 seed → lựa chọn được xác nhận trên dữ liệu mới |
-| Demo: gợi ý của mô hình chính cho 40 user mẫu chọn tất định và hệ số ALS cho bộ mô phỏng user mới ([ADR-0013](docs/decisions/ADR-0013-demo-recommendations.md)); chỉ để trình bày | ⏳ notebook 17 đang chạy trên Kaggle |
+| Demo: gợi ý của mô hình chính cho 40 user mẫu chọn tất định và hệ số ALS cho bộ mô phỏng user mới ([ADR-0013](docs/decisions/ADR-0013-demo-recommendations.md)); chỉ để trình bày | ✅ cổng tái tạo qua (sai khác 0 với `16_dec_test_seed42.json`); fold-in khớp ALS của Spark trên 40/40 user mẫu (top-10 trùng 100%); xem [dashboard demo](docs/demo/index.html) |
 
 ## Ý tưởng một dòng cho mỗi kỹ thuật
 
